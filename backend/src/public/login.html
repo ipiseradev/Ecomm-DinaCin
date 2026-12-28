@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresar - Dinas Cin</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f4f4; font-family: system-ui, sans-serif; }
+  form { width: min(320px, 85vw); background: white; padding: 24px; border-radius: 12px; }
+  h1 { color: #7b0f2e; text-align: center; }
+  input, button { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px; border-radius: 8px; margin-top: 12px; }
+  input { border: 1px solid #ccc; }
+  button { border: 0; background: #7b0f2e; color: white; }
+  p { color: #b00020; }
+</style>
+</head>
+<body>
+<form action="/login" method="post">
+  <h1>Dinas Cin</h1>
+  <input type="password" name="pass" placeholder="Contraseña" aria-label="Contraseña" autocomplete="current-password" required autofocus>
+  <button>Entrar</button>
+  <p id="error" role="alert" hidden></p>
+</form>
+<script>
+  const MENSAJES = {
+    incorrecta: 'Contraseña incorrecta.',
+    intentos: 'Demasiados intentos. Esperá 15 minutos y probá de nuevo.',
+    vencida: 'Tu sesión venció. Volvé a ingresar.',
+  };
+  const mensaje = MENSAJES[new URLSearchParams(location.search).get('error')];
+  if (mensaje) {
+    document.getElementById('error').textContent = mensaje;
+    document.getElementById('error').hidden = false;
+  }
+</script>
+</body>
+</html>

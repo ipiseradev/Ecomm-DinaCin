@@ -1,0 +1,171 @@
+/* productos.css: lo propio de la página Productos. */
+
+/* ---------- Encabezado ---------- */
+
+#resumen { margin: 4px 0 16px; color: var(--texto-medio); font-size: 18px; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+
+.acciones .boton { padding: 8px 10px; }
+
+/* Celular: actualizar y filtrar arriba, importar y exportar en el medio, agregar abajo. */
+@media (max-width: 719px) {
+  #actualizar { width: 46px; }
+  #abrir-filtro { flex: 1 0 calc(100% - 56px); }
+  #importar, #exportar { flex: 1 0 calc(50% - 5px); }
+  #abrir-producto { flex: 1 0 100%; }
+}
+
+/* ---------- Tabla: en celular cada fila es una tarjeta ---------- */
+
+table, tbody { display: block; }
+thead { display: none; }
+
+tbody tr {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  margin-bottom: 12px;
+  padding: 8px 8px 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  transition: background var(--rapido);
+}
+tbody tr.elegida { background: #fbf5f7; }
+
+td { padding: 0; }
+.col-elegir input { display: block; }
+.col-producto { display: flex; align-items: center; gap: 12px; }
+
+.miniatura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  background: var(--elegido);
+  color: #8b8e97;
+}
+
+.nombre { min-height: 46px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.nombre:hover { text-decoration: underline; }
+
+td[data-etiqueta] {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+  padding-right: 8px;
+  overflow-wrap: anywhere;
+}
+td[data-etiqueta]::before { content: attr(data-etiqueta); flex: none; color: var(--texto-suave); font-size: 15px; }
+
+/* El nombre y los tres puntos van arriba; los datos, abajo. */
+.col-elegir, .col-producto, tbody .col-acciones { order: -1; }
+
+#vacio { padding: 48px 16px; color: var(--texto-suave); text-align: center; }
+
+/* ---------- Estado de carga ---------- */
+
+.cargando i {
+  display: block;
+  height: 52px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: var(--elegido);
+  animation: latir 1.2s ease-in-out infinite alternate;
+}
+@keyframes latir { to { opacity: .45; } }
+
+/* ---------- Tablet y computadora: tabla ---------- */
+
+@media (min-width: 720px) {
+  .encabezado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  #resumen { margin: 0; }
+  .acciones { margin: 0; }
+  .acciones .boton { padding: 8px 16px; }
+
+  table { display: table; width: 100%; border-collapse: collapse; }
+  thead { display: table-header-group; }
+  tbody { display: table-row-group; }
+  tbody tr { display: table-row; border: 0; }
+  tbody tr:hover { background: var(--suave); }
+
+  th { height: 48px; padding: 0 10px; background: var(--suave); font-size: 15px; font-weight: 600; text-align: left; white-space: nowrap; }
+  th:first-child { border-radius: 8px 0 0 8px; }
+  th:last-child { border-radius: 0 8px 8px 0; }
+  th button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; }
+  th svg { width: 18px; height: 18px; color: #8b8e97; }
+  th[aria-sort] svg { color: var(--bordo); }
+
+  td, td[data-etiqueta] { display: table-cell; height: 62px; padding: 8px 10px; border-bottom: 1px solid var(--borde); color: var(--texto-medio); font-size: 15px; }
+  td[data-etiqueta]::before { content: none; }
+  td.col-producto { display: table-cell; }
+  .col-elegir { width: 42px; }
+  .col-elegir input { margin-left: 2px; }
+  .col-producto .miniatura { display: inline-grid; margin-right: 12px; vertical-align: middle; }
+  .col-producto .nombre { max-width: calc(100% - 60px); color: var(--texto); font-weight: 500; vertical-align: middle; }
+  .col-precio, .col-cantidad { white-space: nowrap; }
+  .col-acciones { width: 58px; }
+}
+
+/* Tablet: menos espacio entre columnas para que entren todas. */
+@media (min-width: 720px) and (max-width: 899px) {
+  th { padding: 0 6px; white-space: normal; }
+  td, td[data-etiqueta] { padding: 8px 6px; }
+  .col-elegir { width: 34px; }
+  .col-producto .miniatura { display: none; }
+  .col-producto .nombre { max-width: 100%; }
+  .col-acciones { width: 52px; }
+}
+
+/* ---------- Ajustar stock ---------- */
+
+.segmentos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 9px; background: var(--elegido); }
+.segmentos label { position: relative; margin: 0; }
+.segmentos input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.segmentos span { display: grid; place-items: center; min-height: 44px; border-radius: 6px; transition: background var(--rapido); }
+.segmentos :checked + span { background: var(--blanco); color: var(--bordo); font-weight: 600; box-shadow: 0 1px 4px rgba(20, 20, 30, .12); }
+.segmentos :focus-visible + span { outline: 2px solid var(--bordo); outline-offset: 2px; }
+
+.opciones { display: grid; gap: 8px; max-height: 236px; margin-top: 16px; padding: 2px; overflow-y: auto; }
+.opciones label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--borde-campo);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color var(--rapido), background var(--rapido);
+}
+.opciones label:has(:checked) { border-color: var(--bordo); background: #fbf5f7; }
+.opcion-nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opcion-stock { color: var(--texto-suave); white-space: nowrap; }
+
+.contador { display: flex; gap: 8px; margin-top: 6px; }
+.contador input:not([type=radio]) { flex: 1; min-width: 0; margin: 0; font-weight: 600; text-align: center; }
+.contador .boton { width: 56px; padding: 0; font-size: 22px; }
+.resultado { min-height: 1.45em; margin-top: 10px; color: var(--texto-medio); }
+
+/* ---------- Importar ---------- */
+
+#texto-importar { margin-top: 10px; color: var(--texto-medio); }
+progress { width: 100%; height: 10px; margin-top: 18px; accent-color: var(--bordo); }
+#avisos-importar { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde); }
+#lista-avisos { max-height: 240px; margin-top: 6px; overflow-y: auto; }
+#lista-avisos li { padding: 8px 0; border-bottom: 1px solid var(--borde); color: var(--texto-medio); font-size: 15px; overflow-wrap: anywhere; }
+
+/* ---------- Ver detalles ---------- */
+
+.datos { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 20px 0; padding: 16px 0; border-block: 1px solid var(--borde); }
+dt { color: var(--texto-suave); font-size: 14px; }
+dd { font-weight: 600; }
+.variantes li { display: flex; align-items: center; gap: 14px; min-height: 44px; border-bottom: 1px solid var(--borde); }
+.variante-nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.variantes strong { min-width: 36px; text-align: right; }

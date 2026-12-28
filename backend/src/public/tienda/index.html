@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dinas Cin | Maquillaje, skincare y accesorios</title>
+  <meta name="description" content="Dinas Cin: maquillaje, skincare y accesorios.">
+  <meta name="theme-color" content="#7b0f2e">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script type="module" src="js/tienda.js"></script>
+</head>
+<body id="inicio">
+  <!-- El texto se cambia en js/config.js -->
+  <p id="aviso" class="aviso" hidden></p>
+
+  <header class="encabezado">
+    <button id="abrir-menu" class="boton-menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+
+    <a class="logo" href="#inicio">Dinas Cin</a>
+
+    <button id="abrir-carrito" class="boton-carrito" type="button" aria-label="Carrito" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10.500V7a3 3 0 016 0v3.500"/></svg>
+      <span id="carrito-unidades" class="unidades" hidden></span>
+    </button>
+
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a id="menu-contacto" href="#contacto" hidden>Contacto</a>
+    </nav>
+
+    <!-- El buscador se activa cuando terminan de cargar los productos. -->
+    <form class="buscador" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+      <input id="buscar" type="search" placeholder="Buscar productos" aria-label="Buscar productos" autocomplete="off" disabled>
+    </form>
+  </header>
+
+  <main>
+    <section id="portada" class="portada">
+      <div class="portada-texto">
+        <h1>Un mimo para vos</h1>
+        <p>Maquillaje, skincare y accesorios</p>
+        <a class="boton" href="#productos">Ver productos</a>
+      </div>
+
+      <!-- Dibujo propio: labial, frasco y pincel. Es decorativo. -->
+      <svg class="portada-dibujo" viewBox="0 0 300 260" aria-hidden="true">
+        <path class="arco" d="M20 260V130a130 130 0 01260 0v130z"/>
+        <g class="labial">
+          <path class="lleno" d="M84 142v-44l30-20v64z"/>
+          <path d="M84 142v-44l30-20v64M78 142h42v30H78zM72 172h54v88H72z"/>
+        </g>
+        <g class="frasco">
+          <path class="papel" d="M148 190q0-12 12-12h44q12 0 12 12v70h-68z"/>
+          <path d="M148 260v-70q0-12 12-12h44q12 0 12 12v70M166 178v-14h32v14M172 164v-18h20v18M162 206h40v30h-40z"/>
+        </g>
+        <g class="pincel">
+          <path class="lleno" d="M232 128q-14-26 4-52 18 26 4 52z"/>
+          <path d="M232 128q-14-26 4-52 18 26 4 52zM231 128h10l2 24h-14zM231 152h10l-2 108h-6z"/>
+        </g>
+      </svg>
+    </section>
+
+    <section id="productos" class="productos">
+      <h2>Productos</h2>
+      <div id="categorias" class="categorias" role="group" aria-label="Categorías">
+        <button type="button" data-categoria="" aria-pressed="true">Todos</button>
+        <button type="button" data-categoria="Labios" aria-pressed="false">Labios</button>
+        <button type="button" data-categoria="Ojos" aria-pressed="false">Ojos</button>
+        <button type="button" data-categoria="Piel" aria-pressed="false">Piel</button>
+        <button type="button" data-categoria="Pelo" aria-pressed="false">Pelo</button>
+        <button type="button" data-categoria="Perfumes y cuerpo" aria-pressed="false">Perfumes y cuerpo</button>
+        <button type="button" data-categoria="Accesorios" aria-pressed="false">Accesorios</button>
+      </div>
+      <div class="herramientas">
+        <p id="estado" role="status">Cargando productos…</p>
+        <label>Ordenar por
+          <select id="orden" autocomplete="off" disabled>
+            <option value="nombre">Nombre</option>
+            <option value="menor-precio">Menor precio</option>
+            <option value="mayor-precio">Mayor precio</option>
+          </select>
+        </label>
+      </div>
+      <button id="reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
+      <p id="aviso-carrito" class="solo-lector" role="status"></p>
+      <ul id="grilla" class="grilla cargando"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="logo">Dinas Cin</p>
+    <p>Maquillaje, skincare y accesorios</p>
+
+    <!-- Los datos se cambian en js/config.js -->
+    <div id="contacto" class="contacto" hidden>
+      <a id="enlace-whatsapp" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
+        WhatsApp
+      </a>
+      <a id="enlace-instagram" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg>
+        <span>Instagram <span id="usuario-instagram"></span></span>
+      </a>
+      <a id="enlace-tiktok" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.500" cy="16" r="4"/><path d="M13.500 16V4c.3 3 2.500 5 5.500 5"/></svg>
+        <span>TikTok <span id="usuario-tiktok"></span></span>
+      </a>
+      <a id="enlace-tiktok-respaldo" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.500" cy="16" r="4"/><path d="M13.500 16V4c.3 3 2.500 5 5.500 5"/></svg>
+        <span>TikTok (respaldo) <span id="usuario-tiktok-respaldo"></span></span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Molde de un producto: no se ve. productos.js lo copia por cada uno. -->
+  <template id="molde-producto">
+    <li class="producto">
+      <!-- Imagen provisoria, hasta que haya fotos. -->
+      <div class="imagen" aria-hidden="true">
+        <svg viewBox="0 0 60 80"><path d="M10 38q0-8 8-8h24q8 0 8 8v34H10zM20 30v-9h20v9M24 21V9h12v12M20 46h20v14H20z"/></svg>
+      </div>
+      <h3></h3>
+      <p class="precio"></p>
+      <div class="acciones">
+        <button class="agregar" type="button" data-accion="agregar">Agregar al carrito</button>
+        <button class="comprar" type="button" data-accion="comprar">Comprar ahora</button>
+      </div>
+    </li>
+  </template>
+
+  <!-- El carrito: un panel al costado. En celular ocupa toda la pantalla. -->
+  <dialog id="carrito" class="carrito" aria-labelledby="titulo-carrito">
+    <div class="carrito-contenido">
+      <div class="carrito-titulo">
+        <h2 id="titulo-carrito">Tu carrito</h2>
+        <button id="cerrar-carrito" type="button" aria-label="Cerrar el carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="carrito-cuerpo">
+        <p id="carrito-estado" class="carrito-estado" role="status"></p>
+        <button id="carrito-reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
+        <ul id="carrito-lista"></ul>
+      </div>
+
+      <div class="carrito-pie">
+        <div id="carrito-resumen" hidden>
+          <p class="total"><span>Total</span> <span id="carrito-total" aria-live="polite"></span></p>
+          <p id="nota-pedido" class="nota">Se abre WhatsApp con tu lista. El pedido se confirma por ahí; en esta página no se cobra nada.</p>
+          <button id="finalizar" class="boton" type="button">Finalizar pedido</button>
+        </div>
+        <button id="seguir-comprando" class="seguir" type="button">Seguir comprando</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Molde de un producto dentro del carrito. carrito-panel.js lo copia por cada uno. -->
+  <template id="molde-linea">
+    <li class="linea">
+      <h3></h3>
+      <button class="quitar" type="button" data-accion="quitar">Quitar</button>
+      <p class="linea-precio"></p>
+      <div class="cantidades">
+        <button type="button" data-accion="restar">−</button>
+        <span class="cantidad"></span>
+        <button type="button" data-accion="sumar">+</button>
+      </div>
+      <p class="subtotal"></p>
+    </li>
+  </template></body>
+</html>

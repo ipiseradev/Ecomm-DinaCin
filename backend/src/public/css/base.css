@@ -1,0 +1,81 @@
+/* base.css: colores, letra y reglas generales. */
+
+:root {
+  --blanco: #fff;
+  --suave: #f7f7f8;
+  --elegido: #f0f1f3;
+  --borde: #e9e9ec;
+  --borde-campo: #d3d4d9;
+  --bordo: #7a0c2e;
+  --bordo-oscuro: #5f0823;
+  --texto: #1b1c1f;
+  --texto-medio: #4b4e55;
+  --texto-suave: #6a6d75;
+  --verde: #17a34a;
+  --verde-texto: #137a39;
+  --amarillo: #eab308;
+  --amarillo-texto: #85600a;
+  --rojo: #dc2626;
+  --rojo-texto: #b91c1c;
+  --sombra: 0 8px 28px rgba(20, 20, 30, .12);
+  --rapido: .16s ease;
+}
+
+* { box-sizing: border-box; }
+
+/* Lo que está oculto queda oculto, aunque otra regla le ponga display. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: Manrope, "Segoe UI Variable", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+h3 { font-size: 15px; font-weight: 600; }
+ul { list-style: none; }
+
+svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation; /* evita el zoom al tocar rápido dos veces */
+}
+button:disabled { cursor: default; }
+
+:focus-visible { outline: 2px solid var(--bordo); outline-offset: 2px; }
+
+/* Texto que no se ve, pero que leen los lectores de pantalla. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Si la persona pidió menos movimiento en su celular, no hay animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

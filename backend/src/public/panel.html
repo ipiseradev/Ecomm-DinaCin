@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos - Dinas Cin</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/estructura.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/productos.css">
+  <script type="module" src="js/panel.js"></script>
+</head>
+<body>
+  <!-- Dibujos de los íconos. Se usan más abajo con <use href="#i-nombre">. -->
+  <svg hidden>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+    <symbol id="i-productos" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+    <symbol id="i-pedidos" viewBox="0 0 24 24"><path d="M3 5h2l2.5 10h10L20 8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/></symbol>
+    <symbol id="i-proveedores" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></symbol>
+    <symbol id="i-reportes" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M10 4H5v16h5M9 12h11M16 8l4 4-4 4"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 1h-15zM10 21h4"/></symbol>
+    <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+    <symbol id="i-exportar" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></symbol>
+    <symbol id="i-importar" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 19h14"/></symbol>
+    <symbol id="i-actualizar" viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2-5M19 4v4h-4"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-puntos" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+    <symbol id="i-ver" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/></symbol>
+    <symbol id="i-stock" viewBox="0 0 24 24"><path d="M8 20V5M4.500 8.500L8 5l3.500 3.500M16 4v15M12.500 15.500L16 19l3.500-3.500"/></symbol>
+    <symbol id="i-duplicar" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></symbol>
+    <symbol id="i-eliminar" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-orden" viewBox="0 0 24 24"><path class="sube" d="M8 10l4-4 4 4"/><path class="baja" d="M8 14l4 4 4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <!-- Avisos. mensajes.js lo mueve adentro de la ventana que esté abierta. -->
+  <div id="mensaje" role="status">
+    <div id="mensaje-caja" hidden>
+      <p id="mensaje-texto"></p>
+      <div class="mensaje-botones">
+        <button id="mensaje-accion" type="button"></button>
+        <button id="mensaje-cerrar" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marco">
+    <aside id="lateral" class="lateral">
+      <div class="marca">
+        <span class="marca-iniciales" aria-hidden="true">DC</span>
+        <span class="marca-nombre">Dinas Cin</span>
+      </div>
+      <nav aria-label="Secciones">
+        <button class="seccion" type="button" disabled title="Inicio (próximamente)">
+          <svg aria-hidden="true"><use href="#i-inicio"/></svg><span>Inicio</span><small>Próximamente</small>
+        </button>
+        <a class="seccion" href="#productos" aria-current="page" title="Productos">
+          <svg aria-hidden="true"><use href="#i-productos"/></svg><span>Productos</span>
+        </a>
+        <button class="seccion" type="button" disabled title="Pedidos (próximamente)">
+          <svg aria-hidden="true"><use href="#i-pedidos"/></svg><span>Pedidos</span><small>Próximamente</small>
+        </button>
+        <button class="seccion" type="button" disabled title="Proveedores (próximamente)">
+          <svg aria-hidden="true"><use href="#i-proveedores"/></svg><span>Proveedores</span><small>Próximamente</small>
+        </button>
+        <button class="seccion" type="button" disabled title="Reportes (próximamente)">
+          <svg aria-hidden="true"><use href="#i-reportes"/></svg><span>Reportes</span><small>Próximamente</small>
+        </button>
+        <button class="seccion" type="button" disabled title="Configuración (próximamente)">
+          <svg aria-hidden="true"><use href="#i-ajustes"/></svg><span>Configuración</span><small>Próximamente</small>
+        </button>
+      </nav>
+      <button id="salir" class="seccion salir" type="button" title="Salir">
+        <svg aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span>
+      </button>
+    </aside>
+    <div id="velo" class="velo"></div>
+
+    <header class="barra">
+      <button id="abrir-menu" class="icono" type="button" aria-label="Menú" aria-expanded="false" aria-controls="lateral">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <label class="buscador">
+        <span class="solo-lector">Buscar producto por nombre</span>
+        <svg aria-hidden="true"><use href="#i-lupa"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar producto…" autocomplete="off">
+      </label>
+      <button id="abrir-notificaciones" class="icono" type="button" aria-label="Notificaciones" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#i-campana"/></svg>
+        <span id="cantidad-notificaciones" class="globo" hidden></span>
+      </button>
+      <div class="usuario">
+        <span class="avatar" aria-hidden="true">DC</span>
+        <span class="usuario-datos"><strong>Dinas Cin</strong><small>Administración</small></span>
+      </div>
+    </header>
+
+    <main id="productos">
+      <h1 id="titulo">Productos</h1>
+      <div class="encabezado">
+        <p id="resumen">Cargando…</p>
+        <div class="acciones">
+          <button id="actualizar" class="boton" type="button" aria-label="Actualizar lista" title="Actualizar lista">
+            <svg aria-hidden="true"><use href="#i-actualizar"/></svg>
+          </button>
+          <button id="abrir-filtro" class="boton" type="button" aria-expanded="false">
+            <span id="texto-filtro">Filtrar</span><svg aria-hidden="true"><use href="#i-filtro"/></svg>
+          </button>
+          <button id="importar" class="boton" type="button">
+            Importar Excel<svg aria-hidden="true"><use href="#i-importar"/></svg>
+          </button>
+          <input id="archivo-importar" type="file" hidden
+            accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <button id="exportar" class="boton" type="button">
+            <span id="texto-exportar">Exportar</span><svg aria-hidden="true"><use href="#i-exportar"/></svg>
+          </button>
+          <button id="abrir-producto" class="boton principal" type="button">
+            <svg aria-hidden="true"><use href="#i-mas"/></svg>Agregar producto
+          </button>
+        </div>
+      </div>
+
+      <!-- Los "role" hacen que siga siendo una tabla para los lectores de pantalla en el celular. -->
+      <table role="table" aria-labelledby="titulo">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" class="col-elegir"><input id="elegir-todos" type="checkbox" aria-label="Seleccionar todos"></th>
+            <th role="columnheader" data-orden="nombre"><button type="button">Producto <svg aria-hidden="true"><use href="#i-orden"/></svg></button></th>
+            <th role="columnheader">Talles o colores</th>
+            <th role="columnheader" data-orden="cantidad"><button type="button">Cantidad <svg aria-hidden="true"><use href="#i-orden"/></svg></button></th>
+            <th role="columnheader">Estado</th>
+            <th role="columnheader" data-orden="precio"><button type="button">Precio <svg aria-hidden="true"><use href="#i-orden"/></svg></button></th>
+            <th role="columnheader" class="col-acciones"><span class="solo-lector">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody id="lista" role="rowgroup"></tbody>
+      </table>
+      <div id="cargando" class="cargando" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p id="vacio" hidden></p>
+    </main>
+  </div>
+
+  <!-- ===== Menús desplegables ===== -->
+  <div id="menu-acciones" class="desplegable menu" popover="manual">
+    <button type="button" data-accion="ver">Ver detalles <svg aria-hidden="true"><use href="#i-ver"/></svg></button>
+    <button type="button" data-accion="editar">Editar producto <svg aria-hidden="true"><use href="#i-editar"/></svg></button>
+    <button type="button" data-accion="ajustar">Ajustar stock <svg aria-hidden="true"><use href="#i-stock"/></svg></button>
+    <button type="button" data-accion="duplicar">Duplicar <svg aria-hidden="true"><use href="#i-duplicar"/></svg></button>
+    <button type="button" data-accion="eliminar" class="peligro">Eliminar <svg aria-hidden="true"><use href="#i-eliminar"/></svg></button>
+  </div>
+
+  <div id="panel-filtro" class="desplegable" popover="manual">
+    <label>Disponibilidad
+      <select id="filtro-estado">
+        <option value="">Todos</option>
+        <option value="disponible">Disponible</option>
+        <option value="bajo">Stock bajo</option>
+        <option value="sin">Sin stock</option>
+      </select>
+    </label>
+    <label>Ordenar por
+      <select id="orden">
+        <option value="nombre-asc">Nombre, de la A a la Z</option>
+        <option value="nombre-desc">Nombre, de la Z a la A</option>
+        <option value="cantidad-asc">Menor cantidad</option>
+        <option value="cantidad-desc">Mayor cantidad</option>
+        <option value="precio-asc">Menor precio</option>
+        <option value="precio-desc">Mayor precio</option>
+      </select>
+    </label>
+    <button id="limpiar-filtro" class="boton" type="button">Limpiar</button>
+  </div>
+
+  <div id="panel-notificaciones" class="desplegable" popover="manual">
+    <h2>Avisos de stock</h2>
+    <p id="sin-notificaciones">No hay avisos: todos los productos tienen stock.</p>
+    <div id="lista-notificaciones" class="menu"></div>
+  </div>
+
+  <!-- ===== Ventanas ===== -->
+  <dialog id="ventana-producto" aria-labelledby="titulo-producto">
+    <h2 id="titulo-producto">Agregar producto</h2>
+    <form id="form-producto" autocomplete="off">
+      <fieldset>
+        <label>Nombre<input name="nombre" maxlength="150" required></label>
+        <label>Categoría
+          <select name="categoria">
+            <option value="">Sin categoría</option>
+            <option>Labios</option>
+            <option>Ojos</option>
+            <option>Piel</option>
+            <option>Pelo</option>
+            <option>Perfumes y cuerpo</option>
+            <option>Accesorios</option>
+          </select>
+        </label>
+        <label>Descripción (opcional)<textarea name="descripcion" rows="3"></textarea></label>
+        <label>Precio en pesos, sin centavos<input name="precio" inputmode="numeric" placeholder="Ej: 15.000" required></label>
+        <div class="dos">
+          <label>Talle o color (opcional)<input name="variante" maxlength="60"></label>
+          <label>Cantidad inicial<input name="stock" inputmode="numeric" required></label>
+        </div>
+        <div class="botones">
+          <button class="boton cancelar" type="button">Cancelar</button>
+          <button class="boton principal">Guardar producto</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="ventana-editar" aria-labelledby="titulo-editar">
+    <h2 id="titulo-editar">Editar producto</h2>
+    <form id="form-editar" autocomplete="off">
+      <fieldset>
+        <label>Nombre<input name="nombre" maxlength="150" required></label>
+        <label>Categoría
+          <select name="categoria">
+            <option value="">Sin categoría</option>
+            <option>Labios</option>
+            <option>Ojos</option>
+            <option>Piel</option>
+            <option>Pelo</option>
+            <option>Perfumes y cuerpo</option>
+            <option>Accesorios</option>
+          </select>
+        </label>
+        <label>Descripción (opcional)<textarea name="descripcion" rows="3"></textarea></label>
+        <label>Precio en pesos, sin centavos<input name="precio" inputmode="numeric" required></label>
+        <div class="botones">
+          <button class="boton cancelar" type="button">Cancelar</button>
+          <button class="boton principal">Guardar cambios</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="ventana-ajustar" aria-labelledby="titulo-ajustar">
+    <h2 id="titulo-ajustar">Ajustar stock</h2>
+    <p class="de-producto"></p>
+    <form id="form-ajustar" autocomplete="off">
+      <fieldset>
+        <div class="dos segmentos" role="radiogroup" aria-label="Tipo de movimiento">
+          <label><input type="radio" name="tipo" value="entrada" checked><span>Entrada</span></label>
+          <label><input type="radio" name="tipo" value="salida"><span>Salida</span></label>
+        </div>
+        <div id="opciones-variante" class="opciones" role="radiogroup" aria-label="Talle o color"></div>
+        <label for="cantidad-ajuste">Unidades</label>
+        <div class="contador">
+          <button class="boton" type="button" data-paso="-1" aria-label="Una menos">−</button>
+          <input id="cantidad-ajuste" name="cantidad" inputmode="numeric" required>
+          <button class="boton" type="button" data-paso="1" aria-label="Una más">+</button>
+        </div>
+        <p id="resultado-ajuste" class="resultado" aria-live="polite"></p>
+        <button id="ajustar-agregar" class="enlace" type="button">+ Agregar talle o color</button>
+        <div class="botones">
+          <button class="boton cancelar" type="button">Cancelar</button>
+          <button class="boton principal">Guardar</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="ventana-variante" aria-labelledby="titulo-variante">
+    <h2 id="titulo-variante">Agregar talle o color</h2>
+    <p class="de-producto"></p>
+    <form id="form-variante" autocomplete="off">
+      <fieldset>
+        <label><span id="texto-nombre">Talle o color</span><input name="nombre" maxlength="60"></label>
+        <label>Cantidad<input name="stock" inputmode="numeric" required></label>
+        <div class="botones">
+          <button class="boton cancelar" type="button">Cancelar</button>
+          <button class="boton principal">Guardar</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="ventana-detalles" aria-labelledby="detalle-nombre">
+    <h2 id="detalle-nombre"></h2>
+    <p id="detalle-descripcion" class="descripcion"></p>
+    <dl class="datos">
+      <div><dt>Precio</dt><dd id="detalle-precio"></dd></div>
+      <div><dt>Cantidad total</dt><dd id="detalle-cantidad"></dd></div>
+      <div><dt>Estado</dt><dd><span id="detalle-estado" class="estado"></span></dd></div>
+    </dl>
+    <h3>Talles o colores</h3>
+    <ul id="detalle-variantes" class="variantes"></ul>
+    <div class="botones">
+      <button class="boton cancelar" type="button">Cerrar</button>
+      <button class="boton" type="button" data-accion="editar">Editar</button>
+      <button class="boton principal" type="button" data-accion="ajustar">Ajustar stock</button>
+    </div>
+  </dialog>
+
+  <dialog id="ventana-eliminar" aria-labelledby="titulo-eliminar">
+    <h2 id="titulo-eliminar">¿Eliminar este producto?</h2>
+    <form id="form-eliminar">
+      <fieldset>
+        <p id="texto-eliminar"></p>
+        <div class="botones">
+          <button class="boton cancelar" type="button">Cancelar</button>
+          <button class="boton principal">Sí, eliminar</button>
+        </div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog id="ventana-importar" aria-labelledby="titulo-importar">
+    <h2 id="titulo-importar"></h2>
+    <p id="texto-importar" role="status"></p>
+    <progress id="progreso-importar" aria-labelledby="titulo-importar"></progress>
+    <div id="avisos-importar" hidden>
+      <h3>Para revisar</h3>
+      <ul id="lista-avisos"></ul>
+    </div>
+    <div class="botones">
+      <button class="boton principal cancelar" type="button">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- ===== Moldes: no se ven, el código los copia ===== -->
+  <template id="molde-fila">
+    <tr role="row">
+      <td role="cell" class="col-elegir"><input type="checkbox"></td>
+      <td role="cell" class="col-producto">
+        <span class="miniatura" aria-hidden="true"><svg><use href="#i-productos"/></svg></span>
+        <button class="nombre" type="button"></button>
+      </td>
+      <td role="cell" class="col-variantes" data-etiqueta="Talles o colores"></td>
+      <td role="cell" class="col-cantidad" data-etiqueta="Cantidad"></td>
+      <td role="cell" class="col-estado" data-etiqueta="Estado"><span class="estado"></span></td>
+      <td role="cell" class="col-precio" data-etiqueta="Precio"></td>
+      <td role="cell" class="col-acciones">
+        <button class="icono abrir-acciones" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="#i-puntos"/></svg></button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="molde-opcion">
+    <label><input type="radio" name="variante"><span class="opcion-nombre"></span><span class="opcion-stock"></span></label>
+  </template>
+
+  <template id="molde-variante">
+    <li><span class="variante-nombre"></span><span class="estado"></span><strong></strong></li>
+  </template>
+
+  <template id="molde-notificacion">
+    <button type="button"><span><strong></strong><small></small></span><span class="estado"></span></button>
+  </template>
+</body>
+</html>

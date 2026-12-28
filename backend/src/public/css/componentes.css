@@ -1,0 +1,174 @@
+/* componentes.css: piezas que se repiten: botones, campos, estados, menús, ventanas y avisos. */
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1px solid var(--borde-campo);
+  border-radius: 7px;
+  background: var(--blanco);
+  color: var(--texto-medio);
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background var(--rapido), border-color var(--rapido);
+}
+.boton:hover:enabled { background: var(--suave); }
+.boton:disabled { opacity: .5; }
+
+.principal { background: var(--bordo); border-color: var(--bordo); color: white; font-weight: 600; }
+.principal:hover:enabled { background: var(--bordo-oscuro); }
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  color: var(--texto-medio);
+  transition: background var(--rapido);
+}
+.icono:hover, .icono[aria-expanded=true] { background: var(--elegido); }
+
+.enlace { min-height: 46px; color: var(--bordo); font-weight: 600; font-size: 15px; }
+.enlace:hover { text-decoration: underline; }
+
+/* ---------- Campos ---------- */
+
+input:not([type=checkbox], [type=radio]), select, textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--borde-campo);
+  border-radius: 7px;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit; /* 16 px o más: así el iPhone no hace zoom al escribir */
+  transition: border-color var(--rapido);
+}
+input:hover, select:hover, textarea:hover { border-color: #a9abb3; }
+input[readonly], textarea[readonly] { background: var(--suave); }
+textarea { resize: vertical; }
+::placeholder { color: var(--texto-suave); opacity: 1; }
+
+input[type=checkbox], input[type=radio] { width: 19px; height: 19px; margin: 0; accent-color: var(--bordo); }
+
+/* ---------- Estado: puntito y texto, para no depender solo del color ---------- */
+
+.estado { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; }
+.estado.disponible { color: var(--verde-texto); }
+.estado.disponible::before { background: var(--verde); }
+.estado.bajo { color: var(--amarillo-texto); }
+.estado.bajo::before { background: var(--amarillo); }
+.estado.sin { color: var(--rojo-texto); }
+.estado.sin::before { background: var(--rojo); }
+
+/* ---------- Menús desplegables ---------- */
+
+.desplegable {
+  inset: auto; /* desplegable.js calcula el lugar */
+  width: 250px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--blanco);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+}
+.desplegable:popover-open { animation: aparecer .14s ease; }
+.desplegable label { display: block; margin-bottom: 14px; font-size: 14px; }
+.desplegable > .boton { width: 100%; }
+
+.menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--texto-medio);
+  font-size: 15px;
+  text-align: left;
+  transition: background var(--rapido);
+}
+.menu button:hover { background: var(--elegido); }
+.menu button svg { width: 18px; height: 18px; }
+.menu .peligro { color: var(--rojo-texto); }
+
+#menu-acciones { width: 210px; padding: 6px; }
+
+#panel-notificaciones { width: 350px; }
+#panel-notificaciones h2 { margin-bottom: 8px; font-size: 17px; }
+#sin-notificaciones { color: var(--texto-suave); font-size: 15px; }
+#lista-notificaciones { margin: 0 -8px; }
+#lista-notificaciones strong { display: block; color: var(--texto); font-weight: 600; overflow-wrap: anywhere; }
+#lista-notificaciones small { font-size: 14px; overflow-wrap: anywhere; }
+
+/* ---------- Ventanas ---------- */
+
+dialog {
+  width: calc(100% - 24px);
+  max-width: 480px;
+  max-height: calc(100dvh - 24px);
+  padding: 24px 20px;
+  overflow-y: auto;
+  background: var(--blanco);
+  color: var(--texto);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(20, 20, 30, .25);
+}
+dialog[open] { animation: aparecer .2s ease; }
+dialog::backdrop { background: rgba(20, 20, 25, .45); }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset > label, .dos > label { display: block; margin-top: 16px; font-size: 15px; }
+dialog h2, .de-producto, .descripcion, #texto-eliminar { overflow-wrap: anywhere; }
+.de-producto, .descripcion { margin-top: 4px; color: var(--texto-suave); }
+.descripcion { white-space: pre-line; }
+#texto-eliminar { margin-top: 10px; color: var(--texto-medio); }
+
+.botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.botones .boton { flex: 1 1 auto; }
+
+@media (min-width: 480px) {
+  dialog { padding: 28px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .botones .boton { flex: none; }
+}
+
+/* ---------- Avisos ---------- */
+
+#mensaje { position: fixed; z-index: 4; right: 16px; bottom: 16px; left: 16px; max-width: 420px; margin-left: auto; }
+dialog #mensaje { position: sticky; top: 0; right: auto; bottom: auto; left: auto; max-width: none; margin: 0 0 18px; }
+
+#mensaje-caja {
+  padding: 14px 16px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--verde);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  animation: aparecer .2s ease;
+}
+#mensaje-caja.error { border-left-color: var(--rojo); }
+.mensaje-botones { display: flex; gap: 20px; margin-top: 4px; }
+.mensaje-botones button { min-height: 44px; color: var(--texto-medio); font-weight: 600; }
+#mensaje-accion { color: var(--bordo); }
