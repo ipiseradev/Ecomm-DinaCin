@@ -1,0 +1,30 @@
+# Variables de entorno (contraseñas y tokens)
+.env
+.env.*
+!.env.example
+
+# Dependencias y registros
+node_modules/
+*.log
+
+# Respaldos y volcados de la base
+copias/
+respaldos/
+*.bak
+*.dump
+*.backup
+*.backup.sql
+*.sql.gz
+
+# Planillas (tienen costos)
+*.xlsx
+*.xls
+
+# Imágenes de referencia ajenas
+referencia*
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/

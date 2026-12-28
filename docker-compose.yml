@@ -1,0 +1,20 @@
+# Base de datos para desarrollo. Las contraseñas salen de backend/.env:
+#   docker compose --env-file backend/.env up -d
+name: ecomm-dinacin
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en backend/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-dinascin}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./backend/db:/scripts:ro
+
+volumes:
+  db-data:
