@@ -5,3 +5,18 @@ const formato = new Intl.NumberFormat('es-AR', {
 });
 
 export const enPesos = (precio) => formato.format(precio);
+
+const CONECTORES = new Set(['a', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'y']);
+
+// Solo para mostrar: "LABIAL EN BARRA 3 U" -> "Labial en Barra 3 u". Las palabras que no
+// están enteras en mayúsculas se dejan como vienen.
+export const nombreParaMostrar = (nombre) =>
+  nombre.replace(/\p{L}+/gu, (palabra, lugar) => {
+    if (palabra !== palabra.toUpperCase()) return palabra;
+    const minuscula = palabra.toLowerCase();
+    // La "U" de unidades, después de un número: "12 U", "6U".
+    if (palabra === 'U' && /\d\s*$/.test(nombre.slice(0, lugar))) return minuscula;
+    if (palabra.length === 1) return lugar > 0 && CONECTORES.has(minuscula) ? minuscula : palabra;
+    if (lugar > 0 && CONECTORES.has(minuscula)) return minuscula;
+    return palabra[0] + minuscula.slice(1);
+  });

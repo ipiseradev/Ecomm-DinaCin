@@ -4,7 +4,7 @@
 
 import { traerProductos } from './api.js';
 import { agregarAlCarrito, avisarCarga, comprarAhora, usarCatalogo } from './carrito-panel.js';
-import { enPesos } from './formato.js';
+import { enPesos, nombreParaMostrar } from './formato.js';
 
 const buscarId = (id) => document.getElementById(id);
 const grilla = buscarId('grilla');
@@ -53,15 +53,37 @@ function mostrar() {
 function elegirCategoria(elegida) {
   categoria = elegida;
   for (const boton of categorias.children) {
-    boton.setAttribute('aria-pressed', boton.dataset.categoria === categoria);
+    const activa = boton.dataset.categoria === categoria;
+    boton.setAttribute('aria-pressed', activa);
+    // En celular la fila se desliza: la elegida queda al centro, sin mover la página.
+    if (activa) categorias.scrollTo({ left: boton.offsetLeft - (categorias.clientWidth - boton.offsetWidth) / 2 });
   }
   if (productos.length > 0) mostrar();
 }
 
-function armarTarjeta({ id, nombre, precio }) {
+// La foto es opcional: hoy el backend no manda ninguna. Cuando mande "imagen" (la dirección
+// de la foto), se muestra sola. Si no carga, queda el dibujo de la categoría.
+function ponerFoto(marco, direccion, nombre) {
+  const foto = document.createElement('img');
+  foto.alt = nombre;
+  foto.loading = 'lazy';
+  foto.addEventListener('error', () => foto.remove());
+  foto.src = direccion;
+  marco.append(foto);
+}
+
+function armarTarjeta({ id, nombre: original, precio, categoria: suya, imagen }) {
   const tarjeta = buscarId('molde-producto').content.cloneNode(true).firstElementChild;
+  const nombre = nombreParaMostrar(original);
   tarjeta.dataset.id = id;
-  tarjeta.querySelector('h3').textContent = nombre;
+  const titulo = tarjeta.querySelector('h3');
+  titulo.textContent = nombre;
+  titulo.title = nombre; // si no entra en dos líneas, se ve entero al pasar el mouse
+  const dibujo = suya ? simplificar(suya).replaceAll(' ', '-') : 'otros';
+  if (document.getElementById(`cat-${dibujo}`)) {
+    tarjeta.querySelector('.imagen use').setAttribute('href', `#cat-${dibujo}`);
+  }
+  if (imagen) ponerFoto(tarjeta.querySelector('.imagen'), imagen, nombre);
   tarjeta.querySelector('.precio').textContent = enPesos(precio);
   tarjeta.querySelector('.agregar').setAttribute('aria-label', `Agregar al carrito: ${nombre}`);
   tarjeta.querySelector('.comprar').setAttribute('aria-label', `Comprar ahora: ${nombre}`);

@@ -4,7 +4,8 @@
 import {
   CANTIDAD_MAXIMA, alCambiarEnOtraPestana, cambiarCantidad, cantidadDe, dejarSolo, quitar, verArticulos,
 } from './carrito.js';
-import { enPesos } from './formato.js';
+import { enPesos, nombreParaMostrar } from './formato.js';
+import { actualizarPago, iniciarPago } from './pago.js';
 import { finalizarPedido, sePuedeFinalizar } from './pedido.js';
 
 const buscarId = (id) => document.getElementById(id);
@@ -46,6 +47,7 @@ function dibujar() {
   lista.replaceChildren(...lineas.map(armarLinea));
   buscarId('carrito-total').textContent = enPesos(sumarTotal(lineas));
   buscarId('carrito-resumen').hidden = lineas.length === 0;
+  actualizarPago(lineas.length > 0);
 
   const texto = textoEstado(lineas.length > 0);
   estado.textContent = texto;
@@ -58,11 +60,17 @@ function dibujar() {
   const numero = buscarId('carrito-unidades');
   numero.textContent = unidades;
   numero.hidden = unidades === 0;
-  buscarId('abrir-carrito').setAttribute('aria-label',
-    `Carrito, ${unidades} ${unidades === 1 ? 'unidad' : 'unidades'}`);
+  const etiqueta = `Carrito, ${unidades} ${unidades === 1 ? 'unidad' : 'unidades'}`;
+  buscarId('abrir-carrito').setAttribute('aria-label', etiqueta);
+
+  const flotante = buscarId('carrito-flotante');
+  buscarId('flotante-unidades').textContent = unidades;
+  flotante.setAttribute('aria-label', etiqueta);
+  flotante.hidden = unidades === 0;
 }
 
-function armarLinea({ id, nombre, precio, cantidad }) {
+function armarLinea({ id, nombre: original, precio, cantidad }) {
+  const nombre = nombreParaMostrar(original); // el pedido por WhatsApp usa el original
   const linea = buscarId('molde-linea').content.cloneNode(true).firstElementChild;
   linea.dataset.id = id;
   linea.querySelector('h3').textContent = nombre;
@@ -135,12 +143,19 @@ export function avisarCarga(huboFalla) {
 
 export function iniciarCarrito(volverACargar) {
   buscarId('abrir-carrito').addEventListener('click', abrir);
+  buscarId('carrito-flotante').addEventListener('click', abrir);
   buscarId('cerrar-carrito').addEventListener('click', () => panel.close());
   buscarId('seguir-comprando').addEventListener('click', () => panel.close());
   panel.addEventListener('click', (evento) => {
     if (evento.target === panel) panel.close(); // tocó afuera del panel
   });
-  panel.addEventListener('close', () => { sacados = 0; }); // el aviso se muestra una sola vez
+  panel.addEventListener('close', () => {
+    sacados = 0; // el aviso se muestra una sola vez
+    // Si se abrió con el botón flotante y el carrito quedó vacío, ese botón ya no está.
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) buscarId('abrir-carrito').focus({ preventScroll: true });
+    });
+  });
 
   lista.addEventListener('click', tocarLinea);
   reintentar.addEventListener('click', volverACargar);
@@ -153,6 +168,7 @@ export function iniciarCarrito(volverACargar) {
     if (lineas.length > 0) finalizarPedido(lineas, sumarTotal(lineas)); // no vacía el carrito
   });
 
+  iniciarPago(armarLineas);
   alCambiarEnOtraPestana(dibujar);
   dibujar();
 }

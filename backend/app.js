@@ -14,6 +14,10 @@ for (const nombre of ['ADMIN_PASSWORD', 'SESSION_SECRET']) {
     }
 }
 
+// Caddy está adelante, en la misma máquina o en la red privada: se le cree la IP
+// real y si el pedido llegó por https. A una dirección pública no se le cree
+app.set('trust proxy', 'loopback, uniquelocal');
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false })); // lee el formulario de login
 
@@ -24,6 +28,8 @@ app.use(session({
     cookie: {
         httpOnly: true,
         sameSite: 'lax',
+        // En producción la cookie viaja solo por https. En localhost (http) el login sigue andando
+        secure: process.env.NODE_ENV === 'production' ? true : 'auto',
         maxAge: 1000 * 60 * 60 * 24 * 7 // 7 dias
     }
 }));
