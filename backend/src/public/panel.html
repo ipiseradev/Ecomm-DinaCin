@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Productos - Dinas Cin</title>
+  <title>Panel - Dinas Cin</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/estructura.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/productos.css">
+  <link rel="stylesheet" href="css/pedidos.css">
   <script type="module" src="js/panel.js"></script>
 </head>
 <body>
@@ -61,9 +62,9 @@
         <a class="seccion" href="#productos" aria-current="page" title="Productos">
           <svg aria-hidden="true"><use href="#i-productos"/></svg><span>Productos</span>
         </a>
-        <button class="seccion" type="button" disabled title="Pedidos (próximamente)">
-          <svg aria-hidden="true"><use href="#i-pedidos"/></svg><span>Pedidos</span><small>Próximamente</small>
-        </button>
+        <a class="seccion" href="#pedidos" title="Pedidos">
+          <svg aria-hidden="true"><use href="#i-pedidos"/></svg><span>Pedidos</span>
+        </a>
         <button class="seccion" type="button" disabled title="Proveedores (próximamente)">
           <svg aria-hidden="true"><use href="#i-proveedores"/></svg><span>Proveedores</span><small>Próximamente</small>
         </button>
@@ -142,7 +143,52 @@
       <div id="cargando" class="cargando" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <p id="vacio" hidden></p>
     </main>
+
+    <main id="pedidos" aria-labelledby="titulo-pedidos" hidden>
+      <h1 id="titulo-pedidos">Pedidos</h1>
+      <p class="pedidos-nota">Compras hechas con Mercado Pago. Solo las que dicen "Pagado" están cobradas. Los pedidos por WhatsApp llegan al chat y no aparecen acá.</p>
+      <div class="pedidos-controles">
+        <label>Mostrar
+          <select id="filtro-pedidos">
+            <option value="">Todos</option>
+            <option value="pagado">Pagados</option>
+            <option value="pendiente">Pendientes de pago</option>
+            <option value="rechazado">Rechazados</option>
+            <option value="devuelto">Devueltos</option>
+            <option value="error">No se pudieron iniciar</option>
+          </select>
+        </label>
+        <button id="actualizar-pedidos" class="boton" type="button" aria-label="Actualizar pedidos" title="Actualizar pedidos">
+          <svg aria-hidden="true"><use href="#i-actualizar"/></svg>
+        </button>
+      </div>
+      <p id="resumen-pedidos" role="status"></p>
+      <ul id="lista-pedidos" class="lista-pedidos"></ul>
+      <p id="sin-pedidos" hidden></p>
+    </main>
   </div>
+
+  <!-- Molde de un pedido: no se ve. pedidos.js lo copia por cada uno. -->
+  <template id="molde-pedido">
+    <li class="pedido">
+      <p class="pedido-alerta" hidden>Atención: se cobró pero no alcanzaba el stock. Revisá antes de entregar.</p>
+      <div class="pedido-cabecera">
+        <h2 class="pedido-numero"></h2>
+        <span class="pedido-fecha"></span>
+        <span class="pedido-codigo"></span>
+      </div>
+      <div class="pedido-resumen">
+        <span class="estado"></span>
+        <strong class="pedido-total"></strong>
+      </div>
+      <ul class="pedido-items"></ul>
+      <div class="comprador">
+        <strong class="comprador-nombre"></strong>
+        <a class="comprador-telefono"></a>
+        <span class="comprador-email"></span>
+      </div>
+    </li>
+  </template>
 
   <!-- ===== Menús desplegables ===== -->
   <div id="menu-acciones" class="desplegable menu" popover="manual">

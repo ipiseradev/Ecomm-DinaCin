@@ -45,6 +45,7 @@ app.get('/', (req, res) => res.send('Backend server is running'));
 app.use('/productos', require('./src/routes/productos'));
 app.use('/pagos', require('./src/routes/pagos'));
 app.use('/stock', require('./src/routes/stock'));
+app.use('/pedidos', require('./src/routes/pedidos'));
 app.use(require('./src/middleware/errores')); // siempre último
 
 app.listen(PORT, () => console.log('La App está corriendo en el puerto: ' + PORT));

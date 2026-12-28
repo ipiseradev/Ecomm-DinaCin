@@ -12,7 +12,7 @@ function abrir(abierto) {
 export function iniciarMenuLateral() {
   boton.addEventListener('click', () => abrir(true));
   document.getElementById('velo').addEventListener('click', () => abrir(false));
-  lateral.querySelector('a').addEventListener('click', () => abrir(false));
+  for (const enlace of lateral.querySelectorAll('a')) enlace.addEventListener('click', () => abrir(false));
   document.addEventListener('keydown', ({ key }) => {
     if (key === 'Escape' && lateral.classList.contains('abierto')) {
       abrir(false);

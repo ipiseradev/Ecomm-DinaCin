@@ -1,0 +1,43 @@
+/* pedidos.css: la página Pedidos. Primero celular. */
+
+/* El buscador es de productos: en Pedidos no se ve, pero guarda su lugar en pantallas anchas. */
+.buscador.no-se-usa { visibility: hidden; }
+@media (max-width: 719px) { .buscador.no-se-usa { display: none; } }
+
+.pedidos-nota { margin-top: 4px; color: var(--texto-suave); font-size: 15px; }
+
+.pedidos-controles { display: flex; align-items: flex-end; gap: 10px; margin: 18px 0 8px; }
+.pedidos-controles label { flex: 1; max-width: 280px; font-size: 14px; }
+.pedidos-controles .boton { min-width: 46px; }
+
+#resumen-pedidos { color: var(--texto-suave); font-size: 15px; }
+#sin-pedidos { padding: 40px 0; color: var(--texto-suave); text-align: center; }
+
+.lista-pedidos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
+
+.pedido { padding: 16px; border: 1px solid var(--borde); border-radius: 12px; overflow-wrap: anywhere; }
+.pedido.sin-stock { border: 2px solid var(--rojo); }
+.pedido-alerta { margin: -16px -16px 14px; padding: 10px 16px; border-radius: 10px 10px 0 0; background: #fdecec; color: var(--rojo-texto); font-weight: 700; }
+
+.pedido-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.pedido-numero { font-size: 18px; }
+.pedido-fecha, .pedido-codigo { color: var(--texto-suave); font-size: 14px; }
+.pedido-codigo { width: 100%; }
+
+.pedido-resumen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 10px; }
+.pedido-total { font-size: 22px; font-weight: 700; }
+.estado.devuelto { color: var(--texto-medio); }
+.estado.devuelto::before { background: var(--texto-suave); }
+
+.pedido-items { margin-top: 12px; border-top: 1px solid var(--borde); }
+.pedido-items li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--borde); }
+.pedido-items li span:last-child { color: var(--texto-medio); white-space: nowrap; }
+
+.comprador { display: grid; margin-top: 12px; }
+.comprador strong { font-weight: 600; }
+.comprador-telefono { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; color: var(--bordo); font-weight: 600; }
+.comprador-email { color: var(--texto-medio); font-size: 15px; }
+
+@media (min-width: 900px) {
+  .lista-pedidos { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); align-items: start; }
+}

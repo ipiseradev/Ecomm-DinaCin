@@ -76,6 +76,8 @@ export const cerrarSesion = () => pedir('/logout', 'POST');
 
 export const traerProductos = () => pedir('/productos');
 export const traerStock = () => pedir('/stock');
+// estado vacío: todos
+export const traerPedidos = (estado) => pedir(`/pedidos?estado=${encodeURIComponent(estado)}`);
 
 // datos: { nombre, precio, descripcion, categoria }
 export const crearProducto = (datos) => pedir('/productos', 'POST', datos);

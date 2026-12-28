@@ -127,4 +127,30 @@ function aplicarOrden(orden) {
     });
 }
 
-module.exports = { buscarProductos, crearPedido, guardarOrden, marcarError, aplicarOrden };
+// Los mismos que acepta la base (ver db/pedidos.sql)
+const ESTADOS = ['pendiente', 'pagado', 'rechazado', 'devuelto', 'error'];
+const MAXIMO_EN_LISTA = 200;
+
+// Para el panel, los más nuevos primero. Con estado vacío vienen todos
+async function listarPedidos(estado) {
+    const { rows } = await pool.query(
+        `SELECT p.id, p.referencia, p.nombre, p.telefono, p.email, p.total, p.estado,
+                p.sin_stock, p.creado_en,
+                COALESCE(
+                    json_agg(json_build_object('nombre', i.nombre, 'cantidad', i.cantidad, 'precio', i.precio)
+                             ORDER BY i.id) FILTER (WHERE i.id IS NOT NULL),
+                    '[]'
+                ) AS items
+         FROM pedidos p LEFT JOIN pedido_items i ON i.pedido_id = p.id
+         WHERE $1 = '' OR p.estado = $1
+         GROUP BY p.id
+         ORDER BY p.creado_en DESC, p.id DESC
+         LIMIT $2`,
+        [estado, MAXIMO_EN_LISTA]
+    );
+    return rows;
+}
+
+module.exports = {
+    ESTADOS, buscarProductos, crearPedido, guardarOrden, marcarError, aplicarOrden, listarPedidos
+};

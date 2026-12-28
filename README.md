@@ -24,8 +24,9 @@ Los productos todavía se muestran con una imagen provisoria.
 - Búsqueda, filtro por disponibilidad y orden por nombre, cantidad o precio.
 - Importación desde `.xlsx` o `.csv` (hasta 10 MB). Necesita las columnas "Producto" y "Precio", admite "Talle o color", "Cantidad" y "Descripción", y no modifica lo ya cargado. No importa la categoría.
 - Exportación a `.csv`.
+- Pedidos hechos con Mercado Pago: estado, total, productos y datos del comprador, con filtro por estado y aviso cuando se cobró sin stock suficiente. Es solo para consultar.
 
-Las secciones Inicio, Pedidos, Proveedores, Reportes y Configuración figuran como "Próximamente".
+Las secciones Inicio, Proveedores, Reportes y Configuración figuran como "Próximamente".
 
 ## Tecnologías
 
@@ -152,6 +153,7 @@ npm start        # o "npm run dev" para que se reinicie al guardar cambios
 | `GET /pagos/disponible` | No | Indica si el pago online está configurado |
 | `POST /pagos/ordenes` | No | Crea la orden (`nombre`, `telefono`, `email`, `items: [{id, cantidad}]`) y devuelve la `url` de pago. Máximo 10 cada 15 minutos |
 | `POST /pagos/webhook` | Firma | Aviso de Mercado Pago |
+| `GET /pedidos?estado=` | Sí | Lista los últimos 200 pedidos, del más nuevo al más viejo |
 
 Los precios son enteros, en pesos argentinos.
 
@@ -165,7 +167,7 @@ El servidor calcula los precios desde la base y revisa el stock antes de crear l
 
 El stock no se reserva mientras la persona paga. Como la tienda no deja elegir talle ni color, se descuenta de la variante con más stock. Las devoluciones no reponen stock.
 
-Para ver los últimos pedidos (el panel todavía no los muestra):
+Los pedidos se ven en el panel, en la sección Pedidos. También se pueden consultar en la base:
 
 ```sql
 SELECT id, creado_en, estado, sin_stock, nombre, telefono, total FROM pedidos ORDER BY id DESC LIMIT 20;
@@ -173,7 +175,6 @@ SELECT id, creado_en, estado, sin_stock, nombre, telefono, total FROM pedidos OR
 
 ## Pendientes
 
-- **Pedidos en el panel:** hoy se consultan en la base.
 - **Sesiones:** se guardan en la memoria del servidor, así que al reiniciar hay que volver a ingresar.
 - **Tests:** no hay pruebas automáticas.
 - **Fotos de productos.**
