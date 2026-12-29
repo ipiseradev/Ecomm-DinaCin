@@ -35,6 +35,7 @@ export function armarProductos(productos, filasDeStock) {
       nombre: p.nombre,
       descripcion: p.descripcion ?? '',
       categoria: p.categoria ?? '',
+      foto: p.foto ?? null,
       precio: p.precio,
       variantes,
       cantidad: variantes.reduce((total, v) => total + v.stock, 0),

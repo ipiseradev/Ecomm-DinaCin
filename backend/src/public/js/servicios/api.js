@@ -2,6 +2,7 @@
 // Si algo sale mal, siempre lanza un ErrorApi con un mensaje listo para mostrar.
 
 const ESPERA_MAXIMA = 10000; // 10 segundos
+const ESPERA_FOTO = 90000;
 
 export class ErrorApi extends Error {
   // estado: el código que respondió el servidor (0 si no hubo respuesta).
@@ -16,7 +17,8 @@ export class ErrorApi extends Error {
 // Pasa a true cuando el servidor avisa que ya no hay sesión y se vuelve al login.
 export let sesionVencida = false;
 
-async function pedir(ruta, metodo = 'GET', datos) {
+// archivo: para mandar una foto tal cual, en lugar de datos.
+async function pedir(ruta, metodo = 'GET', datos, archivo) {
   const guarda = metodo !== 'GET';
   let respuesta;
   let contenido;
@@ -24,9 +26,10 @@ async function pedir(ruta, metodo = 'GET', datos) {
   try {
     respuesta = await fetch(ruta, {
       method: metodo,
-      headers: datos ? { 'Content-Type': 'application/json' } : {},
-      body: datos ? JSON.stringify(datos) : undefined,
-      signal: AbortSignal.timeout(ESPERA_MAXIMA),
+      headers: archivo ? { 'Content-Type': archivo.type } : datos ? { 'Content-Type': 'application/json' } : {},
+      body: archivo ?? (datos ? JSON.stringify(datos) : undefined),
+      // Subir una foto con datos del celular puede tardar bastante más.
+      signal: AbortSignal.timeout(archivo ? ESPERA_FOTO : ESPERA_MAXIMA),
     });
     contenido = await respuesta.text();
   } catch {
@@ -84,7 +87,10 @@ export const crearProducto = (datos) => pedir('/productos', 'POST', datos);
 export const editarProducto = (id, datos) => pedir(`/productos/${id}`, 'PUT', datos);
 export const eliminarProducto = (id) => pedir(`/productos/${id}`, 'DELETE');
 
-export const crearVariante = (productoId, nombre, stock) =>
+export const subirFoto = (id, archivo) => pedir(`/productos/${id}/foto`, 'PUT', undefined, archivo);
+export const quitarFoto = (id) => pedir(`/productos/${id}/foto`, 'DELETE');
+
+export const crearVariante =(productoId, nombre, stock) =>
   pedir('/stock', 'POST', { productoId, nombre, stock });
 
 export const cambiarStock = (varianteId, cambio) =>

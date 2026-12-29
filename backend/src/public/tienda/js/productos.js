@@ -61,8 +61,7 @@ function elegirCategoria(elegida) {
   if (productos.length > 0) mostrar();
 }
 
-// La foto es opcional: hoy el backend no manda ninguna. Cuando mande "imagen" (la dirección
-// de la foto), se muestra sola. Si no carga, queda el dibujo de la categoría.
+// La foto es opcional. Si el producto no tiene, o no carga, queda el dibujo de la categoría.
 function ponerFoto(marco, direccion, nombre) {
   const foto = document.createElement('img');
   foto.alt = nombre;
@@ -72,7 +71,7 @@ function ponerFoto(marco, direccion, nombre) {
   marco.append(foto);
 }
 
-function armarTarjeta({ id, nombre: original, precio, categoria: suya, imagen }) {
+function armarTarjeta({ id, nombre: original, precio, categoria: suya, foto }) {
   const tarjeta = buscarId('molde-producto').content.cloneNode(true).firstElementChild;
   const nombre = nombreParaMostrar(original);
   tarjeta.dataset.id = id;
@@ -83,7 +82,7 @@ function armarTarjeta({ id, nombre: original, precio, categoria: suya, imagen })
   if (document.getElementById(`cat-${dibujo}`)) {
     tarjeta.querySelector('.imagen use').setAttribute('href', `#cat-${dibujo}`);
   }
-  if (imagen) ponerFoto(tarjeta.querySelector('.imagen'), imagen, nombre);
+  if (foto) ponerFoto(tarjeta.querySelector('.imagen'), foto, nombre);
   tarjeta.querySelector('.precio').textContent = enPesos(precio);
   tarjeta.querySelector('.agregar').setAttribute('aria-label', `Agregar al carrito: ${nombre}`);
   tarjeta.querySelector('.comprar').setAttribute('aria-label', `Comprar ahora: ${nombre}`);

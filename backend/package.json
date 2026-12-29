@@ -19,6 +19,7 @@
     "express-rate-limit": "^8.7.6",
     "express-session": "^1.19.0",
     "mercadopago": "^3.7.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6"
   }
 }

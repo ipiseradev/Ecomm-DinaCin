@@ -40,6 +40,13 @@ app.use(require('./src/routes/auth'));
 // El panel solo se muestra con sesión. Va antes de express.static, que es quien lo entrega
 app.use(protegerPanel);
 app.use(express.static('src/public'));
+// Las fotos están fuera del repo. Cada foto nueva tiene otro nombre: se pueden guardar mucho tiempo
+app.use('/fotos', express.static(require('./src/fotos').CARPETA, {
+    index: false,
+    immutable: true,
+    maxAge: '1y',
+    setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff')
+}));
 
 app.get('/', (req, res) => res.send('Backend server is running'));
 app.use('/productos', require('./src/routes/productos'));

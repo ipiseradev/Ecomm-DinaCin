@@ -13,13 +13,14 @@ Tienda online de maquillaje, skincare y accesorios, con un panel de administraci
 - Enlaces a WhatsApp, Instagram y TikTok.
 - Los datos de contacto y el texto de aviso se cambian en `backend/src/public/tienda/js/config.js`.
 
-Los productos todavía se muestran con una imagen provisoria.
+Los productos sin foto muestran un dibujo según la categoría.
 
 ### Panel (`/panel.html`)
 
 - Ingreso con contraseña, con un máximo de 5 intentos fallidos cada 15 minutos.
 - Alta, edición, duplicado y eliminación de productos, con categoría y descripción.
 - Stock por talle o color, con entradas y salidas.
+- Una foto por producto (JPG, PNG o WebP, hasta 12 MB), que el servidor achica a 1000 px y convierte a WebP.
 - Estados "Disponible", "Stock bajo" (2 unidades o menos) y "Sin stock", con avisos.
 - Búsqueda, filtro por disponibilidad y orden por nombre, cantidad o precio.
 - Importación desde `.xlsx` o `.csv` (hasta 10 MB). Necesita las columnas "Producto" y "Precio", admite "Talle o color", "Cantidad" y "Descripción", y no modifica lo ya cargado. No importa la categoría.
@@ -118,6 +119,7 @@ docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v O
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/stock.sql
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/categorias.sql
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/pedidos.sql
+docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/fotos.sql
 ```
 
 - `schema.sql` crea `productos` y carga dos productos de ejemplo. Corrélo una sola vez: cada ejecución los vuelve a agregar.
@@ -173,8 +175,22 @@ Los pedidos se ven en el panel, en la sección Pedidos. También se pueden consu
 SELECT id, creado_en, estado, sin_stock, nombre, telefono, total FROM pedidos ORDER BY id DESC LIMIT 20;
 ```
 
+## Fotos y respaldos
+
+Las fotos se guardan en `FOTOS_DIR` (por defecto, `dinacin-fotos` al lado del proyecto) y la base guarda solo su dirección.
+
+```bash
+bash backend/scripts/backup.sh
+```
+
+Respalda la base y las fotos en `dinacin-respaldos`, al lado del proyecto. Necesita `pg_dump`; si la base corre en Docker, usá `CONTENEDOR_DB=nombre-del-contenedor`. Conviene copiar los respaldos a otra máquina.
+
+| Método y ruta | Sesión | Qué hace |
+|---|---|---|
+| `PUT /productos/:id/foto` | Sí | Sube o reemplaza la foto (el archivo en el cuerpo) |
+| `DELETE /productos/:id/foto` | Sí | Quita la foto |
+
 ## Pendientes
 
 - **Sesiones:** se guardan en la memoria del servidor, así que al reiniciar hay que volver a ingresar.
 - **Tests:** no hay pruebas automáticas.
-- **Fotos de productos.**

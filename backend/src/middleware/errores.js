@@ -7,7 +7,8 @@ module.exports = (error, req, res, next) => {
     const status = error.status >= 400 && error.status < 500 ? error.status : 500;
     if (status === 500) console.error(error);
 
-    res.status(status).json({
-        error: status === 500 ? "Algo salió mal. Probá de nuevo en un rato" : "El pedido no es válido"
-    });
+    let mensaje = status === 500 ? "Algo salió mal. Probá de nuevo en un rato" : "El pedido no es válido";
+    if (status === 413) mensaje = "El archivo es demasiado grande";
+
+    res.status(status).json({ error: mensaje });
 };

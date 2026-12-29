@@ -39,15 +39,27 @@ td { padding: 0; }
 .col-producto { display: flex; align-items: center; gap: 12px; }
 
 .miniatura {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
   border-radius: 7px;
   background: var(--elegido);
   color: #8b8e97;
 }
+.miniatura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Foto del producto ---------- */
+
+.marco-foto { display: grid; place-items: center; aspect-ratio: 1; max-height: 45dvh; margin: 16px auto 0; overflow: hidden; border-radius: 10px; background: var(--elegido); }
+.marco-foto img { width: 100%; height: 100%; object-fit: cover; }
+#sin-foto { display: grid; justify-items: center; gap: 8px; color: var(--texto-suave); }
+#sin-foto svg { width: 48px; height: 48px; }
+#estado-foto { min-height: 1.45em; margin-top: 8px; color: var(--texto-medio); text-align: center; }
+#ventana-foto .botones { margin-top: 8px; }
 
 .nombre { min-height: 46px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
 .nombre:hover { text-decoration: underline; }

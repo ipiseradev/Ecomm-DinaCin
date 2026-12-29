@@ -29,6 +29,18 @@ function armarFila(producto) {
 
   fila.dataset.id = producto.id;
   poner('.nombre', producto.nombre);
+
+  // La miniatura abre la ventana de la foto. Sin foto, queda el dibujo genérico.
+  const miniatura = fila.querySelector('.miniatura');
+  miniatura.setAttribute('aria-label', `Foto de ${producto.nombre}`);
+  if (producto.foto) {
+    const foto = document.createElement('img');
+    foto.alt = '';
+    foto.loading = 'lazy';
+    foto.addEventListener('error', () => foto.remove());
+    foto.src = producto.foto;
+    miniatura.append(foto);
+  }
   poner('.col-variantes', producto.variantes.map((v) => v.nombre).join(', ') || '—');
   poner('.col-cantidad', formatearNumero(producto.cantidad));
   poner('.col-precio', formatearPrecio(producto.precio));

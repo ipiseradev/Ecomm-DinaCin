@@ -12,6 +12,7 @@ import {
   abrirAgregar, abrirAjustar, abrirDetalles, abrirDuplicar, abrirEditar, abrirEliminar, iniciarVentanas,
 } from './productos-ventanas.js';
 import { iniciarImportar } from './productos-importar.js';
+import { abrirFoto, iniciarFoto } from './productos-foto.js';
 
 const buscarId = (id) => document.getElementById(id);
 const lista = buscarId('lista');
@@ -143,6 +144,7 @@ function exportar() {
 const ACCIONES = {
   ver: abrirDetalles,
   editar: abrirEditar,
+  foto: abrirFoto,
   ajustar: abrirAjustar,
   duplicar: abrirDuplicar,
   eliminar: abrirEliminar,
@@ -151,6 +153,7 @@ const ACCIONES = {
 export function iniciarProductos() {
   iniciarVentanas({ cargar, buscarProducto, listo, avisarError });
   iniciarImportar({ cargar, traerCargados: () => productos, mostrarTodos: quitarFiltros });
+  iniciarFoto({ cargar, buscarProducto });
   iniciarNotificaciones((id) => abrirAjustar(buscarProducto(id)));
 
   buscar.addEventListener('input', mostrar);
@@ -192,6 +195,7 @@ export function iniciarProductos() {
     if (!boton) return;
     const producto = buscarProducto(Number(boton.closest('tr').dataset.id));
     if (boton.matches('.nombre')) return abrirDetalles(producto);
+    if (boton.matches('.miniatura')) return abrirFoto(producto);
     productoDelMenu = producto;
     alternarDesplegable(menuAcciones, boton);
   });

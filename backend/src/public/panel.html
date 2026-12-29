@@ -35,7 +35,8 @@
     <symbol id="i-duplicar" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></symbol>
     <symbol id="i-eliminar" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
     <symbol id="i-orden" viewBox="0 0 24 24"><path class="sube" d="M8 10l4-4 4 4"/><path class="baja" d="M8 14l4 4 4-4"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 100-7 3.500 3.500 0 000 7z"/></symbol>
+    <symbol id="i-menu"viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>
 
   <!-- Avisos. mensajes.js lo mueve adentro de la ventana que esté abierta. -->
@@ -194,6 +195,7 @@
   <div id="menu-acciones" class="desplegable menu" popover="manual">
     <button type="button" data-accion="ver">Ver detalles <svg aria-hidden="true"><use href="#i-ver"/></svg></button>
     <button type="button" data-accion="editar">Editar producto <svg aria-hidden="true"><use href="#i-editar"/></svg></button>
+    <button type="button" data-accion="foto">Foto <svg aria-hidden="true"><use href="#i-foto"/></svg></button>
     <button type="button" data-accion="ajustar">Ajustar stock <svg aria-hidden="true"><use href="#i-stock"/></svg></button>
     <button type="button" data-accion="duplicar">Duplicar <svg aria-hidden="true"><use href="#i-duplicar"/></svg></button>
     <button type="button" data-accion="eliminar" class="peligro">Eliminar <svg aria-hidden="true"><use href="#i-eliminar"/></svg></button>
@@ -282,6 +284,23 @@
         </div>
       </fieldset>
     </form>
+  </dialog>
+
+  <dialog id="ventana-foto" aria-labelledby="titulo-foto">
+    <h2 id="titulo-foto">Foto del producto</h2>
+    <p id="nombre-foto" class="de-producto"></p>
+    <div class="marco-foto">
+      <img id="vista-foto" alt="" hidden>
+      <div id="sin-foto"><svg aria-hidden="true"><use href="#i-foto"/></svg><span>Todavía no tiene foto</span></div>
+    </div>
+    <p id="estado-foto" role="status"></p>
+    <!-- Sin "capture": así el celular deja elegir entre la cámara y la galería. -->
+    <input id="archivo-foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <div class="botones">
+      <button id="quitar-foto" class="boton" type="button">Quitar foto</button>
+      <button id="elegir-foto" class="boton principal" type="button">Sacar o elegir foto</button>
+      <button class="boton cancelar" type="button">Cerrar</button>
+    </div>
   </dialog>
 
   <dialog id="ventana-ajustar" aria-labelledby="titulo-ajustar">
@@ -373,7 +392,7 @@
     <tr role="row">
       <td role="cell" class="col-elegir"><input type="checkbox"></td>
       <td role="cell" class="col-producto">
-        <span class="miniatura" aria-hidden="true"><svg><use href="#i-productos"/></svg></span>
+        <button class="miniatura" type="button" title="Foto"><svg aria-hidden="true"><use href="#i-productos"/></svg></button>
         <button class="nombre" type="button"></button>
       </td>
       <td role="cell" class="col-variantes" data-etiqueta="Talles o colores"></td>

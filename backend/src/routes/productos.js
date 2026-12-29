@@ -1,5 +1,7 @@
-const router = require('express').Router();
+const express = require('express');
+const router = express.Router();
 const pool = require('../db');
+const { guardarFoto, borrarFoto } = require('../fotos');
 const { requireAdmin } = require('../middleware/auth');
 const CATEGORIAS = require('../categorias');
 
@@ -59,8 +61,60 @@ router.delete('/:id', requireAdmin, async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return noEncontrado(res);
 
-    const { rowCount } = await pool.query('DELETE FROM productos WHERE id = $1', [id]);
-    if (rowCount === 0) return noEncontrado(res);
+    const { rows } = await pool.query('DELETE FROM productos WHERE id = $1 RETURNING *', [id]);
+    if (rows.length === 0) return noEncontrado(res);
+    await borrarFoto(rows[0].foto);
+    res.status(204).send();
+});
+
+// ---------- Foto ----------
+
+// Cambia la foto y devuelve el producto junto con la foto que tenía antes
+async function cambiarFoto(id, foto) {
+    const { rows } = await pool.query(
+        `UPDATE productos p SET foto = $1
+         FROM (SELECT id, foto FROM productos WHERE id = $2 FOR UPDATE) antes
+         WHERE p.id = antes.id
+         RETURNING p.*, antes.foto AS anterior`,
+        [foto, id]
+    );
+    if (rows.length === 0) return null;
+    const { anterior, ...producto } = rows[0];
+    return { producto, anterior };
+}
+
+// El archivo llega tal cual en el cuerpo. Se lee recién después de revisar la sesión
+const leerImagen = express.raw({ type: ['image/jpeg', 'image/png', 'image/webp'], limit: '12mb' });
+
+router.put('/:id/foto', requireAdmin, leerImagen, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return noEncontrado(res);
+
+    const foto = Buffer.isBuffer(req.body) ? await guardarFoto(req.body) : null;
+    if (!foto) return res.status(415).json({ error: "Ese archivo no sirve. Elegí una foto JPG, PNG o WebP." });
+
+    let cambio;
+    try {
+        cambio = await cambiarFoto(id, foto);
+    } catch (error) {
+        await borrarFoto(foto); // no quedó anotada en ningún producto
+        throw error;
+    }
+    if (!cambio) {
+        await borrarFoto(foto);
+        return noEncontrado(res);
+    }
+    await borrarFoto(cambio.anterior);
+    res.json(cambio.producto);
+});
+
+router.delete('/:id/foto', requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return noEncontrado(res);
+
+    const cambio = await cambiarFoto(id, null);
+    if (!cambio) return noEncontrado(res);
+    await borrarFoto(cambio.anterior);
     res.status(204).send();
 });
 

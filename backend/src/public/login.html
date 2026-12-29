@@ -12,14 +12,18 @@
   input { border: 1px solid #ccc; }
   button { border: 0; background: #7b0f2e; color: white; }
   p { color: #b00020; }
+  .subtitulo { margin: -12px 0 8px; color: #5c4450; text-align: center; }
+  a { display: block; margin-top: 12px; padding: 12px; color: #7b0f2e; text-align: center; }
 </style>
 </head>
 <body>
 <form action="/login" method="post">
   <h1>Dinas Cin</h1>
+  <p class="subtitulo">Panel interno de Dinas Cin</p>
   <input type="password" name="pass" placeholder="Contraseña" aria-label="Contraseña" autocomplete="current-password" required autofocus>
   <button>Entrar</button>
   <p id="error" role="alert" hidden></p>
+  <a href="/tienda/">Ir a la tienda</a>
 </form>
 <script>
   const MENSAJES = {
