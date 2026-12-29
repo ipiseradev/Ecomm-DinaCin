@@ -81,5 +81,6 @@ export async function iniciarPago(traerLineas) {
   } catch {
     disponible = false; // queda el pedido por WhatsApp
   }
+  buscarId('franja-mp').hidden = !disponible; // solo se anuncia si se puede usar
   mostrar();
 }

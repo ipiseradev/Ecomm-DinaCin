@@ -72,27 +72,22 @@ a { color: inherit; text-decoration: none; }
 
 .encabezado {
   display: grid;
-  grid-template-columns: 48px 1fr 48px;
+  grid-template-columns: 1fr 48px;
   align-items: center;
-  padding: 8px 12px 14px;
+  padding: 6px 12px 12px 20px;
   border-bottom: 1px solid var(--borde);
+  background: white;
 }
 
-.boton-menu, .boton-carrito { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--bordo); cursor: pointer; }
+.boton-carrito { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--bordo); cursor: pointer; }
 
 .boton-carrito { position: relative; }
 .unidades { position: absolute; top: 3px; right: 1px; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--bordo); color: white; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
 
 .logo { color: var(--bordo); font-size: 28px; line-height: 1.2; text-align: center; }
-.encabezado .logo { padding: 6px 0; white-space: nowrap; }
+.encabezado .logo { justify-self: start; padding: 4px 0; white-space: nowrap; }
 
-/* En celular el menú está plegado hasta que se toca el botón. */
-.menu { display: none; grid-column: 1 / -1; padding: 4px 8px 12px; }
-.menu.abierto { display: block; }
-.menu a { display: block; padding: 12px 0; border-bottom: 1px solid var(--borde); }
-.menu a:hover { color: var(--bordo); }
-
-.buscador { position: relative; grid-column: 1 / -1; margin: 4px 8px 0; }
+.buscador { position: relative; grid-column: 1 / -1; margin: 4px 8px 0 0; }
 .buscador svg { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: var(--bordo); }
 .buscador input {
   width: 100%;
@@ -112,19 +107,40 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 176px;
-  padding: 18px var(--margen);
+  min-height: 164px;
+  padding: 16px var(--margen);
   overflow: hidden;
-  background: radial-gradient(circle at 85% 20%, var(--rosa-medio), transparent 55%), var(--rosa);
+  background: linear-gradient(100deg, var(--fondo) 45%, var(--rosa));
 }
 
-.portada-texto { position: relative; z-index: 1; max-width: 56%; }
+.portada-texto { position: relative; z-index: 1; max-width: 60%; }
 .portada h1 { color: var(--bordo); font-size: 28px; line-height: 1.1; text-wrap: balance; }
-.portada p { margin: 6px 0 12px; font-size: 14px; line-height: 1.4; }
-.portada .boton { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+.portada p { margin: 6px 0 12px; color: var(--texto-suave); font-size: 14px; line-height: 1.4; }
+.portada .boton { min-height: 44px; padding: 8px 20px; border-radius: 4px; font-size: 15px; }
 
-.portada-dibujo { position: absolute; right: -4px; bottom: 0; width: 44%; max-width: 210px; height: auto; }
+.portada-dibujo { position: absolute; right: -4px; bottom: 0; width: 40%; max-width: 180px; height: auto; }
 .portada-dibujo [fill]:not([stroke]) { stroke: none; }
+
+/* Accesos por categoría: en celular, una fila que se desliza. */
+.accesos { background: white; }
+.accesos ul { display: flex; gap: 6px; padding: 14px var(--margen) 10px; overflow-x: auto; list-style: none; scrollbar-width: none; }
+.accesos li { flex: none; }
+/* Los márgenes automáticos centran la fila cuando entra entera. */
+.accesos li:first-child { margin-left: auto; }
+.accesos li:last-child { margin-right: auto; }
+.accesos button { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 80px; height: 100%; padding: 2px 0; border: 0; background: none; color: var(--texto); font: inherit; font-size: 13px; line-height: 1.25; cursor: pointer; }
+.accesos span { display: grid; place-items: center; width: 60px; height: 60px; border: 1px solid var(--borde); border-radius: 50%; background: var(--fondo); color: var(--bordo); transition: background .2s ease, border-color .2s ease; }
+.accesos span svg { width: 32px; height: 32px; }
+.accesos button:hover span { border-color: var(--bordo); background: var(--rosa); }
+.accesos button[aria-pressed=true] { color: var(--bordo); font-weight: 700; }
+.accesos button[aria-pressed=true] span { border-color: var(--bordo); background: var(--bordo); color: white; }
+
+/* Franja de pago y consultas. */
+.franja { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; padding: 0 8px; border-block: 1px solid var(--borde); background: var(--fondo); font-size: 13px; list-style: none; }
+.franja li, .franja a { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-height: 44px; }
+.franja svg { width: 20px; height: 20px; color: var(--bordo); }
+.franja a { text-decoration: underline; text-underline-offset: 3px; }
+.franja a:hover { color: var(--bordo); }
 
 /* ---------- Botón flotante del carrito ---------- */
 
@@ -223,10 +239,12 @@ html:has(.carrito[open]) { overflow: hidden; }
 /* ---------- Tablet ---------- */
 
 @media (min-width: 600px) {
-  .portada { min-height: 210px; }
+  .portada { min-height: 200px; }
   .portada h1 { font-size: 40px; }
   .portada p { font-size: 17px; }
-  .portada-dibujo { right: var(--margen); max-width: 240px; }
+  .portada-dibujo { right: var(--margen); max-width: 220px; }
+  .accesos ul { gap: 20px; }
+  .accesos button { width: 92px; }
   .contacto { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; }
 }
 
@@ -237,21 +255,20 @@ html:has(.carrito[open]) { overflow: hidden; }
 
   h2 { font-size: 36px; }
 
-  .encabezado { grid-template-columns: auto 1fr minmax(140px, 300px) 48px; gap: 32px; padding: 14px var(--margen); }
-  .boton-menu { display: none; }
+  .encabezado { grid-template-columns: auto minmax(0, 520px) 48px; justify-content: space-between; gap: 32px; padding: 12px var(--margen); }
   .logo { font-size: 34px; }
-  .menu, .menu.abierto { display: flex; grid-column: auto; gap: 34px; padding: 0; }
-  .menu a { padding: 10px 0; border: 0; }
   .buscador { grid-column: auto; margin: 0; }
+
   .boton-carrito { order: 1; }
 
   .carrito { width: 440px; }
 
-  .portada { min-height: 230px; }
-  .portada-texto { max-width: 520px; }
-  .portada h1 { font-size: 52px; }
-  .portada p { margin: 10px 0 20px; font-size: 19px; }
-  .portada-dibujo { right: calc(var(--margen) + 40px); max-width: 260px; }
+  .portada { min-height: 210px; }
+  .portada-texto { max-width: 560px; }
+  .portada h1 { font-size: 46px; }
+  .portada p { margin: 8px 0 16px; font-size: 17px; }
+  .portada-dibujo { right: calc(var(--margen) + 40px); max-width: 236px; }
+  .accesos ul { gap: 36px; }
 
   .flotante { right: 28px; bottom: 28px; }
 }

@@ -3,7 +3,7 @@
 import { traerProductos } from './api.js';
 import { avisarCarga, usarCatalogo } from './carrito-panel.js';
 import { abrirDetalle, iniciarDetalle } from './detalle.js';
-import { categoriaElegida, contarResultados, iniciarFiltros, limpiarFiltros, pasaLosFiltros } from './filtros.js';
+import { categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros } from './filtros.js';
 import { simplificar } from './formato.js';
 import { armarTarjeta } from './tarjeta.js';
 
@@ -99,6 +99,13 @@ export function iniciarProductos() {
   iniciarFiltros(actualizar);
   iniciarDetalle();
   reintentar.addEventListener('click', cargar);
+  document.querySelector('.accesos').addEventListener('click', (evento) => {
+    const acceso = evento.target.closest('[data-categoria]');
+    if (!acceso) return;
+    elegirCategoria(acceso.dataset.categoria);
+    actualizar();
+    buscarId('productos').scrollIntoView();
+  });
   grilla.addEventListener('click', tocarProducto);
   cargarMas.addEventListener('click', () => {
     // El foco pasa al primero de los nuevos, para seguir desde ahí con el teclado.

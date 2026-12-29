@@ -31,6 +31,9 @@ export function pasaLosFiltros(producto) {
 
 function actualizarBotones() {
   const { categoria, precio, conStock } = elegidos();
+  for (const acceso of document.querySelectorAll('[data-categoria]')) {
+    acceso.setAttribute('aria-pressed', acceso.dataset.categoria === categoria);
+  }
   const cuantos = [categoria, precio, conStock].filter(Boolean).length;
   buscarId('filtros-activos').textContent = cuantos ? `(${cuantos})` : '';
   buscarId('limpiar-filtros').hidden = cuantos === 0;
@@ -43,6 +46,13 @@ function abrirPanel(abierto) {
 
 export function limpiarFiltros() {
   formulario.reset();
+  actualizarBotones();
+}
+
+// Desde los accesos de arriba: muestra la categoría entera, sin los otros filtros.
+export function elegirCategoria(categoria) {
+  formulario.reset();
+  formulario.elements.categoria.value = categoria;
   actualizarBotones();
 }
 
