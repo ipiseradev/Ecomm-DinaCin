@@ -12,6 +12,11 @@
   --borde-control: #a87d8a; /* campos y botones: se distinguen bien del fondo */
   --titulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
   --margen: 20px;
+  --radio: 6px;          /* botones y campos */
+  --radio-tarjeta: 12px; /* fotos y tarjetas */
+  --sombra: 0 4px 14px rgb(94 10 34 / .08);
+  --sombra-alta: 0 12px 26px rgb(94 10 34 / .16);
+  --seccion: 36px;       /* aire arriba y abajo de cada sección */
 }
 
 * { box-sizing: border-box; }
@@ -56,10 +61,15 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   min-height: 48px;
   padding: 10px 26px;
-  border-radius: 24px;
+  border-radius: var(--radio);
   background: var(--bordo);
   color: white;
-  font-weight: 600;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
   transition: background .2s ease;
 }
 .boton:hover { background: var(--bordo-oscuro); }
@@ -94,7 +104,7 @@ a { color: inherit; text-decoration: none; }
 .encabezado .logo { justify-self: center; padding: 4px 0; white-space: nowrap; }
 
 /* Categoría, texto y lupa en una sola pieza. */
-.buscador { display: flex; grid-column: 1 / -1; min-width: 0; margin: 0 6px; overflow: hidden; border: 1px solid var(--borde-control); border-radius: 24px; background: white; }
+.buscador { display: flex; grid-column: 1 / -1; min-width: 0; margin: 0 6px; overflow: hidden; border: 1px solid var(--borde-control); border-radius: var(--radio); background: white; }
 .buscador:focus-within { border-color: var(--bordo); }
 .buscador select { flex: none; width: 112px; min-height: 46px; padding: 0 4px 0 14px; border: 0; border-right: 1px solid var(--borde); border-radius: 0; background: var(--fondo); color: var(--texto); font: inherit; font-size: 16px; text-overflow: ellipsis; }
 .buscador input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; }
@@ -166,7 +176,7 @@ html:has(.carrito[open]) { overflow: hidden; }
 .quitar, .seguir { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--bordo); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .quitar { justify-self: end; margin-right: -8px; }
 
-.cantidades { display: flex; align-items: center; justify-self: start; border: 1px solid var(--rosa-medio); border-radius: 24px; background: white; }
+.cantidades { display: flex; align-items: center; justify-self: start; border: 1px solid var(--rosa-medio); border-radius: var(--radio); background: white; }
 .cantidades button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--bordo); font: inherit; font-size: 22px; cursor: pointer; }
 .cantidades button:hover:enabled { background: var(--rosa); }
 .cantidades button:disabled { opacity: .35; cursor: default; }
@@ -190,7 +200,7 @@ html:has(.carrito[open]) { overflow: hidden; }
 .form-pago { display: grid; gap: 12px; padding: 18px 0; }
 .form-pago h3 { color: var(--bordo); font-size: 18px; }
 .form-pago label { display: grid; gap: 4px; font-size: 14px; }
-.form-pago input { min-height: 46px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: 12px; background: white; color: inherit; font: inherit; font-size: 16px; }
+.form-pago input { min-height: 46px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: var(--radio); background: white; color: inherit; font: inherit; font-size: 16px; }
 .form-pago .boton { justify-content: center; }
 .pago-error { color: var(--bordo-oscuro); font-size: 14px; font-weight: 600; }
 .pago-error:empty { display: none; }
@@ -214,7 +224,7 @@ html:has(.carrito[open]) { overflow: hidden; }
 /* ---------- Pantallas grandes ---------- */
 
 @media (min-width: 800px) {
-  :root { --margen: max(40px, calc((100% - 1180px) / 2)); }
+  :root { --margen: max(40px, calc((100% - 1180px) / 2)); --seccion: 52px; }
 
   h2 { font-size: 36px; }
 

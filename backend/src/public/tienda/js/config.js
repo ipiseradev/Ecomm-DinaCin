@@ -18,8 +18,9 @@ export const CONFIG = {
   // Qué productos mostrar en la portada, por número (id). Solo se usan los que tienen foto.
   // Lo que falte se completa solo.
   vidriera: {
-    banners: [[28, 5, 32], [11, 39, 7], [31, 47, 27]],
-    accesos: [22, 10, 5, 19],
-    categorias: { Labios: 11, Ojos: 4, Piel: 31, Pelo: 12, 'Perfumes y cuerpo': 9, Accesorios: 8 },
+    banners: [[22, 39, 32], [11, 5, 37], [31, 36, 35]],
+    accesos: [22, 43, 5, 19],
+    categorias: { Labios: 11, Ojos: 30, Piel: 31, Pelo: 12, 'Perfumes y cuerpo': 9, Accesorios: 19 },
+    destacados: [75, 8, 9, 35],
   },
 };

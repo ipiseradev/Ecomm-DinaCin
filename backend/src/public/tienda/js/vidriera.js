@@ -1,11 +1,17 @@
-// vidriera.js: las fotos de la portada y las marcas, con los productos que trae el servidor.
+// vidriera.js: las fotos de la portada, las marcas y los destacados, con los productos que trae el servidor.
 // En config.js se pueden elegir cuáles mostrar; lo que falte se completa solo.
 
+import { agregarAlCarrito } from './carrito-panel.js';
 import { CONFIG } from './config.js';
+import { abrirDetalle } from './detalle.js';
 import { nombreParaMostrar, simplificar } from './formato.js';
-import { ponerImagen } from './tarjeta.js';
+import { armarTarjeta, ponerImagen } from './tarjeta.js';
+
+const CUANTOS_DESTACADOS = 4;
 
 const buscarId = (id) => document.getElementById(id);
+const lista = buscarId('destacados-lista');
+let catalogo = [];
 
 // Primero los elegidos a mano (en ese orden), después los que tienen stock y al final el resto.
 function ordenar(candidatos, elegidos = []) {
@@ -65,9 +71,62 @@ function ponerMarcas(productos) {
   buscarId('marcas').hidden = presentes.length === 0;
 }
 
+function armarDestacado(producto) {
+  const tarjeta = armarTarjeta(producto);
+  const nombre = nombreParaMostrar(producto.nombre);
+  tarjeta.classList.add('destacado');
+  tarjeta.querySelector('.colores').remove();
+
+  // El nombre abre el detalle también con el teclado.
+  const titulo = document.createElement('button');
+  titulo.type = 'button';
+  titulo.textContent = nombre.replace(/ (?=u$)/i, '\u00a0'); // que la "u" de unidades no quede sola
+  tarjeta.querySelector('h3').replaceChildren(titulo);
+
+  const disponibilidad = document.createElement('p');
+  disponibilidad.className = 'disponibilidad';
+  disponibilidad.textContent = 'Disponible';
+  tarjeta.querySelector('.precio').after(disponibilidad);
+
+  const agregar = tarjeta.querySelector('.ver');
+  agregar.textContent = 'Agregar al carrito';
+  agregar.setAttribute('aria-label', `Agregar al carrito: ${nombre}`);
+  return tarjeta;
+}
+
+// Solo productos con foto y stock.
+function ponerDestacados(conFoto) {
+  const elegidos = ordenar(conFoto.filter((p) => p.disponible), CONFIG.vidriera.destacados)
+    .slice(0, CUANTOS_DESTACADOS);
+  lista.replaceChildren(...elegidos.map(armarDestacado));
+  buscarId('destacados').hidden = elegidos.length === 0;
+}
+
+function tocarDestacado(evento) {
+  const tocado = evento.target.closest('.ver, .imagen, h3 button');
+  if (!tocado) return;
+  const tarjeta = tocado.closest('.producto');
+  const id = Number(tarjeta.dataset.id);
+  if (!tocado.matches('.ver')) {
+    abrirDetalle(catalogo.find((p) => p.id === id));
+    return;
+  }
+  const texto = agregarAlCarrito(id) ? 'Agregado' : 'Llegaste al máximo';
+  tocado.textContent = texto;
+  buscarId('destacados-aviso').textContent = `${texto}: ${tarjeta.querySelector('h3').textContent}`;
+  clearTimeout(tocado.espera);
+  tocado.espera = setTimeout(() => { tocado.textContent = 'Agregar al carrito'; }, 1500);
+}
+
+export function iniciarVidriera() {
+  lista.addEventListener('click', tocarDestacado);
+}
+
 export function armarVidriera(productos) {
+  catalogo = productos;
   const conFoto = productos.filter((p) => p.foto);
   ponerBanners(conFoto);
   ponerAccesos(conFoto);
   ponerMarcas(productos);
+  ponerDestacados(conFoto);
 }

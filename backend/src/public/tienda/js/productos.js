@@ -7,7 +7,7 @@ import { categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, li
 import { simplificar } from './formato.js';
 import { armarTarjeta } from './tarjeta.js';
 import { iniciarCarrusel } from './carrusel.js';
-import { armarVidriera } from './vidriera.js';
+import { armarVidriera, iniciarVidriera } from './vidriera.js';
 
 const POR_TANDA = 12; // se reparte justo en 2, 3 y 4 columnas
 
@@ -104,6 +104,7 @@ export function iniciarProductos() {
   iniciarDetalle();
   reintentar.addEventListener('click', cargar);
   iniciarCarrusel();
+  iniciarVidriera();
 
   // Accesos, mosaicos, menú y banners llevan a una categoría; las marcas, a una búsqueda.
   document.addEventListener('click', (evento) => {

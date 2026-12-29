@@ -6,7 +6,7 @@ Tienda online de maquillaje, skincare y accesorios, con un panel de administraci
 
 ### Tienda (`/tienda/`)
 
-- Página principal con carrusel de banners, accesos rápidos, marcas y categorías con fotos de los productos. Las marcas y las fotos se eligen en `backend/src/public/tienda/js/config.js` (`marcas` y `vidriera`); lo que falte se completa solo.
+- Página principal con carrusel de banners, accesos rápidos, marcas, categorías con fotos y cuatro destacados con stock. Las marcas y las fotos se eligen en `backend/src/public/tienda/js/config.js` (`marcas` y `vidriera`); lo que falte se completa solo.
 - Catálogo de productos con filtros por categoría, disponibilidad y precio, buscador (no distingue tildes), orden por nombre o precio y detalle de cada producto.
 - Circulitos de color en los productos cuyas variantes se llaman como un color (por ejemplo "Rosa" o "Negro").
 - Carrito guardado en el navegador, con hasta 99 unidades por producto.

@@ -1,11 +1,11 @@
 /* catalogo.css: la sección de productos y el detalle. Primero celular. */
 
-.productos { padding: 24px var(--margen) 56px; background: white; scroll-margin-top: 8px; }
-.productos h2 { margin-bottom: 16px; text-align: center; }
+.productos { padding: var(--seccion) var(--margen); background: white; scroll-margin-top: 8px; }
+.productos h2 { margin-bottom: 20px; font-size: 26px; line-height: 1.2; text-align: center; }
 
 /* ---------- Filtros ---------- */
 
-.abrir-filtros { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: 4px; background: white; color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.abrir-filtros { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: var(--radio); background: white; color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
 .abrir-filtros span { flex: 1; margin-left: 6px; color: var(--bordo); text-align: left; }
 .abrir-filtros[aria-expanded=true] svg { transform: rotate(180deg); }
 
@@ -22,14 +22,14 @@
 .filtros input { width: 18px; height: 18px; margin: 0; accent-color: var(--bordo); }
 
 .limpiar { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--bordo); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.filtros .boton { justify-content: center; width: 100%; margin-top: 12px; border-radius: 4px; }
+.filtros .boton { justify-content: center; width: 100%; margin-top: 12px; border-radius: var(--radio); }
 
 /* ---------- Cantidad y orden ---------- */
 
 .herramientas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 14px 0; color: var(--texto-suave); font-size: 15px; }
 .herramientas p { overflow-wrap: anywhere; }
 .herramientas label { display: flex; align-items: center; gap: 8px; }
-.herramientas select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--borde-control); border-radius: 4px; background: white; color: var(--texto); font: inherit; font-size: 16px; }
+.herramientas select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--borde-control); border-radius: var(--radio); background: white; color: var(--texto); font: inherit; font-size: 16px; }
 .reintentar { display: flex; margin: 0 auto; }
 
 /* ---------- Grilla y tarjeta ---------- */
@@ -60,16 +60,18 @@
 .producto .precio { margin-top: auto; padding: 8px 0 12px; }
 .precio { color: var(--texto); font-size: 18px; font-weight: 700; line-height: 1.2; }
 
-.ver { width: 100%; min-height: 46px; padding: 8px 4px; border: 0; border-radius: 4px; background: var(--bordo-oscuro); color: white; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s ease; }
-.ver:hover { background: #3d0616; }
+.ver { width: 100%; min-height: 46px; padding: 8px 4px; border: 0; border-radius: var(--radio); background: var(--bordo); color: white; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s ease; }
+.ver:hover { background: var(--bordo-oscuro); }
+.producto .imagen img { transition: transform .35s ease; }
+.producto .imagen:hover img { transform: scale(1.04); }
 
-.cargar-mas { display: flex; justify-content: center; width: 100%; max-width: 340px; margin: 40px auto 0; border: 1px solid var(--bordo); border-radius: 4px; background: white; color: var(--bordo); }
+.cargar-mas { display: flex; justify-content: center; width: 100%; max-width: 340px; margin: 40px auto 0; border: 1px solid var(--bordo); border-radius: var(--radio); background: white; color: var(--bordo); }
 .cargar-mas:hover { background: var(--rosa); }
 
 /* ---------- Detalle ---------- */
 
 html:has(.detalle[open]) { overflow: hidden; }
-.detalle { width: min(100% - 24px, 440px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 8px; background: white; color: var(--texto); }
+.detalle { width: min(100% - 24px, 440px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--radio-tarjeta); background: white; color: var(--texto); }
 .detalle::backdrop { background: rgb(51 35 42 / .55); }
 .detalle-cerrar { position: sticky; top: 8px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: 8px 8px -52px auto; padding: 0; border: 0; border-radius: 50%; background: white; color: var(--bordo); box-shadow: 0 1px 6px rgb(0 0 0 / .18); cursor: pointer; }
 .detalle-cuerpo { padding: 20px; text-align: center; }
@@ -80,7 +82,7 @@ html:has(.detalle[open]) { overflow: hidden; }
 .detalle-descripcion { margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
 .detalle-descripcion:empty, .detalle-nota:empty { display: none; }
 .detalle-acciones { display: grid; gap: 8px; margin-top: 18px; }
-.detalle-acciones .boton { justify-content: center; border-radius: 4px; }
+.detalle-acciones .boton { justify-content: center; border-radius: var(--radio); }
 
 /* ---------- Tablet ---------- */
 
@@ -94,8 +96,7 @@ html:has(.detalle[open]) { overflow: hidden; }
 /* ---------- Pantallas grandes ---------- */
 
 @media (min-width: 800px) {
-  .productos { padding-block: 24px 88px; }
-  .productos h2 { margin-bottom: 16px; }
+  .productos h2 { margin-bottom: 28px; font-size: 32px; }
   .catalogo { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 40px; }
   .abrir-filtros, .filtros .boton { display: none; }
   .filtros { display: block; padding: 0; }
