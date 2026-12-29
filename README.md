@@ -6,7 +6,8 @@ Tienda online de maquillaje, skincare y accesorios, con un panel de administraci
 
 ### Tienda (`/tienda/`)
 
-- Catálogo de productos con filtro por categoría, buscador (no distingue tildes) y orden por nombre o precio.
+- Catálogo de productos con filtros por categoría, disponibilidad y precio, buscador (no distingue tildes), orden por nombre o precio y detalle de cada producto.
+- Circulitos de color en los productos cuyas variantes se llaman como un color (por ejemplo "Rosa" o "Negro").
 - Carrito guardado en el navegador, con hasta 99 unidades por producto.
 - "Pedir por WhatsApp" abre WhatsApp con la lista y el total.
 - "Pagar con Mercado Pago" pide nombre, teléfono y email, y lleva a Checkout Pro (ver [Mercado Pago](#mercado-pago)).
@@ -144,7 +145,7 @@ npm start        # o "npm run dev" para que se reinicie al guardar cambios
 | `POST /login` | No | Ingresa con el campo de formulario `pass` |
 | `POST /logout` | No | Cierra la sesión |
 | `GET /` | No | Indica que el servidor está corriendo |
-| `GET /productos` | No | Lista los productos |
+| `GET /productos` | No | Lista los productos, con `disponible` y los nombres de sus variantes (sin cantidades) |
 | `GET /productos/:id` | No | Devuelve un producto |
 | `POST /productos` | Sí | Crea un producto (`nombre`, `precio`, `descripcion`, `categoria`) |
 | `PUT /productos/:id` | Sí | Edita un producto |

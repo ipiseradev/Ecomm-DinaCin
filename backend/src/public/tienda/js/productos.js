@@ -1,27 +1,26 @@
-// productos.js: la grilla de productos, las categorías, el buscador y el orden.
-// Los datos se escriben siempre con textContent: así un nombre raro
-// se muestra como texto y nunca se ejecuta como código.
+// productos.js: trae los productos y arma la grilla: buscador, filtros, orden y "cargar más".
 
 import { traerProductos } from './api.js';
-import { agregarAlCarrito, avisarCarga, comprarAhora, usarCatalogo } from './carrito-panel.js';
-import { enPesos, nombreParaMostrar } from './formato.js';
+import { avisarCarga, usarCatalogo } from './carrito-panel.js';
+import { abrirDetalle, iniciarDetalle } from './detalle.js';
+import { categoriaElegida, contarResultados, iniciarFiltros, limpiarFiltros, pasaLosFiltros } from './filtros.js';
+import { simplificar } from './formato.js';
+import { armarTarjeta } from './tarjeta.js';
+
+const POR_TANDA = 12; // se reparte justo en 2, 3 y 4 columnas
 
 const buscarId = (id) => document.getElementById(id);
 const grilla = buscarId('grilla');
 const buscar = buscarId('buscar');
 const orden = buscarId('orden');
-const categorias = buscarId('categorias');
 const estado = buscarId('estado');
 const reintentar = buscarId('reintentar');
+const cargarMas = buscarId('cargar-mas');
 
 let productos = [];
-let categoria = ''; // vacía: se ven todos, también los que no tienen categoría
+let visibles = []; // los que pasan la búsqueda y los filtros, ya ordenados
 
 // ---------- Filtrar y ordenar ----------
-
-// Pasa a minúsculas y saca las tildes: "Básica" y "basica" quedan iguales.
-const simplificar = (texto) =>
-  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true });
 
@@ -35,82 +34,40 @@ function mostrar() {
   // Cada palabra se busca por separado: "rojo labial" encuentra "Labial mate rojo".
   const palabras = simplificar(buscar.value).split(/\s+/);
   const buscando = palabras[0] !== '';
-  const visibles = productos
-    .filter((producto) => categoria === '' || producto.categoria === categoria)
+  visibles = productos
+    .filter(pasaLosFiltros)
     .filter(({ nombre }) => palabras.every((palabra) => simplificar(nombre).includes(palabra)))
     .sort(ORDENES[orden.value]);
 
-  grilla.replaceChildren(...visibles.map(armarTarjeta));
+  grilla.replaceChildren();
+  agregarTanda();
+  contarResultados(visibles.length);
   buscarId('portada').hidden = buscando; // así los resultados quedan a la vista
 
+  const categoria = categoriaElegida();
   if (productos.length === 0) estado.textContent = 'Todavía no hay productos para mostrar.';
   else if (visibles.length === 0 && buscando) {
-    estado.textContent = `No encontramos productos con "${buscar.value.trim()}"${categoria && ` en ${categoria}`}.`;
-  } else if (visibles.length === 0) estado.textContent = `Todavía no hay productos en ${categoria}.`;
-  else estado.textContent = `${visibles.length} ${visibles.length === 1 ? 'producto' : 'productos'}`;
+    estado.textContent = `No encontramos productos con "${buscar.value.trim()}".`;
+  } else if (visibles.length === 0) {
+    estado.textContent = categoria ? `No hay productos en ${categoria} con esos filtros.` : 'No hay productos con esos filtros.';
+  } else estado.textContent = `${visibles.length} ${visibles.length === 1 ? 'producto' : 'productos'}`;
 }
 
-function elegirCategoria(elegida) {
-  categoria = elegida;
-  for (const boton of categorias.children) {
-    const activa = boton.dataset.categoria === categoria;
-    boton.setAttribute('aria-pressed', activa);
-    // En celular la fila se desliza: la elegida queda al centro, sin mover la página.
-    if (activa) categorias.scrollTo({ left: boton.offsetLeft - (categorias.clientWidth - boton.offsetWidth) / 2 });
-  }
-  if (productos.length > 0) mostrar();
+function agregarTanda() {
+  const desde = grilla.children.length;
+  const nuevas = visibles.slice(desde, desde + POR_TANDA).map(armarTarjeta);
+  grilla.append(...nuevas);
+  cargarMas.hidden = grilla.children.length >= visibles.length;
+  return nuevas[0];
 }
 
-// La foto es opcional. Si el producto no tiene, o no carga, queda el dibujo de la categoría.
-function ponerFoto(marco, direccion, nombre) {
-  const foto = document.createElement('img');
-  foto.alt = nombre;
-  foto.loading = 'lazy';
-  foto.addEventListener('error', () => foto.remove());
-  foto.src = direccion;
-  marco.append(foto);
-}
+// ---------- Tocar un producto ----------
 
-function armarTarjeta({ id, nombre: original, precio, categoria: suya, foto }) {
-  const tarjeta = buscarId('molde-producto').content.cloneNode(true).firstElementChild;
-  const nombre = nombreParaMostrar(original);
-  tarjeta.dataset.id = id;
-  const titulo = tarjeta.querySelector('h3');
-  titulo.textContent = nombre;
-  titulo.title = nombre; // si no entra en dos líneas, se ve entero al pasar el mouse
-  const dibujo = suya ? simplificar(suya).replaceAll(' ', '-') : 'otros';
-  if (document.getElementById(`cat-${dibujo}`)) {
-    tarjeta.querySelector('.imagen use').setAttribute('href', `#cat-${dibujo}`);
-  }
-  if (foto) ponerFoto(tarjeta.querySelector('.imagen'), foto, nombre);
-  tarjeta.querySelector('.precio').textContent = enPesos(precio);
-  tarjeta.querySelector('.agregar').setAttribute('aria-label', `Agregar al carrito: ${nombre}`);
-  tarjeta.querySelector('.comprar').setAttribute('aria-label', `Comprar ahora: ${nombre}`);
-  return tarjeta;
-}
-
-// ---------- Botones de cada producto ----------
-
+// El botón sirve con teclado; la foto, además, se puede tocar.
 function tocarProducto(evento) {
-  const boton = evento.target.closest('button');
-  if (!boton) return;
-  const tarjeta = boton.closest('.producto');
-  const id = Number(tarjeta.dataset.id);
-
-  if (boton.dataset.accion === 'comprar') {
-    comprarAhora(id);
-    return;
-  }
-
-  // Avisa en el mismo botón, y también a los lectores de pantalla.
-  const texto = agregarAlCarrito(id) ? 'Agregado' : 'Llegaste al máximo';
-  boton.textContent = texto;
-  buscarId('aviso-carrito').textContent = `${texto}: ${tarjeta.querySelector('h3').textContent}`;
-  clearTimeout(boton.espera);
-  boton.espera = setTimeout(() => {
-    boton.textContent = 'Agregar al carrito';
-    buscarId('aviso-carrito').textContent = '';
-  }, 1500);
+  if (!evento.target.closest('.ver, .imagen')) return;
+  const id = Number(evento.target.closest('.producto').dataset.id);
+  abrirDetalle(productos.find((producto) => producto.id === id));
 }
 
 // ---------- Traer los productos ----------
@@ -136,14 +93,17 @@ export async function cargar() {
 }
 
 export function iniciarProductos() {
-  buscar.addEventListener('input', mostrar);
-  orden.addEventListener('change', mostrar);
-  categorias.addEventListener('click', (evento) => {
-    const boton = evento.target.closest('button');
-    if (boton) elegirCategoria(boton.dataset.categoria);
-  });
+  const actualizar = () => { if (productos.length > 0) mostrar(); };
+  buscar.addEventListener('input', actualizar);
+  orden.addEventListener('change', actualizar);
+  iniciarFiltros(actualizar);
+  iniciarDetalle();
   reintentar.addEventListener('click', cargar);
   grilla.addEventListener('click', tocarProducto);
+  cargarMas.addEventListener('click', () => {
+    // El foco pasa al primero de los nuevos, para seguir desde ahí con el teclado.
+    agregarTanda()?.querySelector('.ver').focus({ preventScroll: true });
+  });
 
   // Enter o "buscar" en el teclado del celular: guarda el teclado y muestra los resultados.
   buscar.form.addEventListener('submit', (evento) => {
@@ -152,11 +112,12 @@ export function iniciarProductos() {
     buscarId('productos').scrollIntoView();
   });
 
-  // "Inicio" y el logo vuelven a la portada, sin búsqueda ni categoría.
+  // "Inicio" y el logo vuelven a la portada, sin búsqueda ni filtros.
   for (const enlace of document.querySelectorAll('a[href="#inicio"]')) {
     enlace.addEventListener('click', () => {
       buscar.value = '';
-      elegirCategoria('');
+      limpiarFiltros();
+      actualizar();
     });
   }
 

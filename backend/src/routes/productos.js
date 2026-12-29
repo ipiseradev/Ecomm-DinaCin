@@ -13,7 +13,19 @@ const categoriaValida = (categoria) => !categoria || CATEGORIAS.includes(categor
 const categoriaInvalida = (res) => res.status(400).json({ error: "Esa categoría no existe" });
 
 router.get('/', async (req, res) => {
-    const { rows } = await pool.query('SELECT * FROM productos ORDER BY id');
+    // La lista es pública: dice si hay stock y qué variantes, nunca las cantidades
+    const { rows } = await pool.query(`
+        SELECT p.*,
+               COALESCE(bool_or(v.stock > 0), false) AS disponible,
+               COALESCE(
+                   array_agg(v.nombre ORDER BY v.nombre) FILTER (WHERE v.stock > 0),
+                   array_agg(v.nombre ORDER BY v.nombre) FILTER (WHERE v.id IS NOT NULL),
+                   '{}'
+               ) AS variantes
+        FROM productos p LEFT JOIN variantes v ON v.producto_id = p.id
+        GROUP BY p.id
+        ORDER BY p.id
+    `);
     res.json(rows);
 });
 

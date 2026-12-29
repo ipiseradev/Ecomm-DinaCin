@@ -1,0 +1,107 @@
+/* catalogo.css: la sección de productos y el detalle. Primero celular. */
+
+.productos { padding: 24px var(--margen) 56px; background: white; scroll-margin-top: 8px; }
+.productos h2 { margin-bottom: 16px; text-align: center; }
+
+/* ---------- Filtros ---------- */
+
+.abrir-filtros { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: 4px; background: white; color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.abrir-filtros span { flex: 1; margin-left: 6px; color: var(--bordo); text-align: left; }
+.abrir-filtros[aria-expanded=true] svg { transform: rotate(180deg); }
+
+.filtros { display: none; padding-top: 4px; }
+.filtros.abierto { display: block; }
+
+.filtros details { border-bottom: 1px solid #dcd8da; }
+.filtros summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 700; list-style: none; cursor: pointer; }
+.filtros summary::-webkit-details-marker { display: none; }
+.filtros summary svg { width: 20px; height: 20px; stroke-width: 2; transition: transform .2s ease; }
+.filtros details[open] summary svg { transform: rotate(180deg); }
+.filtros details > div { padding-bottom: 10px; }
+.filtros label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; cursor: pointer; }
+.filtros input { width: 18px; height: 18px; margin: 0; accent-color: var(--bordo); }
+
+.limpiar { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--bordo); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.filtros .boton { justify-content: center; width: 100%; margin-top: 12px; border-radius: 4px; }
+
+/* ---------- Cantidad y orden ---------- */
+
+.herramientas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 14px 0; color: var(--texto-suave); font-size: 15px; }
+.herramientas p { overflow-wrap: anywhere; }
+.herramientas label { display: flex; align-items: center; gap: 8px; }
+select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--borde-control); border-radius: 4px; background: white; color: var(--texto); font: inherit; font-size: 16px; }
+.reintentar { display: flex; margin: 0 auto; }
+
+/* ---------- Grilla y tarjeta ---------- */
+
+.grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; list-style: none; }
+
+/* Mientras carga, muestra dos espacios vacíos. */
+.grilla.cargando::before, .grilla.cargando::after { content: ""; aspect-ratio: 3 / 5; background: var(--rosa); animation: latir 1.1s ease-in-out infinite alternate; }
+@keyframes latir { to { opacity: .45; } }
+
+.producto { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.imagen { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; background: white; color: var(--rosa-medio); }
+.producto .imagen { cursor: pointer; }
+.imagen svg { width: 42%; height: auto; stroke-width: 1.4; }
+.imagen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: white; }
+
+.colores { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; list-style: none; }
+.colores li { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+.colores .mas-colores { width: auto; box-shadow: none; color: var(--texto-suave); font-size: 12px; line-height: 14px; }
+
+.categoria { margin-top: 10px; color: var(--texto-suave); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Hasta dos líneas, con el alto reservado. */
+.producto h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; margin-top: 4px; overflow: hidden; overflow-wrap: anywhere; font-size: 15px; font-weight: 500; line-height: 1.35; }
+
+/* margin-top: auto deja los precios y los botones a la misma altura en toda la fila. */
+.producto .precio { margin-top: auto; padding: 8px 0 12px; }
+.precio { color: var(--texto); font-size: 18px; font-weight: 700; line-height: 1.2; }
+
+.ver { width: 100%; min-height: 46px; padding: 8px 4px; border: 0; border-radius: 4px; background: var(--bordo-oscuro); color: white; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s ease; }
+.ver:hover { background: #3d0616; }
+
+.cargar-mas { display: flex; justify-content: center; width: 100%; max-width: 340px; margin: 40px auto 0; border: 1px solid var(--bordo); border-radius: 4px; background: white; color: var(--bordo); }
+.cargar-mas:hover { background: var(--rosa); }
+
+/* ---------- Detalle ---------- */
+
+html:has(.detalle[open]) { overflow: hidden; }
+.detalle { width: min(100% - 24px, 440px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 8px; background: white; color: var(--texto); }
+.detalle::backdrop { background: rgb(51 35 42 / .55); }
+.detalle-cerrar { position: sticky; top: 8px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: 8px 8px -52px auto; padding: 0; border: 0; border-radius: 50%; background: white; color: var(--bordo); box-shadow: 0 1px 6px rgb(0 0 0 / .18); cursor: pointer; }
+.detalle-cuerpo { padding: 20px; text-align: center; }
+.detalle .imagen { max-height: 42dvh; margin: 0 auto; }
+.detalle h2 { margin: 6px 0 8px; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+.detalle .precio { font-size: 26px; }
+.detalle-nota { margin-top: 6px; color: var(--texto-suave); font-size: 14px; }
+.detalle-descripcion { margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.detalle-descripcion:empty, .detalle-nota:empty { display: none; }
+.detalle-acciones { display: grid; gap: 8px; margin-top: 18px; }
+.detalle-acciones .boton { justify-content: center; border-radius: 4px; }
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 600px) {
+  .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 20px; }
+  .detalle { width: min(100% - 48px, 760px); }
+  .detalle-cuerpo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; padding: 32px; }
+  .detalle .imagen { max-height: none; }
+}
+
+/* ---------- Pantallas grandes ---------- */
+
+@media (min-width: 800px) {
+  .productos { padding-block: 48px 88px; }
+  .productos h2 { margin-bottom: 36px; }
+  .catalogo { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 40px; }
+  .abrir-filtros, .filtros .boton { display: none; }
+  .filtros { display: block; padding: 0; }
+  .herramientas { margin: 0 0 24px; min-height: 52px; }
+}
+
+@media (min-width: 1100px) {
+  .grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 24px; }
+}

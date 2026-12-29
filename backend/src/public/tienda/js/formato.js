@@ -6,6 +6,10 @@ const formato = new Intl.NumberFormat('es-AR', {
 
 export const enPesos = (precio) => formato.format(precio);
 
+// Pasa a minúsculas y saca las tildes: "Básica" y "basica" quedan iguales.
+export const simplificar = (texto) =>
+  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
 const CONECTORES = new Set(['a', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'y']);
 
 // Solo para mostrar: "LABIAL EN BARRA 3 U" -> "Labial en Barra 3 u". Las palabras que no

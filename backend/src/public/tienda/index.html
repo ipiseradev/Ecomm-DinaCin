@@ -7,6 +7,7 @@
   <meta name="description" content="Dinas Cin: maquillaje, skincare y accesorios.">
   <meta name="theme-color" content="#7b0f2e">
   <link rel="stylesheet" href="css/tienda.css">
+  <link rel="stylesheet" href="css/catalogo.css">
   <script type="module" src="js/tienda.js"></script>
 </head>
 <body id="inicio">
@@ -94,28 +95,60 @@
 
     <section id="productos" class="productos">
       <h2>Productos</h2>
-      <div id="categorias" class="categorias" role="group" aria-label="Categorías">
-        <button type="button" data-categoria="" aria-pressed="true">Todos</button>
-        <button type="button" data-categoria="Labios" aria-pressed="false">Labios</button>
-        <button type="button" data-categoria="Ojos" aria-pressed="false">Ojos</button>
-        <button type="button" data-categoria="Piel" aria-pressed="false">Piel</button>
-        <button type="button" data-categoria="Pelo" aria-pressed="false">Pelo</button>
-        <button type="button" data-categoria="Perfumes y cuerpo" aria-pressed="false">Perfumes y cuerpo</button>
-        <button type="button" data-categoria="Accesorios" aria-pressed="false">Accesorios</button>
+      <div class="catalogo">
+        <div>
+          <button id="abrir-filtros" class="abrir-filtros" type="button" aria-expanded="false" aria-controls="filtros">
+            Filtros <span id="filtros-activos"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+          <form id="filtros" class="filtros" aria-label="Filtros" autocomplete="off">
+            <details open>
+              <summary>Categoría <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <div>
+              <label><input type="radio" name="categoria" value="" checked> Todas</label>
+              <label><input type="radio" name="categoria" value="Labios"> Labios</label>
+              <label><input type="radio" name="categoria" value="Ojos"> Ojos</label>
+              <label><input type="radio" name="categoria" value="Piel"> Piel</label>
+              <label><input type="radio" name="categoria" value="Pelo"> Pelo</label>
+              <label><input type="radio" name="categoria" value="Perfumes y cuerpo"> Perfumes y cuerpo</label>
+              <label><input type="radio" name="categoria" value="Accesorios"> Accesorios</label>
+              </div>
+            </details>
+            <details>
+              <summary>Disponibilidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <div><label><input type="checkbox" name="stock"> Solo con stock</label></div>
+            </details>
+            <details>
+              <summary>Precio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+              <div>
+              <label><input type="radio" name="precio" value="" checked> Todos</label>
+              <label><input type="radio" name="precio" value="1"> Hasta $ 2.000</label>
+              <label><input type="radio" name="precio" value="2"> $ 2.001 a $ 3.500</label>
+              <label><input type="radio" name="precio" value="3"> $ 3.501 a $ 7.000</label>
+              <label><input type="radio" name="precio" value="4"> Más de $ 7.000</label>
+              </div>
+            </details>
+            <button id="limpiar-filtros" class="limpiar" type="button" hidden>Limpiar filtros</button>
+            <button id="ver-resultados" class="boton" type="button">Ver productos</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="herramientas">
+            <p id="estado" role="status">Cargando productos…</p>
+            <label>Ordenar
+              <select id="orden" autocomplete="off" disabled>
+                <option value="nombre">Nombre</option>
+                <option value="menor-precio">Menor precio</option>
+                <option value="mayor-precio">Mayor precio</option>
+              </select>
+            </label>
+          </div>
+          <button id="reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
+          <ul id="grilla" class="grilla cargando"></ul>
+          <button id="cargar-mas" class="boton cargar-mas" type="button" hidden>Cargar más productos</button>
+        </div>
       </div>
-      <div class="herramientas">
-        <p id="estado" role="status">Cargando productos…</p>
-        <label>Ordenar por
-          <select id="orden" autocomplete="off" disabled>
-            <option value="nombre">Nombre</option>
-            <option value="menor-precio">Menor precio</option>
-            <option value="mayor-precio">Mayor precio</option>
-          </select>
-        </label>
-      </div>
-      <button id="reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
-      <p id="aviso-carrito" class="solo-lector" role="status"></p>
-      <ul id="grilla" class="grilla cargando"></ul>
     </section>
   </main>
 
@@ -162,14 +195,39 @@
       <div class="imagen">
         <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg>
       </div>
+      <ul class="colores" hidden></ul>
+      <p class="categoria"></p>
       <h3></h3>
       <p class="precio"></p>
-      <div class="acciones">
-        <button class="comprar" type="button" data-accion="comprar">Comprar ahora</button>
-        <button class="agregar" type="button" data-accion="agregar">Agregar al carrito</button>
-      </div>
+      <button class="ver" type="button">Ver producto</button>
     </li>
   </template>
+
+  <!-- El detalle de un producto. detalle.js lo completa. -->
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre">
+    <button id="detalle-cerrar" class="detalle-cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="detalle-cuerpo">
+      <div id="detalle-imagen" class="imagen">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg>
+      </div>
+      <div>
+        <p id="detalle-categoria" class="categoria"></p>
+        <h2 id="detalle-nombre"></h2>
+        <p id="detalle-precio" class="precio"></p>
+        <ul id="detalle-colores" class="colores" hidden></ul>
+        <p id="detalle-nombres-colores" class="detalle-nota"></p>
+        <p id="detalle-stock" class="detalle-nota"></p>
+        <p id="detalle-descripcion" class="detalle-descripcion"></p>
+        <div class="detalle-acciones">
+          <button id="detalle-agregar" class="boton" type="button">Agregar al carrito</button>
+          <button id="detalle-comprar" class="boton secundario" type="button">Comprar ahora</button>
+        </div>
+        <p id="detalle-aviso" class="solo-lector" role="status"></p>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Acceso al carrito siempre a mano. Se ve solo cuando tiene productos. -->
   <button id="carrito-flotante" class="flotante" type="button" aria-haspopup="dialog" hidden>
