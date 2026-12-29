@@ -29,7 +29,7 @@
 .herramientas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 14px 0; color: var(--texto-suave); font-size: 15px; }
 .herramientas p { overflow-wrap: anywhere; }
 .herramientas label { display: flex; align-items: center; gap: 8px; }
-select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--borde-control); border-radius: 4px; background: white; color: var(--texto); font: inherit; font-size: 16px; }
+.herramientas select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--borde-control); border-radius: 4px; background: white; color: var(--texto); font: inherit; font-size: 16px; }
 .reintentar { display: flex; margin: 0 auto; }
 
 /* ---------- Grilla y tarjeta ---------- */

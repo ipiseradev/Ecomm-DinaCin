@@ -3,9 +3,11 @@
 import { traerProductos } from './api.js';
 import { avisarCarga, usarCatalogo } from './carrito-panel.js';
 import { abrirDetalle, iniciarDetalle } from './detalle.js';
-import { categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros } from './filtros.js';
+import { categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros, ponerCategoria } from './filtros.js';
 import { simplificar } from './formato.js';
 import { armarTarjeta } from './tarjeta.js';
+import { iniciarCarrusel } from './carrusel.js';
+import { armarVidriera } from './vidriera.js';
 
 const POR_TANDA = 12; // se reparte justo en 2, 3 y 4 columnas
 
@@ -28,6 +30,7 @@ const ORDENES = {
   nombre: porNombre,
   'menor-precio': (a, b) => a.precio - b.precio || porNombre(a, b),
   'mayor-precio': (a, b) => b.precio - a.precio || porNombre(a, b),
+  recientes: (a, b) => b.id - a.id, // el número crece con cada producto que se carga
 };
 
 function mostrar() {
@@ -82,6 +85,7 @@ export async function cargar() {
     buscar.disabled = false;
     orden.disabled = false;
     usarCatalogo(productos);
+    armarVidriera(productos);
     mostrar();
   } catch {
     estado.textContent = 'No pudimos cargar los productos. Revisá tu conexión y probá de nuevo.';
@@ -99,10 +103,21 @@ export function iniciarProductos() {
   iniciarFiltros(actualizar);
   iniciarDetalle();
   reintentar.addEventListener('click', cargar);
-  document.querySelector('.accesos').addEventListener('click', (evento) => {
-    const acceso = evento.target.closest('[data-categoria]');
+  iniciarCarrusel();
+
+  // Accesos, mosaicos, menú y banners llevan a una categoría; las marcas, a una búsqueda.
+  document.addEventListener('click', (evento) => {
+    const acceso = evento.target.closest('[data-categoria], [data-marca]');
     if (!acceso) return;
-    elegirCategoria(acceso.dataset.categoria);
+    const { categoria = '', marca = '', orden: pedido = 'nombre' } = acceso.dataset;
+    buscar.value = marca;
+    orden.value = pedido;
+    elegirCategoria(categoria);
+    actualizar();
+    buscarId('productos').scrollIntoView();
+  });
+  buscarId('buscar-categoria').addEventListener('change', (evento) => {
+    ponerCategoria(evento.target.value);
     actualizar();
     buscarId('productos').scrollIntoView();
   });
@@ -123,6 +138,7 @@ export function iniciarProductos() {
   for (const enlace of document.querySelectorAll('a[href="#inicio"]')) {
     enlace.addEventListener('click', () => {
       buscar.value = '';
+      orden.value = 'nombre';
       limpiarFiltros();
       actualizar();
     });

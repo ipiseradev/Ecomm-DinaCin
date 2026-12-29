@@ -64,83 +64,55 @@ a { color: inherit; text-decoration: none; }
 }
 .boton:hover { background: var(--bordo-oscuro); }
 
-/* ---------- Aviso ---------- */
+/* ---------- Franja de arriba ---------- */
 
-.aviso { padding: 9px var(--margen); background: var(--bordo); color: white; font-size: 14px; text-align: center; }
+.tira { display: flex; justify-content: space-between; gap: 12px; padding: 0 var(--margen); background: var(--bordo); color: white; font-size: 13px; }
+.tira:not(:has(a:not([hidden]))) { display: none; }
+.tira a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+.tira a:hover { text-decoration: underline; }
+.tira a:last-child { margin-left: auto; }
+.tira svg { width: 18px; height: 18px; }
+.tira :focus-visible { outline-color: white; outline-offset: -3px; }
 
 /* ---------- Encabezado ---------- */
 
 .encabezado {
   display: grid;
-  grid-template-columns: 1fr 48px;
+  grid-template-columns: 48px 1fr 48px;
   align-items: center;
-  padding: 6px 12px 12px 20px;
+  gap: 4px 0;
+  padding: 6px 8px 10px;
   border-bottom: 1px solid var(--borde);
   background: white;
 }
 
-.boton-carrito { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--bordo); cursor: pointer; }
-
+.boton-menu, .boton-carrito { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--bordo); cursor: pointer; }
 .boton-carrito { position: relative; }
 .unidades { position: absolute; top: 3px; right: 1px; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--bordo); color: white; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
 
 .logo { color: var(--bordo); font-size: 28px; line-height: 1.2; text-align: center; }
-.encabezado .logo { justify-self: start; padding: 4px 0; white-space: nowrap; }
+.encabezado .logo { justify-self: center; padding: 4px 0; white-space: nowrap; }
 
-.buscador { position: relative; grid-column: 1 / -1; margin: 4px 8px 0 0; }
-.buscador svg { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: var(--bordo); }
-.buscador input {
-  width: 100%;
-  min-height: 46px;
-  padding: 8px 16px 8px 48px;
-  border: 1px solid var(--borde-control);
-  border-radius: 24px;
-  background: white;
-  color: inherit;
-  font: inherit;
-}
+/* Categoría, texto y lupa en una sola pieza. */
+.buscador { display: flex; grid-column: 1 / -1; min-width: 0; margin: 0 6px; overflow: hidden; border: 1px solid var(--borde-control); border-radius: 24px; background: white; }
+.buscador:focus-within { border-color: var(--bordo); }
+.buscador select { flex: none; width: 112px; min-height: 46px; padding: 0 4px 0 14px; border: 0; border-right: 1px solid var(--borde); border-radius: 0; background: var(--fondo); color: var(--texto); font: inherit; font-size: 16px; text-overflow: ellipsis; }
+.buscador input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; }
 .buscador input::placeholder { color: var(--texto-suave); opacity: 1; }
+.buscador button { display: grid; flex: none; place-items: center; width: 50px; padding: 0; border: 0; background: var(--bordo); color: white; cursor: pointer; }
+.buscador :focus-visible { outline-offset: -3px; }
+.buscador button:focus-visible { outline-color: white; }
 
-/* ---------- Portada ---------- */
+/* ---------- Menú ---------- */
 
-.portada {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 164px;
-  padding: 16px var(--margen);
-  overflow: hidden;
-  background: linear-gradient(100deg, var(--fondo) 45%, var(--rosa));
-}
-
-.portada-texto { position: relative; z-index: 1; max-width: 60%; }
-.portada h1 { color: var(--bordo); font-size: 28px; line-height: 1.1; text-wrap: balance; }
-.portada p { margin: 6px 0 12px; color: var(--texto-suave); font-size: 14px; line-height: 1.4; }
-.portada .boton { min-height: 44px; padding: 8px 20px; border-radius: 4px; font-size: 15px; }
-
-.portada-dibujo { position: absolute; right: -4px; bottom: 0; width: 40%; max-width: 180px; height: auto; }
-.portada-dibujo [fill]:not([stroke]) { stroke: none; }
-
-/* Accesos por categoría: en celular, una fila que se desliza. */
-.accesos { background: white; }
-.accesos ul { display: flex; gap: 6px; padding: 14px var(--margen) 10px; overflow-x: auto; list-style: none; scrollbar-width: none; }
-.accesos li { flex: none; }
-/* Los márgenes automáticos centran la fila cuando entra entera. */
-.accesos li:first-child { margin-left: auto; }
-.accesos li:last-child { margin-right: auto; }
-.accesos button { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 80px; height: 100%; padding: 2px 0; border: 0; background: none; color: var(--texto); font: inherit; font-size: 13px; line-height: 1.25; cursor: pointer; }
-.accesos span { display: grid; place-items: center; width: 60px; height: 60px; border: 1px solid var(--borde); border-radius: 50%; background: var(--fondo); color: var(--bordo); transition: background .2s ease, border-color .2s ease; }
-.accesos span svg { width: 32px; height: 32px; }
-.accesos button:hover span { border-color: var(--bordo); background: var(--rosa); }
-.accesos button[aria-pressed=true] { color: var(--bordo); font-weight: 700; }
-.accesos button[aria-pressed=true] span { border-color: var(--bordo); background: var(--bordo); color: white; }
-
-/* Franja de pago y consultas. */
-.franja { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; padding: 0 8px; border-block: 1px solid var(--borde); background: var(--fondo); font-size: 13px; list-style: none; }
-.franja li, .franja a { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-height: 44px; }
-.franja svg { width: 20px; height: 20px; color: var(--bordo); }
-.franja a { text-decoration: underline; text-underline-offset: 3px; }
-.franja a:hover { color: var(--bordo); }
+/* En celular está plegado hasta que se toca el botón. */
+.menu { display: none; padding: 4px 20px 10px; background: var(--rosa); }
+.menu.abierto { display: block; }
+.menu ul { list-style: none; }
+.menu a, .menu button { display: block; width: 100%; min-height: 46px; padding: 11px 0; border: 0; border-bottom: 1px solid var(--rosa-medio); background: none; color: var(--texto); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.menu li:last-child > * { border-bottom: 0; }
+.menu a:hover, .menu button:hover { color: var(--bordo); }
+.menu button[aria-pressed=true] { color: var(--bordo); font-weight: 700; }
 
 /* ---------- Botón flotante del carrito ---------- */
 
@@ -227,26 +199,17 @@ html:has(.carrito[open]) { overflow: hidden; }
 .retorno h1 { color: var(--bordo); font-size: 32px; line-height: 1.15; }
 .retorno .seguir { display: inline-flex; align-items: center; text-decoration: underline; }
 
-/* ---------- Pie ---------- */
+/* ---------- Menú de categorías ---------- */
 
-.pie { padding: 40px var(--margen); border-top: 3px solid var(--bordo); background: var(--rosa); text-align: center; }
-.pie > p:not(.logo) { margin-top: 4px; color: #5c4450; }
-
-.contacto { display: flex; flex-direction: column; align-items: stretch; gap: 10px; max-width: 340px; margin: 22px auto 0; }
-.contacto a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 18px; border: 1px solid var(--rosa-medio); border-radius: 24px; background: white; color: var(--bordo); font-weight: 600; overflow-wrap: anywhere; }
-.contacto a:hover { border-color: var(--bordo); }
-
-/* ---------- Tablet ---------- */
-
-@media (min-width: 600px) {
-  .portada { min-height: 200px; }
-  .portada h1 { font-size: 40px; }
-  .portada p { font-size: 17px; }
-  .portada-dibujo { right: var(--margen); max-width: 220px; }
-  .accesos ul { gap: 20px; }
-  .accesos button { width: 92px; }
-  .contacto { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; }
-}
+.menu-categorias { grid-column: 1 / -1; min-width: 0; margin: 6px -12px -12px -20px; }
+.menu-categorias ul { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; list-style: none; scrollbar-width: none; }
+.menu-categorias li { flex: none; }
+.menu-categorias li:first-child { margin-left: auto; }
+.menu-categorias li:last-child { margin-right: auto; }
+.menu-categorias button { min-height: 46px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--texto); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.menu-categorias button:hover { color: var(--bordo); }
+.menu-categorias button[aria-pressed=true] { border-bottom-color: var(--bordo); color: var(--bordo); font-weight: 700; }
+.menu-categorias button:focus-visible { outline-offset: -3px; }
 
 /* ---------- Pantallas grandes ---------- */
 
@@ -255,20 +218,21 @@ html:has(.carrito[open]) { overflow: hidden; }
 
   h2 { font-size: 36px; }
 
-  .encabezado { grid-template-columns: auto minmax(0, 520px) 48px; justify-content: space-between; gap: 32px; padding: 12px var(--margen); }
+  .encabezado { grid-template-columns: 1fr minmax(0, 580px) 1fr; column-gap: 32px; padding: 14px var(--margen); }
+  .boton-menu { display: none; }
   .logo { font-size: 34px; }
+  .encabezado .logo { justify-self: start; }
   .buscador { grid-column: auto; margin: 0; }
+  .buscador select { width: 170px; font-size: 15px; }
+  .boton-carrito { order: 1; justify-self: end; }
 
-  .boton-carrito { order: 1; }
+  .menu, .menu.abierto { display: block; padding: 0 var(--margen); }
+  .menu ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 30px; }
+  .menu a, .menu button { width: auto; min-height: 48px; border: 0; border-bottom: 3px solid transparent; padding: 3px 0 0; line-height: 45px; }
+  .menu li:last-child > * { border-bottom: 3px solid transparent; }
+  .menu button[aria-pressed=true], .menu li:last-child > [aria-pressed=true] { border-bottom-color: var(--bordo); }
 
   .carrito { width: 440px; }
-
-  .portada { min-height: 210px; }
-  .portada-texto { max-width: 560px; }
-  .portada h1 { font-size: 46px; }
-  .portada p { margin: 8px 0 16px; font-size: 17px; }
-  .portada-dibujo { right: calc(var(--margen) + 40px); max-width: 236px; }
-  .accesos ul { gap: 36px; }
 
   .flotante { right: 28px; bottom: 28px; }
 }

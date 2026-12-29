@@ -1,0 +1,114 @@
+/* inicio.css: la página principal (banners, accesos, marcas, mosaicos, pagos y pie).
+   Primero celular; al final, los cambios para pantallas más grandes. */
+
+/* ---------- Fotos ---------- */
+
+.marco .imagen, .accesos .imagen, .mosaicos .imagen { display: grid; background: var(--rosa); color: var(--bordo); }
+.marco .imagen img, .accesos .imagen img, .mosaicos .imagen img { object-fit: cover; transition: transform .35s ease; }
+.marco .imagen.con-foto svg, .accesos .imagen.con-foto svg, .mosaicos .imagen.con-foto svg { visibility: hidden; }
+/* Las fotos tienen fondo gris: el borde blanco las presenta como tarjetas. */
+.marco { padding: 4px; border-radius: 10px; background: white; box-shadow: 0 8px 20px rgb(51 35 42 / .16); }
+.marco .imagen { aspect-ratio: 4 / 5; border-radius: 7px; }
+
+/* ---------- Carrusel ---------- */
+
+.pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.banner { display: flex; flex: 0 0 100%; flex-direction: column; justify-content: center; gap: 20px; padding: 26px var(--margen); scroll-snap-align: start; text-align: center; }
+.banner h1, .banner h2 { font-size: 32px; line-height: 1.1; text-wrap: balance; }
+.banner p { margin: 8px 0 16px; }
+.banner .boton { justify-content: center; min-height: 46px; border-radius: 4px; }
+.banner-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; margin: 0 auto; }
+.banner-fotos .marco:nth-child(2) { transform: translateY(-8px); }
+
+.banner-rosa { background: linear-gradient(140deg, var(--rosa), var(--rosa-medio)); }
+.banner-rosa h1 { color: var(--bordo); }
+.banner-bordo { background: linear-gradient(140deg, var(--bordo), var(--bordo-oscuro)); color: white; }
+.banner-bordo .boton { background: white; color: var(--bordo); }
+.banner-bordo .boton:hover { background: var(--rosa); }
+.banner-bordo :focus-visible { outline-color: white; }
+.banner-claro { background: linear-gradient(140deg, var(--fondo), var(--rosa)); }
+.banner-claro h2 { color: var(--bordo); }
+
+.controles { display: flex; justify-content: center; align-items: center; gap: 4px; background: white; }
+.controles button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--bordo); cursor: pointer; }
+.puntos { display: flex; }
+.puntos button { width: 28px; }
+.puntos button::before { content: ""; width: 10px; height: 10px; border: 1.5px solid var(--bordo); border-radius: 50%; }
+.puntos button[aria-current=true]::before { background: var(--bordo); }
+.icono-seguir, .carrusel.detenido .icono-pausa { display: none; }
+.carrusel.detenido .icono-seguir { display: block; }
+
+/* ---------- Accesos redondos ---------- */
+
+.accesos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 760px; margin: 0 auto; padding: 16px 12px 24px; list-style: none; }
+.accesos button, .mosaicos button { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--texto); font: inherit; text-align: center; cursor: pointer; }
+.accesos .imagen { width: 100%; max-width: 132px; border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bordo); }
+.accesos .nombre { font-size: 12px; font-weight: 600; line-height: 1.3; }
+.accesos button:hover img, .mosaicos button:hover img { transform: scale(1.06); }
+.accesos button:hover .nombre, .mosaicos button:hover .nombre { color: var(--bordo); }
+
+/* ---------- Secciones ---------- */
+
+.bloque { padding: 30px var(--margen); background: white; border-top: 1px solid var(--borde); }
+.bloque h2, .pagos h2 { margin-bottom: 18px; color: var(--texto); font-size: 26px; line-height: 1.2; text-align: center; }
+
+/* ---------- Marcas ---------- */
+
+.marcas ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; }
+.marcas button { min-height: 44px; padding: 6px 20px; border: 1px solid var(--rosa-medio); border-radius: 4px; background: var(--fondo); color: var(--bordo); font-family: var(--titulos); font-size: 18px; cursor: pointer; }
+.marcas button:hover { border-color: var(--bordo); background: var(--rosa); }
+
+/* ---------- Mosaicos ---------- */
+
+.mosaicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; max-width: 920px; margin: 0 auto; list-style: none; }
+.mosaicos .imagen { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--borde); }
+.mosaicos .nombre { font-family: var(--titulos); font-size: 17px; line-height: 1.25; }
+.mosaicos button[aria-pressed=true] .imagen { box-shadow: 0 0 0 3px var(--bordo); }
+.mosaicos button[aria-pressed=true] .nombre { color: var(--bordo); font-weight: 700; }
+
+/* ---------- Medios de pago ---------- */
+
+.pagos { padding: 30px var(--margen); border-top: 1px solid var(--borde); background: var(--rosa); text-align: center; }
+.pagos:not(:has(li:not([hidden]))) { display: none; }
+.pagos ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; }
+.pagos li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; border-radius: 4px; background: white; color: var(--bordo); font-weight: 600; }
+.pagos a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Pie ---------- */
+
+.pie { display: grid; gap: 28px; padding: 40px var(--margen); background: var(--bordo-oscuro); color: #fbeef1; text-align: center; }
+.pie :focus-visible { outline-color: white; }
+.pie .logo { color: white; text-align: inherit; }
+.pie h2 { margin-bottom: 8px; color: white; font-size: 18px; }
+.pie nav a { display: block; padding: 10px 0; }
+.pie nav a:hover { text-decoration: underline; }
+.contacto { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.contacto a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
+.contacto a:hover { text-decoration: underline; }
+.pie-contacto:has(.contacto[hidden]) { display: none; }
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 600px) {
+  .accesos { gap: 28px; padding-block: 24px 36px; }
+  .accesos .nombre { font-size: 15px; }
+  .mosaicos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; }
+  .mosaicos .nombre { font-size: 19px; }
+  .pie { grid-template-columns: repeat(3, 1fr); text-align: left; }
+  .contacto { align-items: flex-start; }
+}
+
+/* ---------- Pantallas grandes ---------- */
+
+@media (min-width: 800px) {
+  .banner { flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; min-height: 390px; padding-block: 36px; text-align: left; }
+  .banner-texto { flex: 1; }
+  .banner h1, .banner h2 { font-size: 52px; }
+  .banner p { margin: 14px 0 24px; font-size: 18px; }
+  .banner-fotos { flex: none; gap: 16px; width: 52%; max-width: 600px; margin: 0; }
+  .banner-fotos .marco:nth-child(2) { transform: translateY(-20px); }
+
+  .bloque { padding-block: 52px; }
+  .bloque h2, .pagos h2 { margin-bottom: 28px; font-size: 32px; }
+  .pie { grid-template-columns: 1.4fr 1fr 1.4fr; padding-block: 56px; }
+}
