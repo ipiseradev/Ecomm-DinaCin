@@ -4,7 +4,7 @@ import { traerProductos } from './api.js';
 import { avisarCarga, usarCatalogo } from './carrito-panel.js';
 import { iniciarDetalle } from './detalle.js';
 import { armarFiltros, categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros, ponerCategoria } from './filtros.js';
-import { simplificar } from './formato.js';
+import { nombreDeCategoria, simplificar } from './formato.js';
 import { armarEnGrilla, iniciarVistas, tocarEnGrilla } from './grilla.js';
 import { iniciarCarrusel } from './carrusel.js';
 import { armarVidriera, iniciarVidriera } from './vidriera.js';
@@ -52,7 +52,7 @@ function mostrar() {
   else if (visibles.length === 0 && buscando) {
     estado.textContent = `No encontramos productos con "${buscar.value.trim()}".`;
   } else if (visibles.length === 0) {
-    estado.textContent = categoria ? `No hay productos en ${categoria} con esos filtros.` : 'No hay productos con esos filtros.';
+    estado.textContent = categoria ? `No hay productos en ${nombreDeCategoria(categoria)} con esos filtros.` : 'No hay productos con esos filtros.';
   } else estado.textContent = `${visibles.length} ${visibles.length === 1 ? 'producto' : 'productos'}`;
 }
 

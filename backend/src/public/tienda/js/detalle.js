@@ -3,7 +3,7 @@
 import { agregarAlCarrito, comprarAhora } from './carrito-panel.js';
 import { CANTIDAD_MAXIMA } from './carrito.js';
 import { enlaceWhatsApp } from './contacto.js';
-import { enPesos, nombreParaMostrar } from './formato.js';
+import { enPesos, nombreDeCategoria, nombreParaMostrar } from './formato.js';
 import { colorElegido, stockDe, tieneColores } from './stock.js';
 import { circuloDe, ponerImagen } from './tarjeta.js';
 
@@ -87,7 +87,7 @@ export function abrirDetalle(elegido) {
 
   restaurarBoton();
   ponerImagen(buscarId('detalle-imagen'), producto, nombre);
-  buscarId('detalle-categoria').textContent = producto.categoria ?? '';
+  buscarId('detalle-categoria').textContent = nombreDeCategoria(producto.categoria);
   buscarId('detalle-nombre').textContent = nombre;
   buscarId('detalle-precio').textContent = enPesos(producto.precio);
   buscarId('detalle-descripcion').textContent = producto.descripcion ?? '';

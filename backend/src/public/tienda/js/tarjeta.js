@@ -2,7 +2,7 @@
 // Los datos se escriben siempre con textContent: así un nombre raro
 // se muestra como texto y nunca se ejecuta como código.
 
-import { enPesos, nombreParaMostrar, simplificar } from './formato.js';
+import { enPesos, nombreDeCategoria, nombreParaMostrar, simplificar } from './formato.js';
 
 // Solo las variantes cuyo nombre empieza con un color tienen circulito.
 const COLORES = {
@@ -80,7 +80,7 @@ export function armarTarjeta(producto) {
 
   ponerImagen(tarjeta.querySelector('.imagen'), producto, nombre);
   ponerColores(tarjeta.querySelector('.colores'), coloresDe(producto.colores));
-  tarjeta.querySelector('.categoria').textContent = producto.categoria ?? '';
+  tarjeta.querySelector('.categoria').textContent = nombreDeCategoria(producto.categoria);
   const titulo = tarjeta.querySelector('h3');
   titulo.textContent = nombre;
   titulo.title = nombre; // si no entra en dos líneas, se ve entero al pasar el mouse

@@ -10,6 +10,9 @@ export const enPesos = (precio) => formato.format(precio);
 export const simplificar = (texto) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
+// La categoría se guarda como "Piel", pero en la tienda se muestra como "Skincare".
+export const nombreDeCategoria = (categoria) => (categoria === 'Piel' ? 'Skincare' : categoria ?? '');
+
 const CONECTORES = new Set(['a', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'y']);
 
 // Solo para mostrar: "LABIAL EN BARRA 3 U" -> "Labial en Barra 3 u". Las palabras que no
