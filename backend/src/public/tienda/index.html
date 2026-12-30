@@ -358,15 +358,12 @@
       <div class="detalle-datos">
         <nav class="ruta" aria-label="Ruta">
           <a id="detalle-inicio" href="#inicio">Inicio</a> <span aria-hidden="true">&gt;</span>
-          <button id="detalle-categoria" type="button"></button> <span aria-hidden="true">&gt;</span>
+          <button id="detalle-categoria" type="button"></button> <span id="detalle-ruta-separador" aria-hidden="true">&gt;</span>
           <span id="detalle-ruta-nombre" aria-current="page"></span>
         </nav>
         <h2 id="detalle-nombre"></h2>
         <p id="detalle-precio" class="precio"></p>
-        <details id="detalle-mas" class="detalle-mas" hidden>
-          <summary>Ver más detalles</summary>
-          <p id="detalle-descripcion" class="detalle-descripcion"></p>
-        </details>
+        <p id="detalle-stock" class="detalle-stock" role="status"></p>
         <fieldset id="detalle-colores" class="opciones-color" hidden>
           <legend>Color<span id="detalle-color-elegido"></span></legend>
           <div id="detalle-opciones"></div>
@@ -378,12 +375,16 @@
             <button id="detalle-sumar" type="button" aria-label="Sumar una unidad">+</button>
           </div>
           <button id="detalle-agregar" class="boton" type="button">Agregar al carrito</button>
-          <p id="detalle-stock" class="detalle-stock" role="status"></p>
         </div>
-        <section class="detalle-envio" aria-labelledby="envio-titulo">
-          <h3 id="envio-titulo">Envío</h3>
-          <p>El costo de envío se calcula por WhatsApp, según el peso del paquete al despachar.</p>
+        <p id="detalle-descripcion" class="detalle-descripcion" hidden></p>
+        <section class="detalle-envio" aria-label="Envío">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.200a8.500 8.500 0 113 3zM8.800 8.300c.3-.6 1-.6 1.300 0l.8 1.800-.8 1c.8 1.600 2 2.800 3.600 3.600l1-.8 1.800.8c.6.300.6 1 0 1.300-.8.800-2 1-3.200.6-2.600-.9-4.400-2.7-5.300-5.300-.3-1.1 0-2.200.8-3z"/></svg>
+          <div>
+            <p>El costo de envío se calcula por WhatsApp, según el peso del paquete al despachar.</p>
+            <a id="detalle-envio-consultar" target="_blank" rel="noopener" hidden>Consultar</a>
+          </div>
         </section>
+        <p class="detalle-pagos solo-mp">Pagá con Mercado Pago o consultanos por WhatsApp</p>
         <p id="detalle-aviso" class="solo-lector" role="status"></p>
       </div>
     </div>
