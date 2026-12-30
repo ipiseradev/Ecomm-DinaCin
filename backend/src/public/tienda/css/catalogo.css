@@ -147,9 +147,11 @@ html:has(.detalle[open]) { overflow: hidden; }
 .detalle-whatsapp { display: grid; position: absolute; z-index: 2; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: white; box-shadow: 0 4px 14px rgb(0 0 0 / .22); }
 .detalle-whatsapp svg { width: 30px; height: 30px; stroke-width: 1.6; }
 
-/* En celular el círculo tiene su propio lugar abajo: así nunca tapa el botón de agregar. */
+/* En celular el círculo flota sobre la ficha. El margen va al final del contenido, que se desliza:
+   así todo se puede leer y el círculo no queda encima de nada. */
 @media (max-width: 699px) {
-  .detalle[open]:has(.detalle-whatsapp:not([hidden]))::after { content: ""; flex: none; height: calc(80px + env(safe-area-inset-bottom)); }
+  .detalle-cuerpo { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .detalle-envio p { padding-right: 60px; } /* el texto pasa al lado del círculo, no por debajo */
   html:has(.detalle[open]) .aviso { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
