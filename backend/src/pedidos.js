@@ -1,6 +1,7 @@
 // Los pedidos en la base: crearlos y aplicarles lo que informa Mercado Pago.
 const { randomUUID } = require('crypto');
 const pool = require('./db');
+const { consultarProductos } = require('./variantes');
 
 async function enTransaccion(tarea) {
     const cliente = await pool.connect();
@@ -17,14 +18,9 @@ async function enTransaccion(tarea) {
     }
 }
 
-// Precio y stock salen siempre de la base. El stock de un producto es la suma de sus variantes
+// Precio, stock y colores salen siempre de la base
 async function buscarProductos(ids) {
-    const { rows } = await pool.query(
-        `SELECT p.id, p.nombre, p.precio, COALESCE(SUM(v.stock), 0)::int AS stock
-         FROM productos p LEFT JOIN variantes v ON v.producto_id = p.id
-         WHERE p.id = ANY($1::int[]) GROUP BY p.id`,
-        [ids]
-    );
+    const { rows } = await pool.query(consultarProductos('WHERE p.id = ANY($1::int[])'), [ids]);
     return rows;
 }
 
@@ -37,8 +33,10 @@ function crearPedido({ nombre, telefono, email }, lineas, total) {
         );
         for (const linea of lineas) {
             await db.query(
-                'INSERT INTO pedido_items (pedido_id, producto_id, nombre, precio, cantidad) VALUES ($1, $2, $3, $4, $5)',
-                [rows[0].id, linea.id, linea.nombre, linea.precio, linea.cantidad]
+                `INSERT INTO pedido_items (pedido_id, producto_id, nombre, precio, cantidad, variante_id, variante)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+                [rows[0].id, linea.id, linea.nombre, linea.precio, linea.cantidad,
+                    linea.color?.id ?? null, linea.color?.nombre ?? null]
             );
         }
         return { id: rows[0].id, referencia };
@@ -50,21 +48,24 @@ const guardarOrden = (id, ordenId) =>
 
 const marcarError = (id) => pool.query("UPDATE pedidos SET estado = 'error' WHERE id = $1", [id]);
 
-// La tienda no deja elegir talle ni color: se descuenta primero de la variante con más stock.
-// Devuelve false si no alcanzó.
+// Descuenta del color comprado. Sin color (producto sin colores), primero de la variante
+// con más stock. Devuelve false si no alcanzó.
 async function descontarStock(db, pedidoId) {
     const { rows: items } = await db.query(
-        'SELECT producto_id, cantidad FROM pedido_items WHERE pedido_id = $1 ORDER BY producto_id',
+        `SELECT producto_id, cantidad, variante_id, variante FROM pedido_items
+         WHERE pedido_id = $1 ORDER BY producto_id, variante_id`,
         [pedidoId]
     );
     let alcanzo = true;
 
     for (const item of items) {
+        // Si el color se quitó después de la compra, no se descuenta de otro
+        const { rows: variantes } = item.variante === null
+            ? await db.query('SELECT id, stock FROM variantes WHERE producto_id = $1 ORDER BY id FOR UPDATE',
+                [item.producto_id])
+            : await db.query('SELECT id, stock FROM variantes WHERE id = $1 FOR UPDATE', [item.variante_id]);
+
         let faltan = item.cantidad;
-        const { rows: variantes } = await db.query(
-            'SELECT id, stock FROM variantes WHERE producto_id = $1 ORDER BY id FOR UPDATE',
-            [item.producto_id]
-        );
         for (const variante of variantes.sort((a, b) => b.stock - a.stock)) {
             const saco = Math.min(faltan, variante.stock);
             if (saco === 0) continue;
@@ -137,7 +138,7 @@ async function listarPedidos(estado) {
         `SELECT p.id, p.referencia, p.nombre, p.telefono, p.email, p.total, p.estado,
                 p.sin_stock, p.creado_en,
                 COALESCE(
-                    json_agg(json_build_object('nombre', i.nombre, 'cantidad', i.cantidad, 'precio', i.precio)
+                    json_agg(json_build_object('nombre', i.nombre, 'variante', i.variante, 'cantidad', i.cantidad, 'precio', i.precio)
                              ORDER BY i.id) FILTER (WHERE i.id IS NOT NULL),
                     '[]'
                 ) AS items

@@ -1,14 +1,28 @@
-// detalle.js: la ventana de un producto, con "Agregar al carrito" y "Comprar ahora".
+// detalle.js: la ventana de un producto: stock, color, cantidad y los botones de compra.
 
 import { agregarAlCarrito, comprarAhora } from './carrito-panel.js';
+import { CANTIDAD_MAXIMA } from './carrito.js';
+import { enlaceWhatsApp } from './contacto.js';
 import { enPesos, nombreParaMostrar } from './formato.js';
-import { coloresDe, ponerColores, ponerImagen } from './tarjeta.js';
+import { colorElegido, stockDe, tieneColores } from './stock.js';
+import { circuloDe, ponerImagen } from './tarjeta.js';
 
 const buscarId = (id) => document.getElementById(id);
 const ventana = buscarId('detalle');
 const agregar = buscarId('detalle-agregar');
+const comprar = buscarId('detalle-comprar');
+const consultar = buscarId('detalle-consultar');
+const colores = buscarId('detalle-colores');
+
 let producto = null;
+let varianteId = null; // el color elegido
+let cantidad = 1;
 let espera;
+
+function textoStock(stock) {
+  if (stock === 0) return 'Sin stock';
+  return stock === 1 ? '¡Última unidad!' : `Quedan ${stock} unidades`;
+}
 
 function restaurarBoton() {
   clearTimeout(espera);
@@ -16,23 +30,72 @@ function restaurarBoton() {
   buscarId('detalle-aviso').textContent = '';
 }
 
+// Todo lo que cambia al elegir un color o la cantidad.
+function actualizar() {
+  const color = colorElegido(producto, varianteId);
+  // Sin elegir color todavía no se sabe el stock, salvo que no quede de ninguno.
+  const stock = producto.stock === 0 ? 0 : stockDe(producto, varianteId);
+  const sinStock = stock === 0;
+  const maximo = Math.min(stock ?? 0, CANTIDAD_MAXIMA);
+  cantidad = Math.min(Math.max(cantidad, 1), Math.max(maximo, 1));
+
+  const aviso = buscarId('detalle-stock');
+  aviso.textContent = stock === null ? 'Elegí un color' : textoStock(stock);
+  aviso.dataset.estado = stock === null ? '' : sinStock ? 'sin' : stock === 1 ? 'ultima' : 'hay';
+  buscarId('detalle-color-elegido').textContent = color ? `: ${nombreParaMostrar(color.nombre)}` : '';
+
+  buscarId('detalle-cantidad').hidden = !maximo;
+  buscarId('detalle-numero').textContent = cantidad;
+  buscarId('detalle-restar').disabled = cantidad <= 1;
+  buscarId('detalle-sumar').disabled = cantidad >= maximo;
+  agregar.disabled = !maximo;
+  comprar.disabled = !maximo;
+
+  const nombre = color ? `${producto.nombre} - ${color.nombre}` : producto.nombre;
+  const enlace = enlaceWhatsApp(`¡Hola! Quería consultar por ${nombre}.`);
+  consultar.hidden = !sinStock || !enlace;
+  if (enlace) consultar.href = enlace;
+}
+
+function armarOpcion({ id, nombre, color, stock }) {
+  const opcion = document.createElement('label');
+  opcion.classList.toggle('agotado', stock === 0);
+
+  const radio = document.createElement('input');
+  radio.type = 'radio';
+  radio.name = 'color-producto';
+  radio.value = id;
+
+  const texto = document.createElement('span');
+  texto.textContent = nombreParaMostrar(nombre);
+
+  opcion.append(radio, circuloDe(nombre, color), texto);
+  if (stock === 0) {
+    const lector = document.createElement('span');
+    lector.className = 'solo-lector';
+    lector.textContent = ', sin stock';
+    opcion.append(lector);
+  }
+  return opcion;
+}
+
 export function abrirDetalle(elegido) {
   producto = elegido;
+  varianteId = null;
+  cantidad = 1;
   const nombre = nombreParaMostrar(producto.nombre);
-  const colores = coloresDe(producto.variantes);
 
   restaurarBoton();
   ponerImagen(buscarId('detalle-imagen'), producto, nombre);
   buscarId('detalle-categoria').textContent = producto.categoria ?? '';
   buscarId('detalle-nombre').textContent = nombre;
   buscarId('detalle-precio').textContent = enPesos(producto.precio);
-  ponerColores(buscarId('detalle-colores'), colores);
-  buscarId('detalle-nombres-colores').textContent = colores.map((c) => c.nombre).join(' · ');
-  // Sin stock cargado no se afirma que no hay: se puede consultar por WhatsApp.
-  buscarId('detalle-stock').textContent = producto.disponible ? 'Disponible' : 'Consultar disponibilidad';
   buscarId('detalle-descripcion').textContent = producto.descripcion ?? '';
+  colores.hidden = !tieneColores(producto);
+  buscarId('detalle-opciones').replaceChildren(...(producto.colores ?? []).map(armarOpcion));
+  actualizar();
   ventana.showModal();
-  ventana.scrollTop = 0;
+  ventana.querySelector('.detalle-cuerpo').scrollTop = 0;
 }
 
 export function iniciarDetalle() {
@@ -41,16 +104,25 @@ export function iniciarDetalle() {
     if (evento.target === ventana) ventana.close(); // tocó afuera
   });
 
+  colores.addEventListener('change', ({ target }) => {
+    varianteId = Number(target.value);
+    cantidad = 1;
+    restaurarBoton();
+    actualizar();
+  });
+  buscarId('detalle-restar').addEventListener('click', () => { cantidad--; actualizar(); });
+  buscarId('detalle-sumar').addEventListener('click', () => { cantidad++; actualizar(); });
+
   agregar.addEventListener('click', () => {
-    const texto = agregarAlCarrito(producto.id) ? 'Agregado' : 'Llegaste al máximo';
+    const texto = agregarAlCarrito(producto.id, varianteId, cantidad) ? 'Agregado' : 'Ya tenés el máximo';
     restaurarBoton();
     agregar.textContent = texto;
     buscarId('detalle-aviso').textContent = `${texto}: ${buscarId('detalle-nombre').textContent}`;
     espera = setTimeout(restaurarBoton, 1500);
   });
 
-  buscarId('detalle-comprar').addEventListener('click', () => {
+  comprar.addEventListener('click', () => {
     ventana.close();
-    comprarAhora(producto.id);
+    comprarAhora(producto.id, varianteId, cantidad);
   });
 }

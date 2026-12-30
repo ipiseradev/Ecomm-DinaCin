@@ -25,6 +25,8 @@ export function armarProductos(productos, filasDeStock) {
       // El backend guarda "Unico" cuando no se escribe talle ni color.
       nombre: fila.variante === 'Unico' ? 'Único' : fila.variante,
       stock: fila.stock,
+      color: fila.color ?? null,
+      sinNombre: fila.variante === 'Unico',
     });
   }
 

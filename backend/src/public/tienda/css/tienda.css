@@ -171,6 +171,7 @@ html:has(.carrito[open]) { overflow: hidden; }
 
 .linea { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--borde); }
 .linea h3 { font-size: 16px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+.linea-color { grid-column: 1 / -1; font-size: 14px; font-weight: 600; }
 .linea-precio { grid-column: 1 / -1; color: var(--texto-suave); font-size: 14px; }
 .subtotal { color: var(--bordo); font-size: 18px; font-weight: 600; text-align: right; }
 .quitar, .seguir { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--bordo); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

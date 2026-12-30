@@ -8,7 +8,8 @@ Tienda online de maquillaje, skincare y accesorios, con un panel de administraci
 
 - Página principal con carrusel de banners, accesos rápidos, marcas, categorías con fotos y cuatro destacados con stock. Las marcas y las fotos se eligen en `backend/src/public/tienda/js/config.js` (`marcas` y `vidriera`); lo que falte se completa solo.
 - Catálogo de productos con filtros por categoría, disponibilidad y precio, buscador (no distingue tildes), orden por nombre o precio y detalle de cada producto.
-- Circulitos de color en los productos cuyas variantes se llaman como un color (por ejemplo "Rosa" o "Negro").
+- Stock visible en el detalle ("Quedan 3 unidades", "¡Última unidad!", "Sin stock") y cantidad limitada a lo que hay. Sin stock no se puede comprar, pero se puede consultar por WhatsApp.
+- Productos con colores: círculo y nombre, hay que elegir uno, y cada color tiene su stock. El color aparece en el carrito, el mensaje de WhatsApp y los pedidos.
 - Carrito guardado en el navegador, con hasta 99 unidades por producto.
 - "Pedir por WhatsApp" abre WhatsApp con la lista y el total.
 - "Pagar con Mercado Pago" pide nombre, teléfono y email, y lleva a Checkout Pro (ver [Mercado Pago](#mercado-pago)).
@@ -21,7 +22,7 @@ Los productos sin foto muestran un dibujo según la categoría.
 
 - Ingreso con contraseña, con un máximo de 5 intentos fallidos cada 15 minutos.
 - Alta, edición, duplicado y eliminación de productos, con categoría y descripción.
-- Stock por talle o color, con entradas y salidas.
+- Stock por talle o color, con entradas y salidas. En "Colores" se agregan, editan y quitan colores, cada uno con su cantidad; el total es la suma. El color del círculo sale del nombre o se elige a mano.
 - Una foto por producto (JPG, PNG o WebP, hasta 12 MB), que el servidor achica a 1000 px y convierte a WebP.
 - Estados "Disponible", "Stock bajo" (2 unidades o menos) y "Sin stock", con avisos.
 - Búsqueda, filtro por disponibilidad y orden por nombre, cantidad o precio.
@@ -122,12 +123,14 @@ docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v O
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/categorias.sql
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/pedidos.sql
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/fotos.sql
+docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/colores.sql
 ```
 
 - `schema.sql` crea `productos` y carga dos productos de ejemplo. Corrélo una sola vez: cada ejecución los vuelve a agregar.
 - `stock.sql` crea `variantes` (talles y colores con su stock).
 - `categorias.sql` agrega la columna `categoria`. También asigna categorías por `id` al catálogo original del negocio.
 - `pedidos.sql` crea `pedidos` y `pedido_items`. No borra datos y se puede repetir.
+- `colores.sql` agrega el color de cada variante y el color comprado en cada pedido. Solo agrega columnas y se puede repetir.
 
 ### 5. Arrancar
 
@@ -146,7 +149,7 @@ npm start        # o "npm run dev" para que se reinicie al guardar cambios
 | `POST /login` | No | Ingresa con el campo de formulario `pass` |
 | `POST /logout` | No | Cierra la sesión |
 | `GET /` | No | Indica que el servidor está corriendo |
-| `GET /productos` | No | Lista los productos, con `disponible` y los nombres de sus variantes (sin cantidades) |
+| `GET /productos` | No | Lista los productos, con su `stock`, `disponible` y `colores` (nombre, color y unidades de cada uno) |
 | `GET /productos/:id` | No | Devuelve un producto |
 | `POST /productos` | Sí | Crea un producto (`nombre`, `precio`, `descripcion`, `categoria`) |
 | `PUT /productos/:id` | Sí | Edita un producto |
@@ -154,6 +157,8 @@ npm start        # o "npm run dev" para que se reinicie al guardar cambios
 | `GET /stock` | Sí | Lista productos con sus variantes y stock |
 | `POST /stock` | Sí | Agrega una variante (`productoId`, `nombre`, `stock`) |
 | `PATCH /stock/:id` | Sí | Suma o resta unidades a una variante (`cambio`) |
+| `PUT /stock/:id` | Sí | Cambia nombre, color y cantidad (`nombre`, `color`, `stock`, `stockAnterior`) |
+| `DELETE /stock/:id` | Sí | Quita una variante y su stock |
 | `GET /pagos/disponible` | No | Indica si el pago online está configurado |
 | `POST /pagos/ordenes` | No | Crea la orden (`nombre`, `telefono`, `email`, `items: [{id, cantidad}]`) y devuelve la `url` de pago. Máximo 10 cada 15 minutos |
 | `POST /pagos/webhook` | Firma | Aviso de Mercado Pago |
@@ -169,7 +174,7 @@ Los precios son enteros, en pesos argentinos.
 
 El servidor calcula los precios desde la base y revisa el stock antes de crear la orden. Un pedido pasa a `pagado` solo cuando llega el aviso firmado y la consulta a Mercado Pago lo confirma; ahí se descuenta el stock, una sola vez. Las páginas de retorno son informativas.
 
-El stock no se reserva mientras la persona paga. Como la tienda no deja elegir talle ni color, se descuenta de la variante con más stock. Las devoluciones no reponen stock.
+El stock no se reserva mientras la persona paga. Se descuenta del color comprado; si ya no alcanza o se quitó, el pedido queda marcado para revisar. Las devoluciones no reponen stock.
 
 Los pedidos se ven en el panel, en la sección Pedidos. También se pueden consultar en la base:
 

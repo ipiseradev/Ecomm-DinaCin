@@ -12,12 +12,12 @@ import { enPesos } from './formato.js';
 export const sePuedeFinalizar = () => enlaceWhatsApp('') !== null;
 
 function armarMensaje(lineas, total) {
-  const lista = lineas.map(({ nombre, precio, cantidad }) =>
-    `• ${cantidad} x ${nombre} (${enPesos(precio)} c/u): ${enPesos(precio * cantidad)}`);
+  const lista = lineas.map(({ nombre, color, precio, cantidad }) =>
+    `• ${cantidad} x ${nombre}${color ? ` - ${color}` : ''} (${enPesos(precio)} c/u): ${enPesos(precio * cantidad)}`);
   return ['¡Hola! Quería hacer este pedido:', '', ...lista, '', `Total: ${enPesos(total)}`].join('\n');
 }
 
-// lineas: [{ id, nombre, precio, cantidad }]
+// lineas: [{ id, varianteId, nombre, color, precio, cantidad }]
 export function finalizarPedido(lineas, total) {
   const direccion = enlaceWhatsApp(armarMensaje(lineas, total));
   const ventana = window.open(direccion, '_blank');

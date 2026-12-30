@@ -154,6 +154,19 @@ dialog h2, .de-producto, .descripcion, #texto-eliminar { overflow-wrap: anywhere
   .botones .boton { flex: none; }
 }
 
+/* ---------- Colores y stock ---------- */
+
+.ayuda-colores { margin-top: 10px; color: var(--texto-medio); font-size: 14px; }
+.lista-colores { margin: 0; padding: 0; list-style: none; }
+.lista-colores li { padding: 12px 0; border-bottom: 1px solid var(--borde); }
+#ventana-colores h3 { margin: 18px 0 8px; font-size: 16px; }
+.fila-color fieldset { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.fila-color label { flex: 1 1 110px; min-width: 0; margin: 0; font-size: 13px; }
+.fila-color label input { width: 100%; }
+.fila-color input[type=color] { flex: none; width: 44px; height: 44px; padding: 4px; border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco); cursor: pointer; }
+.fila-color .boton { flex: 1 0 auto; }
+.total-colores { margin-top: 14px; font-weight: 700; }
+
 /* ---------- Avisos ---------- */
 
 #mensaje { position: fixed; z-index: 4; right: 16px; bottom: 16px; left: 16px; max-width: 420px; margin-left: auto; }

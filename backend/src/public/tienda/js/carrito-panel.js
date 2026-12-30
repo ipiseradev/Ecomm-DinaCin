@@ -2,11 +2,12 @@
 // y escucha los botones. Los datos están en carrito.js.
 
 import {
-  CANTIDAD_MAXIMA, alCambiarEnOtraPestana, cambiarCantidad, cantidadDe, dejarSolo, quitar, verArticulos,
+  CANTIDAD_MAXIMA, ajustarAlStock, alCambiarEnOtraPestana, cambiarCantidad, cantidadDe, quitar, verArticulos,
 } from './carrito.js';
 import { enPesos, nombreParaMostrar } from './formato.js';
 import { actualizarPago, iniciarPago } from './pago.js';
 import { finalizarPedido, sePuedeFinalizar } from './pedido.js';
+import { colorElegido, stockDe } from './stock.js';
 
 const buscarId = (id) => document.getElementById(id);
 const panel = buscarId('carrito');
@@ -16,16 +17,24 @@ const reintentar = buscarId('carrito-reintentar');
 
 let catalogo = null; // Map de id -> producto. null: todavía no llegaron los productos
 let fallo = false;
-let sacados = 0; // productos que ya no existen
+let ajustes = { sacados: 0, recortados: 0 }; // lo que cambió al mirar el stock actual
 
-// Une lo guardado (id y cantidad) con el nombre y el precio actuales.
+// Cuántas unidades se pueden llevar de ese producto y color.
+function maximoDe(id, varianteId) {
+  const producto = catalogo?.get(id);
+  return producto ? Math.min(stockDe(producto, varianteId) ?? 0, CANTIDAD_MAXIMA) : 0;
+}
+
+// Une lo guardado (id, color y cantidad) con el nombre y el precio actuales.
 function armarLineas() {
   if (catalogo === null) return [];
   return verArticulos()
-    .filter(({ id }) => catalogo.has(id))
-    .map(({ id, cantidad }) => {
-      const { nombre, precio } = catalogo.get(id);
-      return { id, nombre, precio, cantidad };
+    .filter(({ id, varianteId }) => maximoDe(id, varianteId) > 0)
+    .map(({ id, varianteId, cantidad }) => {
+      const producto = catalogo.get(id);
+      const color = colorElegido(producto, varianteId)?.nombre ?? null;
+      const { nombre, precio } = producto;
+      return { id, varianteId, nombre, color, precio, cantidad, maximo: maximoDe(id, varianteId) };
     });
 }
 
@@ -36,9 +45,12 @@ const sumarTotal = (lineas) => lineas.reduce((suma, { precio, cantidad }) => sum
 function textoEstado(hayLineas) {
   if (catalogo === null && fallo) return 'No pudimos cargar los productos. Revisá tu conexión y probá de nuevo.';
   if (catalogo === null) return 'Cargando productos…';
-  const aviso = sacados === 0 ? ''
-    : sacados === 1 ? 'Sacamos un producto que ya no está disponible.'
-      : `Sacamos ${sacados} productos que ya no están disponibles.`;
+  const { sacados, recortados } = ajustes;
+  const partes = [];
+  if (sacados === 1) partes.push('Sacamos un producto que ya no está disponible.');
+  else if (sacados > 1) partes.push(`Sacamos ${sacados} productos que ya no están disponibles.`);
+  if (recortados > 0) partes.push('Ajustamos cantidades a lo que queda en stock.');
+  const aviso = partes.join(' ');
   return hayLineas ? aviso : `${aviso} Tu carrito está vacío.`.trim();
 }
 
@@ -69,23 +81,28 @@ function dibujar() {
   flotante.hidden = unidades === 0;
 }
 
-function armarLinea({ id, nombre: original, precio, cantidad }) {
+function armarLinea({ id, varianteId, nombre: original, color, precio, cantidad, maximo }) {
   const nombre = nombreParaMostrar(original); // el pedido por WhatsApp usa el original
   const linea = buscarId('molde-linea').content.cloneNode(true).firstElementChild;
   linea.dataset.id = id;
+  linea.dataset.variante = varianteId ?? '';
   linea.querySelector('h3').textContent = nombre;
+  const detalleColor = linea.querySelector('.linea-color');
+  detalleColor.textContent = color ? `Color: ${nombreParaMostrar(color)}` : '';
+  detalleColor.hidden = !color;
   linea.querySelector('.linea-precio').textContent = `${enPesos(precio)} c/u`;
   linea.querySelector('.cantidad').textContent = cantidad;
   linea.querySelector('.subtotal').textContent = enPesos(precio * cantidad);
 
+  const completo = color ? `${nombre}, ${nombreParaMostrar(color)}` : nombre;
   const nombrar = (accion, texto) => {
     const boton = linea.querySelector(`[data-accion=${accion}]`);
-    boton.setAttribute('aria-label', `${texto} ${nombre}`);
+    boton.setAttribute('aria-label', `${texto} ${completo}`);
     return boton;
   };
   nombrar('quitar', 'Quitar');
   nombrar('restar', 'Restar una unidad de').disabled = cantidad === 1;
-  nombrar('sumar', 'Sumar una unidad de').disabled = cantidad === CANTIDAD_MAXIMA;
+  nombrar('sumar', 'Sumar una unidad de').disabled = cantidad >= maximo;
   return linea;
 }
 
@@ -94,15 +111,17 @@ function armarLinea({ id, nombre: original, precio, cantidad }) {
 function tocarLinea(evento) {
   const boton = evento.target.closest('button');
   if (!boton) return;
-  const id = Number(boton.closest('li').dataset.id);
+  const fila = boton.closest('li');
+  const id = Number(fila.dataset.id);
+  const varianteId = fila.dataset.variante === '' ? null : Number(fila.dataset.variante);
   const { accion } = boton.dataset;
 
-  if (accion === 'quitar') quitar(id);
-  else cambiarCantidad(id, cantidadDe(id) + (accion === 'sumar' ? 1 : -1));
+  if (accion === 'quitar') quitar(id, varianteId);
+  else cambiarCantidad(id, varianteId, cantidadDe(id, varianteId) + (accion === 'sumar' ? 1 : -1));
   dibujar();
 
   // Al redibujar se pierde el foco: se lo devuelve para quien usa el teclado.
-  const linea = lista.querySelector(`[data-id="${id}"]`);
+  const linea = lista.querySelector(`[data-id="${id}"][data-variante="${varianteId ?? ''}"]`);
   const siguiente = linea?.querySelector(`[data-accion=${accion}]:enabled`)
     ?? linea?.querySelector('.cantidades button:enabled')
     ?? buscarId('cerrar-carrito');
@@ -116,23 +135,27 @@ function abrir() {
 
 // ---------- Lo que usan los demás archivos ----------
 
-// Devuelve false si ya estaba en la cantidad máxima.
-export function agregarAlCarrito(id) {
-  const habia = cantidadDe(id);
-  cambiarCantidad(id, habia + 1);
+// Suma unidades sin pasarse del stock. Devuelve false si no se pudo sumar ninguna.
+export function agregarAlCarrito(id, varianteId = null, cantidad = 1) {
+  const habia = cantidadDe(id, varianteId);
+  const nueva = Math.min(habia + cantidad, maximoDe(id, varianteId));
+  if (nueva <= habia) return false;
+  cambiarCantidad(id, varianteId, nueva);
   dibujar();
-  return cantidadDe(id) > habia;
+  return true;
 }
 
-export function comprarAhora(id) {
-  if (cantidadDe(id) === 0) cambiarCantidad(id, 1);
+// Deja en el carrito al menos la cantidad elegida y lo abre.
+export function comprarAhora(id, varianteId = null, cantidad = 1) {
+  const quedan = Math.min(cantidad, maximoDe(id, varianteId));
+  if (quedan > cantidadDe(id, varianteId)) cambiarCantidad(id, varianteId, quedan);
   abrir();
 }
 
-// Llegaron los productos: se actualizan los precios y se saca lo que ya no existe.
+// Llegaron los productos: se actualizan los precios y se ajusta al stock.
 export function usarCatalogo(productos) {
   catalogo = new Map(productos.map((producto) => [producto.id, producto]));
-  sacados = dejarSolo(new Set(catalogo.keys()));
+  ajustes = ajustarAlStock(({ id, varianteId }) => maximoDe(id, varianteId));
   dibujar();
 }
 
@@ -150,7 +173,7 @@ export function iniciarCarrito(volverACargar) {
     if (evento.target === panel) panel.close(); // tocó afuera del panel
   });
   panel.addEventListener('close', () => {
-    sacados = 0; // el aviso se muestra una sola vez
+    ajustes = { sacados: 0, recortados: 0 }; // el aviso se muestra una sola vez
     // Si se abrió con el botón flotante y el carrito quedó vacío, ese botón ya no está.
     requestAnimationFrame(() => {
       if (document.activeElement === document.body) buscarId('abrir-carrito').focus({ preventScroll: true });

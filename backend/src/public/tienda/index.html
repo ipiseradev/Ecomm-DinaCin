@@ -335,13 +335,24 @@
         <p id="detalle-categoria" class="categoria"></p>
         <h2 id="detalle-nombre"></h2>
         <p id="detalle-precio" class="precio"></p>
-        <ul id="detalle-colores" class="colores" hidden></ul>
-        <p id="detalle-nombres-colores" class="detalle-nota"></p>
-        <p id="detalle-stock" class="detalle-nota"></p>
+        <fieldset id="detalle-colores" class="opciones-color" hidden>
+          <legend>Color<span id="detalle-color-elegido"></span></legend>
+          <div id="detalle-opciones"></div>
+        </fieldset>
+        <p id="detalle-stock" class="detalle-stock" role="status"></p>
         <p id="detalle-descripcion" class="detalle-descripcion"></p>
+        <div id="detalle-cantidad" class="detalle-cantidad">
+          <span>Cantidad</span>
+          <div class="cantidades">
+            <button id="detalle-restar" type="button" aria-label="Restar una unidad">−</button>
+            <span id="detalle-numero" class="cantidad" aria-live="polite">1</span>
+            <button id="detalle-sumar" type="button" aria-label="Sumar una unidad">+</button>
+          </div>
+        </div>
         <div class="detalle-acciones">
           <button id="detalle-agregar" class="boton" type="button">Agregar al carrito</button>
           <button id="detalle-comprar" class="boton secundario" type="button">Comprar ahora</button>
+          <a id="detalle-consultar" class="boton secundario" target="_blank" rel="noopener" hidden>Consultar por WhatsApp</a>
         </div>
         <p id="detalle-aviso" class="solo-lector" role="status"></p>
       </div>
@@ -396,6 +407,7 @@
     <li class="linea">
       <h3></h3>
       <button class="quitar" type="button" data-accion="quitar">Quitar</button>
+      <p class="linea-color" hidden></p>
       <p class="linea-precio"></p>
       <div class="cantidades">
         <button type="button" data-accion="restar">−</button>

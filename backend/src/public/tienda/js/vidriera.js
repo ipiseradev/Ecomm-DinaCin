@@ -5,6 +5,7 @@ import { agregarAlCarrito } from './carrito-panel.js';
 import { CONFIG } from './config.js';
 import { abrirDetalle } from './detalle.js';
 import { nombreParaMostrar, simplificar } from './formato.js';
+import { tieneColores } from './stock.js';
 import { armarTarjeta, ponerImagen } from './tarjeta.js';
 
 const CUANTOS_DESTACADOS = 4;
@@ -89,8 +90,10 @@ function armarDestacado(producto) {
   tarjeta.querySelector('.precio').after(disponibilidad);
 
   const agregar = tarjeta.querySelector('.ver');
-  agregar.textContent = 'Agregar al carrito';
-  agregar.setAttribute('aria-label', `Agregar al carrito: ${nombre}`);
+  // Con colores hay que elegir uno, así que el botón abre el detalle.
+  const accion = tieneColores(producto) ? 'Elegir color' : 'Agregar al carrito';
+  agregar.textContent = accion;
+  agregar.setAttribute('aria-label', `${accion}: ${nombre}`);
   return tarjeta;
 }
 
@@ -107,11 +110,12 @@ function tocarDestacado(evento) {
   if (!tocado) return;
   const tarjeta = tocado.closest('.producto');
   const id = Number(tarjeta.dataset.id);
-  if (!tocado.matches('.ver')) {
-    abrirDetalle(catalogo.find((p) => p.id === id));
+  const producto = catalogo.find((p) => p.id === id);
+  if (!tocado.matches('.ver') || tieneColores(producto)) {
+    abrirDetalle(producto);
     return;
   }
-  const texto = agregarAlCarrito(id) ? 'Agregado' : 'Llegaste al máximo';
+  const texto = agregarAlCarrito(id) ? 'Agregado' : 'Ya tenés el máximo';
   tocado.textContent = texto;
   buscarId('destacados-aviso').textContent = `${texto}: ${tarjeta.querySelector('h3').textContent}`;
   clearTimeout(tocado.espera);

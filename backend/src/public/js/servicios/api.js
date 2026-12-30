@@ -90,8 +90,11 @@ export const eliminarProducto = (id) => pedir(`/productos/${id}`, 'DELETE');
 export const subirFoto = (id, archivo) => pedir(`/productos/${id}/foto`, 'PUT', undefined, archivo);
 export const quitarFoto = (id) => pedir(`/productos/${id}/foto`, 'DELETE');
 
-export const crearVariante =(productoId, nombre, stock) =>
-  pedir('/stock', 'POST', { productoId, nombre, stock });
+export const crearVariante = (productoId, nombre, stock, color = null) =>
+  pedir('/stock', 'POST', { productoId, nombre, stock, color });
+// datos: { nombre, stock, stockAnterior, color }
+export const editarVariante = (varianteId, datos) => pedir(`/stock/${varianteId}`, 'PUT', datos);
+export const quitarVariante = (varianteId) => pedir(`/stock/${varianteId}`, 'DELETE');
 
 export const cambiarStock = (varianteId, cambio) =>
   pedir(`/stock/${varianteId}`, 'PATCH', { cambio });

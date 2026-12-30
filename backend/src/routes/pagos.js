@@ -33,15 +33,45 @@ function leerPedido(body) {
     if (email.length > 128 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Revisá el email' };
     if (!Array.isArray(items) || items.length === 0 || items.length > 50) return { error: 'El carrito no es válido' };
 
-    const cantidades = new Map();
+    const pedidas = new Map(); // una línea por producto y color
     for (const item of items) {
-        const { id, cantidad } = item ?? {};
-        const validos = Number.isInteger(id) && id > 0 && id <= 2147483647 &&
+        const { id, cantidad, varianteId = null } = item ?? {};
+        const esId = (n) => Number.isInteger(n) && n > 0 && n <= 2147483647;
+        const validos = esId(id) && (varianteId === null || esId(varianteId)) &&
             Number.isInteger(cantidad) && cantidad >= 1 && cantidad <= 99;
-        if (!validos || cantidades.has(id)) return { error: 'El carrito no es válido' };
-        cantidades.set(id, cantidad);
+        const clave = `${id}:${varianteId}`;
+        if (!validos || pedidas.has(clave)) return { error: 'El carrito no es válido' };
+        pedidas.set(clave, { id, varianteId, cantidad });
     }
-    return { comprador: { nombre, telefono, email }, cantidades };
+    return { comprador: { nombre, telefono, email }, pedidas: [...pedidas.values()] };
+}
+
+// Cruza lo pedido con la base. Devuelve las líneas, o el mensaje de lo que está mal
+function armarLineas(pedidas, productos) {
+    const porId = new Map(productos.map((p) => [p.id, p]));
+    const lineas = [];
+    const faltan = [];
+
+    for (const { id, varianteId, cantidad } of pedidas) {
+        const producto = porId.get(id);
+        if (!producto || producto.precio <= 0) {
+            return { error: 'Algún producto ya no está disponible. Actualizá la página.' };
+        }
+        const color = producto.colores.find((c) => c.id === varianteId) ?? null;
+        // Con colores hay que elegir uno de ese producto; sin colores no se acepta ninguno
+        if (producto.colores.length > 0 ? !color : varianteId !== null) {
+            return { error: `Elegí otra vez el color de ${producto.nombre}: actualizá la página.` };
+        }
+        const stock = color ? color.stock : producto.stock;
+        const nombre = color ? `${producto.nombre} - ${color.nombre}` : producto.nombre;
+        if (cantidad > stock) faltan.push(`${nombre} (quedan ${stock})`);
+        lineas.push({ id, nombre: producto.nombre, titulo: nombre, precio: producto.precio, cantidad, color });
+    }
+
+    if (faltan.length > 0) {
+        return { error: `No alcanza el stock de: ${faltan.join(', ')}. Podés consultarnos por WhatsApp.` };
+    }
+    return { lineas };
 }
 
 function armarOrden({ nombre, telefono, email }, lineas, total, referencia) {
@@ -59,7 +89,7 @@ function armarOrden({ nombre, telefono, email }, lineas, total, referencia) {
         payer: { email, first_name: nombre, phone: { number: telefono } },
         items: lineas.map((linea) => ({
             external_code: String(linea.id),
-            title: linea.nombre,
+            title: linea.titulo,
             quantity: linea.cantidad,
             unit_price: pesos(linea.precio)
         })),
@@ -78,20 +108,12 @@ function armarOrden({ nombre, telefono, email }, lineas, total, referencia) {
 router.post('/ordenes', limiteDeOrdenes, async (req, res) => {
     if (!configurado()) return res.status(503).json({ error: 'El pago online no está disponible' });
 
-    const { error, comprador, cantidades } = leerPedido(req.body);
+    const { error, comprador, pedidas } = leerPedido(req.body);
     if (error) return res.status(400).json({ error });
 
-    const productos = await pedidos.buscarProductos([...cantidades.keys()]);
-    if (productos.length !== cantidades.size || productos.some((p) => p.precio <= 0)) {
-        return res.status(409).json({ error: 'Algún producto ya no está disponible. Actualizá la página.' });
-    }
-
-    const lineas = productos.map((p) => ({ ...p, cantidad: cantidades.get(p.id) }));
-    const faltan = lineas.filter((linea) => linea.cantidad > linea.stock);
-    if (faltan.length > 0) {
-        const detalle = faltan.map((p) => `${p.nombre} (quedan ${p.stock})`).join(', ');
-        return res.status(409).json({ error: `No alcanza el stock de: ${detalle}. Podés consultarnos por WhatsApp.` });
-    }
+    const productos = await pedidos.buscarProductos([...new Set(pedidas.map((p) => p.id))]);
+    const { error: problema, lineas } = armarLineas(pedidas, productos);
+    if (problema) return res.status(409).json({ error: problema });
 
     const total = lineas.reduce((suma, linea) => suma + linea.precio * linea.cantidad, 0);
     const pedido = await pedidos.crearPedido(comprador, lineas, total);

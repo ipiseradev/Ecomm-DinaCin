@@ -50,7 +50,7 @@ function armarPedido(pedido) {
     const linea = document.createElement('li');
     const producto = document.createElement('span');
     const importe = document.createElement('span');
-    producto.textContent = `${item.cantidad} × ${item.nombre}`;
+    producto.textContent = `${item.cantidad} × ${item.nombre}${item.variante ? ` - ${item.variante}` : ''}`;
     importe.textContent = formatearPrecio(item.precio * item.cantidad);
     linea.append(producto, importe);
     return linea;

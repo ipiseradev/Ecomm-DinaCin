@@ -7,6 +7,7 @@ import {
 import { mostrarError } from '../componentes/mensajes.js';
 import { abrirVentana, alGuardar, cerrarVentanas } from '../componentes/ventana.js';
 import { copiarMolde, pintarEstado } from '../componentes/estado.js';
+import { abrirColores } from './productos-colores.js';
 
 const buscarId = (id) => document.getElementById(id);
 const formProducto = buscarId('form-producto');
@@ -282,7 +283,7 @@ export function iniciarVentanas(prestado) {
     cantidad.value = Math.max(1, (leerEntero(cantidad.value) ?? 0) + paso);
     mostrarResultado();
   });
-  buscarId('ajustar-agregar').addEventListener('click', () => abrirAgregarVariante(producto));
+  buscarId('ajustar-agregar').addEventListener('click', () => abrirColores(producto));
 
   buscarId('ventana-detalles').addEventListener('click', (evento) => {
     const accion = evento.target.closest('[data-accion]')?.dataset.accion;

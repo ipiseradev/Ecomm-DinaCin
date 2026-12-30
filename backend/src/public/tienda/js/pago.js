@@ -41,7 +41,7 @@ async function pagar(lineas) {
         nombre: datos.get('nombre'),
         telefono: datos.get('telefono'),
         email: datos.get('email'),
-        items: lineas.map(({ id, cantidad }) => ({ id, cantidad })),
+        items: lineas.map(({ id, varianteId, cantidad }) => ({ id, varianteId, cantidad })),
       }),
       signal: AbortSignal.timeout(20000),
     });

@@ -197,6 +197,7 @@
     <button type="button" data-accion="editar">Editar producto <svg aria-hidden="true"><use href="#i-editar"/></svg></button>
     <button type="button" data-accion="foto">Foto <svg aria-hidden="true"><use href="#i-foto"/></svg></button>
     <button type="button" data-accion="ajustar">Ajustar stock <svg aria-hidden="true"><use href="#i-stock"/></svg></button>
+    <button type="button" data-accion="colores">Colores <svg aria-hidden="true"><use href="#i-stock"/></svg></button>
     <button type="button" data-accion="duplicar">Duplicar <svg aria-hidden="true"><use href="#i-duplicar"/></svg></button>
     <button type="button" data-accion="eliminar" class="peligro">Eliminar <svg aria-hidden="true"><use href="#i-eliminar"/></svg></button>
   </div>
@@ -344,6 +345,26 @@
     </form>
   </dialog>
 
+  <dialog id="ventana-colores" aria-labelledby="titulo-colores">
+    <h2 id="titulo-colores">Colores y stock</h2>
+    <p id="nombre-colores" class="de-producto"></p>
+    <p id="ayuda-colores" class="ayuda-colores"></p>
+    <ul id="lista-colores" class="lista-colores"></ul>
+    <h3>Agregar color</h3>
+    <form id="form-color-nuevo" class="fila-color" autocomplete="off">
+      <fieldset>
+        <input name="color" type="color" aria-label="Color del círculo" title="Color del círculo">
+        <label>Color<input name="nombre" maxlength="60" placeholder="Ej: Rosa"></label>
+        <label>Cantidad<input name="stock" inputmode="numeric" required></label>
+        <button class="boton principal">Agregar</button>
+      </fieldset>
+    </form>
+    <p id="total-colores" class="total-colores" role="status"></p>
+    <div class="botones">
+      <button class="boton cancelar" type="button">Cerrar</button>
+    </div>
+  </dialog>
+
   <dialog id="ventana-detalles" aria-labelledby="detalle-nombre">
     <h2 id="detalle-nombre"></h2>
     <p id="detalle-descripcion" class="descripcion"></p>
@@ -407,6 +428,18 @@
 
   <template id="molde-opcion">
     <label><input type="radio" name="variante"><span class="opcion-nombre"></span><span class="opcion-stock"></span></label>
+  </template>
+
+  <template id="molde-color">
+    <form class="fila-color" autocomplete="off">
+      <fieldset>
+        <input name="color" type="color" aria-label="Color del círculo" title="Color del círculo">
+        <label>Color<input name="nombre" maxlength="60" placeholder="Ej: Rosa"></label>
+        <label>Cantidad<input name="stock" inputmode="numeric" required></label>
+        <button class="boton principal">Guardar</button>
+        <button class="boton quitar-color" type="button">Quitar</button>
+      </fieldset>
+    </form>
   </template>
 
   <template id="molde-variante">

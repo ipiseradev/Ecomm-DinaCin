@@ -13,6 +13,7 @@ import {
 } from './productos-ventanas.js';
 import { iniciarImportar } from './productos-importar.js';
 import { abrirFoto, iniciarFoto } from './productos-foto.js';
+import { abrirColores, iniciarColores } from './productos-colores.js';
 
 const buscarId = (id) => document.getElementById(id);
 const lista = buscarId('lista');
@@ -146,6 +147,7 @@ const ACCIONES = {
   editar: abrirEditar,
   foto: abrirFoto,
   ajustar: abrirAjustar,
+  colores: abrirColores,
   duplicar: abrirDuplicar,
   eliminar: abrirEliminar,
 };
@@ -154,6 +156,7 @@ export function iniciarProductos() {
   iniciarVentanas({ cargar, buscarProducto, listo, avisarError });
   iniciarImportar({ cargar, traerCargados: () => productos, mostrarTodos: quitarFiltros });
   iniciarFoto({ cargar, buscarProducto });
+  iniciarColores({ cargar, buscarProducto, avisarError });
   iniciarNotificaciones((id) => abrirAjustar(buscarProducto(id)));
 
   buscar.addEventListener('input', mostrar);

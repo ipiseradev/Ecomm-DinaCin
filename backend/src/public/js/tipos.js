@@ -7,6 +7,8 @@
  * @property {number} id
  * @property {string} nombre
  * @property {number} stock
+ * @property {string|null} color el del circulito, "#rrggbb"; null: automático
+ * @property {boolean} sinNombre es el stock sin talle ni color
  */
 
 /** @typedef {'disponible' | 'bajo' | 'sin'} Estado */

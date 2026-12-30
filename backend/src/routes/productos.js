@@ -4,6 +4,7 @@ const pool = require('../db');
 const { guardarFoto, borrarFoto } = require('../fotos');
 const { requireAdmin } = require('../middleware/auth');
 const CATEGORIAS = require('../categorias');
+const { consultarProductos } = require('../variantes');
 
 const noEncontrado = (res) => res.status(404).json({ error: "Producto no encontrado" });
 const datosInvalidos = (res) => res.status(400).json({ error: "Nombre y precio son requeridos" });
@@ -13,19 +14,8 @@ const categoriaValida = (categoria) => !categoria || CATEGORIAS.includes(categor
 const categoriaInvalida = (res) => res.status(400).json({ error: "Esa categoría no existe" });
 
 router.get('/', async (req, res) => {
-    // La lista es pública: dice si hay stock y qué variantes, nunca las cantidades
-    const { rows } = await pool.query(`
-        SELECT p.*,
-               COALESCE(bool_or(v.stock > 0), false) AS disponible,
-               COALESCE(
-                   array_agg(v.nombre ORDER BY v.nombre) FILTER (WHERE v.stock > 0),
-                   array_agg(v.nombre ORDER BY v.nombre) FILTER (WHERE v.id IS NOT NULL),
-                   '{}'
-               ) AS variantes
-        FROM productos p LEFT JOIN variantes v ON v.producto_id = p.id
-        GROUP BY p.id
-        ORDER BY p.id
-    `);
+    // La lista es pública e incluye las unidades: la tienda avisa cuántas quedan
+    const { rows } = await pool.query(consultarProductos());
     res.json(rows);
 });
 

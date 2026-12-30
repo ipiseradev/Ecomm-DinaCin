@@ -14,14 +14,28 @@ const COLORES = {
 };
 const MAXIMO_DE_CIRCULOS = 5;
 
-function colorDe(variante) {
+export function colorDe(variante) {
   const palabra = simplificar(variante).split(/\s+/)[0];
   return COLORES[palabra] ?? COLORES[palabra.replace(/a$/, 'o')]; // "roja" es "rojo"
 }
 
-export const coloresDe = (variantes = []) => variantes
-  .map((nombre) => ({ nombre: nombreParaMostrar(nombre), color: colorDe(nombre) }))
-  .filter(({ color }) => color);
+// Los circulitos de la tarjeta: los colores con stock o, si no queda ninguno, todos.
+export function coloresDe(colores = []) {
+  const conStock = colores.filter(({ stock }) => stock > 0);
+  return (conStock.length > 0 ? conStock : colores)
+    .map(({ nombre, color }) => ({ nombre: nombreParaMostrar(nombre), color: color ?? colorDe(nombre) }))
+    .filter(({ color }) => color);
+}
+
+// El circulito de un color para elegir. Si no se conoce el color, queda uno neutro.
+export function circuloDe(nombre, color) {
+  const circulo = document.createElement('span');
+  circulo.className = 'circulo';
+  const fondo = color ?? colorDe(nombre);
+  if (fondo) circulo.style.background = fondo;
+  circulo.setAttribute('aria-hidden', 'true');
+  return circulo;
+}
 
 export function ponerColores(lista, colores) {
   lista.hidden = colores.length === 0;
@@ -65,7 +79,7 @@ export function armarTarjeta(producto) {
   tarjeta.dataset.id = producto.id;
 
   ponerImagen(tarjeta.querySelector('.imagen'), producto, nombre);
-  ponerColores(tarjeta.querySelector('.colores'), coloresDe(producto.variantes));
+  ponerColores(tarjeta.querySelector('.colores'), coloresDe(producto.colores));
   tarjeta.querySelector('.categoria').textContent = producto.categoria ?? '';
   const titulo = tarjeta.querySelector('h3');
   titulo.textContent = nombre;
