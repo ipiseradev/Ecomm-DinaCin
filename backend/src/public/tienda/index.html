@@ -347,37 +347,41 @@
       <div id="detalle-imagen" class="imagen">
         <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg>
       </div>
-      <div>
-        <p id="detalle-categoria" class="categoria"></p>
+      <div class="detalle-datos">
+        <nav class="ruta" aria-label="Ruta">
+          <a id="detalle-inicio" href="#inicio">Inicio</a> <span aria-hidden="true">&gt;</span>
+          <button id="detalle-categoria" type="button"></button> <span aria-hidden="true">&gt;</span>
+          <span id="detalle-ruta-nombre" aria-current="page"></span>
+        </nav>
         <h2 id="detalle-nombre"></h2>
-        <p id="detalle-marca" class="marca" hidden></p>
         <p id="detalle-precio" class="precio"></p>
+        <details id="detalle-mas" class="detalle-mas" hidden>
+          <summary>Ver más detalles</summary>
+          <p id="detalle-descripcion" class="detalle-descripcion"></p>
+        </details>
         <fieldset id="detalle-colores" class="opciones-color" hidden>
           <legend>Color<span id="detalle-color-elegido"></span></legend>
           <div id="detalle-opciones"></div>
         </fieldset>
-        <p id="detalle-stock" class="detalle-stock" role="status"></p>
-        <p id="detalle-descripcion" class="detalle-descripcion"></p>
-        <div id="detalle-cantidad" class="detalle-cantidad">
-          <span>Cantidad</span>
-          <div class="cantidades">
+        <div class="detalle-compra">
+          <div id="detalle-cantidad" class="cantidades">
             <button id="detalle-restar" type="button" aria-label="Restar una unidad">−</button>
             <span id="detalle-numero" class="cantidad" aria-live="polite">1</span>
             <button id="detalle-sumar" type="button" aria-label="Sumar una unidad">+</button>
           </div>
-        </div>
-        <div class="detalle-acciones">
           <button id="detalle-agregar" class="boton" type="button">Agregar al carrito</button>
-          <button id="detalle-comprar" class="boton secundario" type="button">Comprar ahora</button>
-          <a id="detalle-consultar" class="boton secundario" target="_blank" rel="noopener" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 00-7 12l-1 4 4-1a8 8 0 104-15z"/></svg>
-            Consultar por WhatsApp
-          </a>
+          <p id="detalle-stock" class="detalle-stock" role="status"></p>
         </div>
-        <p id="detalle-pagos" class="detalle-pagos"></p>
+        <section class="detalle-envio" aria-labelledby="envio-titulo">
+          <h3 id="envio-titulo">Envío</h3>
+          <p>El costo de envío se calcula por WhatsApp, según el peso del paquete al despachar.</p>
+        </section>
         <p id="detalle-aviso" class="solo-lector" role="status"></p>
       </div>
     </div>
+    <a id="detalle-consultar" class="detalle-whatsapp" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.200a8.500 8.500 0 113 3zM8.800 8.300c.3-.6 1-.6 1.300 0l.8 1.800-.8 1c.8 1.600 2 2.800 3.600 3.600l1-.8 1.800.8c.6.300.6 1 0 1.300-.8.800-2 1-3.200.6-2.600-.9-4.400-2.7-5.300-5.300-.3-1.1 0-2.200.8-3z"/></svg>
+    </a>
   </dialog>
 
   <!-- El carrito: un panel al costado. En celular ocupa toda la pantalla. -->

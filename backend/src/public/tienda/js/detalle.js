@@ -1,17 +1,16 @@
 // detalle.js: la ventana de un producto: stock, color, cantidad y los botones de compra.
 
 import { avisar } from './aviso.js';
-import { agregarAlCarrito, comprarAhora } from './carrito-panel.js';
+import { agregarAlCarrito } from './carrito-panel.js';
 import { CANTIDAD_MAXIMA } from './carrito.js';
 import { enlaceWhatsApp } from './contacto.js';
 import { enPesos, nombreDeCategoria, nombreParaMostrar } from './formato.js';
 import { colorElegido, stockDe, tieneColores } from './stock.js';
-import { circuloDe, ponerImagen, ponerMarca } from './tarjeta.js';
+import { circuloDe, colorDe, ponerImagen } from './tarjeta.js';
 
 const buscarId = (id) => document.getElementById(id);
 const ventana = buscarId('detalle');
 const agregar = buscarId('detalle-agregar');
-const comprar = buscarId('detalle-comprar');
 const consultar = buscarId('detalle-consultar');
 const colores = buscarId('detalle-colores');
 
@@ -22,15 +21,7 @@ let espera;
 
 function textoStock(stock) {
   if (stock === 0) return 'Sin stock';
-  return stock === 1 ? '¡Última unidad!' : `Quedan ${stock} unidades`;
-}
-
-// Solo se nombran los medios que hoy están disponibles (ver el pie de la página).
-function textoPagos() {
-  const medios = [];
-  if (!buscarId('franja-mp').hidden) medios.push('Mercado Pago');
-  if (!buscarId('franja-whatsapp').hidden) medios.push('pedido coordinado por WhatsApp');
-  return medios.length ? `Medios de pago: ${medios.join(' o ')}.` : '';
+  return stock === 1 ? 'Última unidad' : `${stock} disponibles`;
 }
 
 function restaurarBoton() {
@@ -53,18 +44,14 @@ function actualizar() {
   aviso.dataset.estado = stock === null ? '' : sinStock ? 'sin' : stock === 1 ? 'ultima' : 'hay';
   buscarId('detalle-color-elegido').textContent = color ? `: ${nombreParaMostrar(color.nombre)}` : '';
 
-  buscarId('detalle-cantidad').hidden = !maximo;
-  buscarId('detalle-cantidad').dataset.maximo = maximo; // en celular, con 1 no se muestra
   buscarId('detalle-numero').textContent = cantidad;
   buscarId('detalle-restar').disabled = cantidad <= 1;
   buscarId('detalle-sumar').disabled = cantidad >= maximo;
   agregar.disabled = !maximo;
-  comprar.disabled = !maximo;
 
   const nombre = color ? `${producto.nombre} - ${color.nombre}` : producto.nombre;
   const enlace = enlaceWhatsApp(`¡Hola! Quería consultar por ${nombre}.`);
   consultar.hidden = !enlace;
-  consultar.classList.toggle('primero', sinStock); // sin stock, es lo que se puede hacer
   if (enlace) consultar.href = enlace;
 }
 
@@ -77,10 +64,19 @@ function armarOpcion({ id, nombre, color, stock }) {
   radio.name = 'color-producto';
   radio.value = id;
 
+  // Se ve el cuadrado de color; el nombre queda para lectores de pantalla y al pasar el mouse.
+  // Si no se sabe qué color es (por ejemplo, un diseño), se muestra escrito.
   const texto = document.createElement('span');
   texto.textContent = nombreParaMostrar(nombre);
-
-  opcion.append(radio, circuloDe(nombre, color), texto);
+  opcion.title = texto.textContent;
+  const conocido = Boolean(color ?? colorDe(nombre));
+  if (conocido) {
+    texto.className = 'solo-lector';
+    opcion.append(radio, circuloDe(nombre, color), texto);
+  } else {
+    texto.className = 'nombre-color';
+    opcion.append(radio, texto);
+  }
   if (stock === 0) {
     const lector = document.createElement('span');
     lector.className = 'solo-lector';
@@ -98,12 +94,15 @@ export function abrirDetalle(elegido) {
 
   restaurarBoton();
   ponerImagen(buscarId('detalle-imagen'), producto, nombre);
-  buscarId('detalle-categoria').textContent = nombreDeCategoria(producto.categoria);
+  const categoria = buscarId('detalle-categoria');
+  categoria.textContent = nombreDeCategoria(producto.categoria);
+  categoria.dataset.categoria = producto.categoria; // lleva a esa categoría, como el menú
+  buscarId('detalle-ruta-nombre').textContent = nombre;
   buscarId('detalle-nombre').textContent = nombre;
-  ponerMarca(buscarId('detalle-marca'), producto);
-  buscarId('detalle-pagos').textContent = textoPagos();
   buscarId('detalle-precio').textContent = enPesos(producto.precio);
   buscarId('detalle-descripcion').textContent = producto.descripcion ?? '';
+  buscarId('detalle-mas').hidden = !producto.descripcion?.trim();
+  buscarId('detalle-mas').open = false;
   colores.hidden = !tieneColores(producto);
   buscarId('detalle-opciones').replaceChildren(...(producto.colores ?? []).map(armarOpcion));
   actualizar();
@@ -113,6 +112,8 @@ export function abrirDetalle(elegido) {
 
 export function iniciarDetalle() {
   buscarId('detalle-cerrar').addEventListener('click', () => ventana.close());
+  // Los enlaces de la ruta cierran la ficha; productos.js hace el resto.
+  for (const id of ['detalle-inicio', 'detalle-categoria']) buscarId(id).addEventListener('click', () => ventana.close());
   ventana.addEventListener('click', (evento) => {
     // Tocó afuera. El fondo de la barra de botones también es "la ventana", pero está adentro.
     if (evento.target !== ventana) return;
@@ -140,8 +141,4 @@ export function iniciarDetalle() {
     espera = setTimeout(restaurarBoton, 1500);
   });
 
-  comprar.addEventListener('click', () => {
-    ventana.close();
-    comprarAhora(producto.id, varianteId, cantidad);
-  });
 }
