@@ -25,17 +25,17 @@ function ordenar(candidatos, elegidos = []) {
   return [...candidatos].sort((a, b) => puesto(a) - puesto(b));
 }
 
-// Las tres fotos grandes de arriba. Sin suficientes, queda solo el texto.
-function ponerHero(conFoto) {
-  const grupo = buscarId('hero-fotos');
-  const fotos = ordenar(conFoto, CONFIG.vidriera.hero).slice(0, grupo.children.length);
-  grupo.hidden = fotos.length < grupo.children.length;
-  if (grupo.hidden) return;
-  fotos.forEach((producto, i) => {
-    const marco = grupo.children[i];
-    ponerImagen(marco, producto, nombreParaMostrar(producto.nombre));
-    marco.querySelector('img').loading = 'eager'; // es lo primero que se ve
-  });
+// Una foto grande de un producto: la del hero y la del banner. Sin fotos, queda el dibujo.
+function ponerFotoGrande(id, conFoto, elegido) {
+  const [producto] = ordenar(conFoto, [elegido]);
+  if (!producto) return;
+  const marco = buscarId(id);
+  ponerImagen(marco, producto, nombreParaMostrar(producto.nombre));
+  if (id === 'hero-foto') { // es lo primero que se ve
+    const foto = marco.querySelector('img');
+    foto.loading = 'eager';
+    foto.fetchPriority = 'high';
+  }
 }
 
 // Una foto por categoría. Es decorativa: el botón ya tiene el nombre.
@@ -59,11 +59,6 @@ function armarDestacado(producto) {
   titulo.type = 'button';
   titulo.textContent = nombre.replace(/ (?=u$)/i, '\u00a0'); // que la "u" de unidades no quede sola
   tarjeta.querySelector('h3').replaceChildren(titulo);
-
-  const disponibilidad = document.createElement('p');
-  disponibilidad.className = 'disponibilidad';
-  disponibilidad.textContent = 'Disponible';
-  tarjeta.querySelector('.precio').after(disponibilidad);
 
   const agregar = tarjeta.querySelector('.ver');
   // Con colores hay que elegir uno, así que el botón abre el detalle.
@@ -107,7 +102,8 @@ export function iniciarVidriera() {
 export function armarVidriera(productos) {
   catalogo = productos;
   const conFoto = productos.filter((p) => p.foto);
-  ponerHero(conFoto);
+  ponerFotoGrande('hero-foto', conFoto, CONFIG.vidriera.hero);
+  ponerFotoGrande('editorial-foto', conFoto, CONFIG.vidriera.editorial);
   ponerCategorias(conFoto);
   ponerDestacados(conFoto);
 }

@@ -8,6 +8,7 @@ import { enPesos, nombreParaMostrar } from './formato.js';
 import { actualizarPago, iniciarPago } from './pago.js';
 import { finalizarPedido, sePuedeFinalizar } from './pedido.js';
 import { colorElegido, stockDe } from './stock.js';
+import { ponerImagen } from './tarjeta.js';
 
 const buscarId = (id) => document.getElementById(id);
 const panel = buscarId('carrito');
@@ -33,8 +34,8 @@ function armarLineas() {
     .map(({ id, varianteId, cantidad }) => {
       const producto = catalogo.get(id);
       const color = colorElegido(producto, varianteId)?.nombre ?? null;
-      const { nombre, precio } = producto;
-      return { id, varianteId, nombre, color, precio, cantidad, maximo: maximoDe(id, varianteId) };
+      const { nombre, precio, foto, categoria } = producto; // foto y categoría, solo para mostrar
+      return { id, varianteId, foto, categoria, nombre, color, precio, cantidad, maximo: maximoDe(id, varianteId) };
     });
 }
 
@@ -75,18 +76,15 @@ function dibujar() {
   const etiqueta = `Carrito, ${unidades} ${unidades === 1 ? 'unidad' : 'unidades'}`;
   buscarId('abrir-carrito').setAttribute('aria-label', etiqueta);
 
-  const flotante = buscarId('carrito-flotante');
-  buscarId('flotante-unidades').textContent = unidades;
-  flotante.setAttribute('aria-label', etiqueta);
-  flotante.hidden = unidades === 0;
 }
 
-function armarLinea({ id, varianteId, nombre: original, color, precio, cantidad, maximo }) {
+function armarLinea({ id, varianteId, foto, categoria, nombre: original, color, precio, cantidad, maximo }) {
   const nombre = nombreParaMostrar(original); // el pedido por WhatsApp usa el original
   const linea = buscarId('molde-linea').content.cloneNode(true).firstElementChild;
   linea.dataset.id = id;
   linea.dataset.variante = varianteId ?? '';
   linea.querySelector('h3').textContent = nombre;
+  ponerImagen(linea.querySelector('.imagen'), { foto, categoria }, ''); // el nombre ya está al lado
   const detalleColor = linea.querySelector('.linea-color');
   detalleColor.textContent = color ? `Color: ${nombreParaMostrar(color)}` : '';
   detalleColor.hidden = !color;
@@ -166,7 +164,6 @@ export function avisarCarga(huboFalla) {
 
 export function iniciarCarrito(volverACargar) {
   buscarId('abrir-carrito').addEventListener('click', abrir);
-  buscarId('carrito-flotante').addEventListener('click', abrir);
   buscarId('cerrar-carrito').addEventListener('click', () => panel.close());
   buscarId('seguir-comprando').addEventListener('click', () => panel.close());
   panel.addEventListener('click', (evento) => {
@@ -174,7 +171,7 @@ export function iniciarCarrito(volverACargar) {
   });
   panel.addEventListener('close', () => {
     ajustes = { sacados: 0, recortados: 0 }; // el aviso se muestra una sola vez
-    // Si se abrió con el botón flotante y el carrito quedó vacío, ese botón ya no está.
+    // Si el botón que lo abrió ya no está (por ejemplo, el de la ficha), el foco va al carrito.
     requestAnimationFrame(() => {
       if (document.activeElement === document.body) buscarId('abrir-carrito').focus({ preventScroll: true });
     });

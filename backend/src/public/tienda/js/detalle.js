@@ -6,7 +6,7 @@ import { CANTIDAD_MAXIMA } from './carrito.js';
 import { enlaceWhatsApp } from './contacto.js';
 import { enPesos, nombreDeCategoria, nombreParaMostrar } from './formato.js';
 import { colorElegido, stockDe, tieneColores } from './stock.js';
-import { circuloDe, ponerImagen } from './tarjeta.js';
+import { circuloDe, ponerImagen, ponerMarca } from './tarjeta.js';
 
 const buscarId = (id) => document.getElementById(id);
 const ventana = buscarId('detalle');
@@ -23,6 +23,14 @@ let espera;
 function textoStock(stock) {
   if (stock === 0) return 'Sin stock';
   return stock === 1 ? '¡Última unidad!' : `Quedan ${stock} unidades`;
+}
+
+// Solo se nombran los medios que hoy están disponibles (ver el pie de la página).
+function textoPagos() {
+  const medios = [];
+  if (!buscarId('franja-mp').hidden) medios.push('Mercado Pago');
+  if (!buscarId('franja-whatsapp').hidden) medios.push('pedido coordinado por WhatsApp');
+  return medios.length ? `Medios de pago: ${medios.join(' o ')}.` : '';
 }
 
 function restaurarBoton() {
@@ -91,6 +99,8 @@ export function abrirDetalle(elegido) {
   ponerImagen(buscarId('detalle-imagen'), producto, nombre);
   buscarId('detalle-categoria').textContent = nombreDeCategoria(producto.categoria);
   buscarId('detalle-nombre').textContent = nombre;
+  ponerMarca(buscarId('detalle-marca'), producto);
+  buscarId('detalle-pagos').textContent = textoPagos();
   buscarId('detalle-precio').textContent = enPesos(producto.precio);
   buscarId('detalle-descripcion').textContent = producto.descripcion ?? '';
   colores.hidden = !tieneColores(producto);

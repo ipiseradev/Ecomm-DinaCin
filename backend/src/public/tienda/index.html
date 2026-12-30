@@ -6,24 +6,24 @@
   <title>Dinas Cin | Maquillaje, skincare y accesorios</title>
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <meta name="description" content="Dinas Cin: maquillaje, skincare y accesorios.">
-  <meta name="theme-color" content="#c2255c">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://dinascin.duckdns.org/tienda/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Dinas Cin | Maquillaje, skincare y accesorios">
+  <meta property="og:description" content="Dinas Cin: maquillaje, skincare y accesorios.">
+  <meta property="og:url" content="https://dinascin.duckdns.org/tienda/">
+  <meta property="og:image" content="https://dinascin.duckdns.org/img/logo-header.webp">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Store", "name": "Dinas Cin", "url": "https://dinascin.duckdns.org/tienda/", "logo": "https://dinascin.duckdns.org/img/logo-header.webp", "sameAs": ["https://www.instagram.com/dinas.cin"]}
+  </script>
   <link rel="stylesheet" href="css/tienda.css">
   <link rel="stylesheet" href="css/catalogo.css">
   <link rel="stylesheet" href="css/inicio.css">
   <script type="module" src="js/tienda.js"></script>
 </head>
 <body id="inicio">
-  <!-- Los enlaces se arman con los datos de js/config.js -->
-  <div class="tira">
-    <a id="tira-whatsapp" target="_blank" rel="noopener" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
-      Consultas por WhatsApp
-    </a>
-    <a id="tira-instagram" target="_blank" rel="noopener" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg>
-      Instagram
-    </a>
-  </div>
+  <a class="saltar" href="#productos">Ir a los productos</a>
 
   <!-- Encabezado y menú quedan fijos arriba. tienda.js los achica al bajar. -->
   <div id="cabecera" class="cabecera">
@@ -74,7 +74,7 @@
       <li><button type="button" data-categoria="Pelo" aria-pressed="false">Pelo</button></li>
       <li><button type="button" data-categoria="Perfumes y cuerpo" aria-pressed="false">Perfumes y cuerpo</button></li>
       <li><button type="button" data-categoria="Accesorios" aria-pressed="false">Accesorios</button></li>
-      <!-- Solo en celular, donde no está la franja de arriba. -->
+      <!-- Solo en celular; en pantallas grandes está en el pie. -->
       <li class="solo-celular"><a id="menu-instagram" target="_blank" rel="noopener" hidden>Instagram</a></li>
     </ul>
   </nav>
@@ -90,6 +90,7 @@
     <!-- Se esconde entera mientras se busca. Las fotos las pone vidriera.js. -->
     <div id="portada">
       <section class="hero" aria-labelledby="hero-titulo">
+        <div id="hero-foto" class="imagen hero-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></div>
         <div class="hero-texto">
           <p class="antetitulo">Maquillaje · Skincare · Accesorios</p>
           <h1 id="hero-titulo">Un mimo para vos</h1>
@@ -99,47 +100,64 @@
             <button class="boton secundario" type="button" data-categoria="" data-orden="recientes">Ver novedades</button>
           </div>
         </div>
-        <div id="hero-fotos" class="hero-fotos">
-          <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></div>
-          <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></div>
-          <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-accesorios"/></svg></div>
-        </div>
       </section>
 
       <section class="bloque" aria-labelledby="categorias-titulo">
-        <h2 id="categorias-titulo">Categorías</h2>
+        <div class="bloque-titulo">
+          <p class="antetitulo">Explorá la tienda</p>
+          <h2 id="categorias-titulo">Categorías</h2>
+        </div>
         <ul class="mosaicos">
           <li><button type="button" data-categoria="Labios" aria-pressed="false">
-            <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span>
+            <span class="imagen categoria-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span>
             <span class="nombre">Labios</span>
+            <span class="detalle-categoria">Bálsamos, gloss y labiales</span>
           </button></li>
           <li><button type="button" data-categoria="Ojos" aria-pressed="false">
-            <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-ojos"/></svg></span>
+            <span class="imagen categoria-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-ojos"/></svg></span>
             <span class="nombre">Ojos</span>
+            <span class="detalle-categoria">Sombras, delineadores y máscaras</span>
           </button></li>
           <li><button type="button" data-categoria="Piel" aria-pressed="false">
-            <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></span>
+            <span class="imagen categoria-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></span>
             <span class="nombre">Skincare</span>
+            <span class="detalle-categoria">Espumas, geles y cuidado diario</span>
           </button></li>
           <li><button type="button" data-categoria="Pelo" aria-pressed="false">
-            <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-pelo"/></svg></span>
+            <span class="imagen categoria-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-pelo"/></svg></span>
             <span class="nombre">Pelo</span>
+            <span class="detalle-categoria">Broches, colitas y cepillos</span>
           </button></li>
           <li><button type="button" data-categoria="Perfumes y cuerpo" aria-pressed="false">
-            <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-perfumes-y-cuerpo"/></svg></span>
+            <span class="imagen categoria-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-perfumes-y-cuerpo"/></svg></span>
             <span class="nombre">Perfumes y cuerpo</span>
+            <span class="detalle-categoria">Body splash, desodorantes y perfumes</span>
           </button></li>
           <li><button type="button" data-categoria="Accesorios" aria-pressed="false">
-            <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-accesorios"/></svg></span>
+            <span class="imagen categoria-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-accesorios"/></svg></span>
             <span class="nombre">Accesorios</span>
+            <span class="detalle-categoria">Esponjas, espejos y más</span>
           </button></li>
         </ul>
       </section>
 
       <section id="destacados" class="bloque destacados" aria-labelledby="destacados-titulo" hidden>
-        <h2 id="destacados-titulo">Destacados</h2>
+        <div class="bloque-titulo">
+          <p class="antetitulo">Con stock</p>
+          <h2 id="destacados-titulo">Destacados</h2>
+        </div>
         <ul id="destacados-lista" class="destacados-lista"></ul>
         <p id="destacados-aviso" class="solo-lector" role="status"></p>
+      </section>
+
+      <section class="editorial" aria-labelledby="editorial-titulo">
+        <div id="editorial-foto" class="imagen editorial-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></div>
+        <div class="editorial-texto">
+          <p class="antetitulo">Dinas Cin</p>
+          <h2 id="editorial-titulo">Tu momento de belleza, todos los días</h2>
+          <p>Maquillaje, skincare, pelo y accesorios en un solo lugar.</p>
+          <button class="boton" type="button" data-categoria="Labios">Ver labios</button>
+        </div>
       </section>
     </div>
 
@@ -297,7 +315,7 @@
         <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg>
       </div>
       <ul class="colores" hidden></ul>
-      <p class="categoria"></p>
+      <p class="marca" hidden></p>
       <h3></h3>
       <p class="precio"></p>
       <button class="ver" type="button">Ver producto</button>
@@ -325,6 +343,7 @@
       <div>
         <p id="detalle-categoria" class="categoria"></p>
         <h2 id="detalle-nombre"></h2>
+        <p id="detalle-marca" class="marca" hidden></p>
         <p id="detalle-precio" class="precio"></p>
         <fieldset id="detalle-colores" class="opciones-color" hidden>
           <legend>Color<span id="detalle-color-elegido"></span></legend>
@@ -345,16 +364,11 @@
           <button id="detalle-comprar" class="boton secundario" type="button">Comprar ahora</button>
           <a id="detalle-consultar" class="boton secundario" target="_blank" rel="noopener" hidden>Consultar por WhatsApp</a>
         </div>
+        <p id="detalle-pagos" class="detalle-pagos"></p>
         <p id="detalle-aviso" class="solo-lector" role="status"></p>
       </div>
     </div>
   </dialog>
-
-  <!-- Acceso al carrito siempre a mano. Se ve solo cuando tiene productos. -->
-  <button id="carrito-flotante" class="flotante" type="button" aria-haspopup="dialog" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10.500V7a3 3 0 016 0v3.500"/></svg>
-    <span id="flotante-unidades" class="unidades"></span>
-  </button>
 
   <!-- El carrito: un panel al costado. En celular ocupa toda la pantalla. -->
   <dialog id="carrito" class="carrito" aria-labelledby="titulo-carrito">
@@ -396,6 +410,7 @@
   <!-- Molde de un producto dentro del carrito. carrito-panel.js lo copia por cada uno. -->
   <template id="molde-linea">
     <li class="linea">
+      <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg></div>
       <h3></h3>
       <button class="quitar" type="button" data-accion="quitar">Quitar</button>
       <p class="linea-color" hidden></p>

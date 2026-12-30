@@ -18,9 +18,7 @@ function mostrarEnlace(id, direccion) {
 const consulta = enlaceWhatsApp('¡Hola! Quería hacer una consulta.');
 mostrarEnlace('enlace-whatsapp', consulta);
 mostrarEnlace('consulta-whatsapp', consulta);
-mostrarEnlace('tira-whatsapp', consulta);
 mostrarEnlace('cabecera-whatsapp', enlaceWhatsApp('¡Hola! Quería hacer un pedido.'));
-mostrarEnlace('tira-instagram', REDES.instagram.enlace);
 mostrarEnlace('menu-instagram', REDES.instagram.enlace);
 buscarId('franja-whatsapp').hidden = consulta === null;
 for (const [red, { nombre, enlace }] of Object.entries(REDES)) {

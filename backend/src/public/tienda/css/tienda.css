@@ -1,293 +1,181 @@
-/* tienda.css: estilos de la tienda. Primero celular; al final, los cambios para pantallas grandes. */
+/* tienda.css: sistema de diseño, encabezado, carrito y páginas de pago.
+   Primero celular; al final, los cambios para pantallas grandes. */
 
 :root {
-  /* Colores del logo: rosa principal, lila de acento y turquesa solo en detalles. */
-  --principal: #c2255c;
-  --principal-oscuro: #a11d4c;
-  --rosa-suave: #fdeef4;
-  --rosa-claro: #f6cfdd;
-  --lila: #7c4dbe;
-  --lila-suave: #f3edfc;
-  --turquesa: #4fcfc8;
-  --gris: #fbf8fa;       /* panel de filtros y tarjetas de la Tienda */
-  --fondo: #fff;
-  --texto: #2b1f27;
-  --texto-suave: #6b5a66;
-  --borde: #eadfe6;
-  --borde-control: #a8899c; /* campos y botones: se distinguen bien del fondo */
+  --fondo: #faf9f6;
+  --superficie: #fff;
+  --texto: #202020;
+  --rosa: #d8b9b8;          /* rosa empolvado: acentos y fondos, nunca texto chico */
+  --beige: #ede5dc;
+  --gris: #858585;          /* solo detalles y texto grande */
+  --texto-suave: #66625f;   /* gris para texto chico: se lee bien sobre el fondo */
+  --borde: #e6dfd7;
+  --borde-control: #8f8883;
+  --exito: #2f5d43;
+  --error: #8c2f2f;
   --titulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
   --margen: 20px;
-  --radio: 999px;        /* botones y campos */
-  --radio-tarjeta: 16px; /* fotos y tarjetas */
-  --sombra: 0 4px 14px rgb(110 40 80 / .08);
-  --sombra-alta: 0 12px 26px rgb(110 40 80 / .16);
-  --seccion: 36px;       /* aire arriba y abajo de cada sección */
+  --radio: 2px;             /* botones y campos */
+  --seccion: 40px;          /* aire arriba y abajo de cada sección */
+  --sombra: 0 6px 24px rgb(32 32 32 / .08);
 }
 
 * { box-sizing: border-box; }
-
 /* Lo que está oculto queda oculto, aunque otra regla le ponga display. */
 [hidden] { display: none !important; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
+html { scroll-behavior: smooth; scroll-padding-top: 132px; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h2, .logo { font-family: var(--titulos); font-weight: 400; }
-h2 { font-size: 30px; }
-
-svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
+h2 { font-size: 28px; line-height: 1.2; }
+img { max-width: 100%; }
+svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
 
-.boton {
-  display: inline-flex;
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-  align-items: center;
-  min-height: 48px;
-  padding: 10px 26px;
-  border-radius: var(--radio);
-  background: var(--principal);
-  color: white;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-align: center;
-  text-transform: uppercase;
-  transition: background .2s ease;
-}
-.boton:hover { background: var(--principal-oscuro); }
+.saltar { position: absolute; z-index: 40; top: -60px; left: 12px; padding: 10px 16px; background: var(--texto); color: white; }
+.saltar:focus { top: 8px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* ---------- Franja de arriba ---------- */
+/* ---------- Botones ---------- */
 
-.tira { display: flex; justify-content: space-between; gap: 12px; padding: 0 var(--margen); background: var(--lila-suave); color: var(--texto); font-size: 12px; letter-spacing: .03em; }
-.tira:not(:has(a:not([hidden]))) { display: none; }
-.tira a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; }
-.tira a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tira a:last-child { margin-left: auto; }
-.tira svg { width: 14px; height: 14px; color: var(--lila); }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border: 1px solid var(--texto); border-radius: var(--radio); background: var(--texto); color: white; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .14em; line-height: 1.3; text-align: center; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.boton:hover { background: #000; }
+.boton.secundario { background: transparent; color: var(--texto); }
+.boton.secundario:hover { background: var(--texto); color: white; }
+.boton:disabled { opacity: .4; cursor: default; }
+.antetitulo { color: var(--texto-suave); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
 
 /* ---------- Encabezado ---------- */
 
-.cabecera { position: sticky; top: 0; z-index: 20; }
+.cabecera { position: sticky; top: 0; z-index: 20; background: var(--superficie); border-bottom: 1px solid var(--borde); }
 .compacto .cabecera { box-shadow: var(--sombra); }
-/* Lo que se enfoca o a lo que se salta no queda tapado por el encabezado. */
-html { scroll-padding-top: 108px; }
-
-.encabezado {
-  display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 100px;
-  align-items: center;
-  gap: 8px 0;
-  padding: 8px 10px 12px;
-  border-bottom: 1px solid var(--borde);
-  background: white;
-}
-
-.boton-menu, .accion { display: grid; place-items: center; align-content: center; min-width: 48px; min-height: 52px; padding: 0; border: 0; border-radius: var(--radio-tarjeta); background: none; color: var(--principal); cursor: pointer; }
+.encabezado { display: grid; grid-template-columns: 100px minmax(0, 1fr) 100px; align-items: center; gap: 4px 0; padding: 6px 10px 10px; }
+.boton-menu, .accion { display: grid; place-items: center; align-content: center; min-width: 48px; min-height: 52px; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .boton-menu { justify-self: start; }
 .boton-menu svg { width: 26px; height: 26px; }
-/* WhatsApp y carrito, siempre a la vista. */
 .acciones { display: flex; justify-self: end; gap: 2px; }
-.accion { gap: 1px; font: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.2; }
-.accion > svg { width: 30px; height: 30px; }
-.accion:hover { background: var(--rosa-suave); }
-#cabecera-whatsapp { color: #17774a; }
+.accion { gap: 3px; font: inherit; font-size: 10px; letter-spacing: .04em; line-height: 1.2; }
+.accion > svg, .icono-carrito svg { width: 26px; height: 26px; }
 .icono-carrito { position: relative; display: grid; }
-.icono-carrito svg { width: 30px; height: 30px; }
-.unidades { position: absolute; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--lila); color: white; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
-/* Apoyado en la esquina del ícono, sin tapar la palabra "Carrito". */
-.icono-carrito .unidades { top: -4px; left: 19px; min-width: 18px; border: 2px solid white; font-size: 11px; line-height: 14px; }
+.unidades { position: absolute; top: -5px; left: 16px; min-width: 18px; padding: 0 4px; border-radius: 99px; background: var(--texto); color: white; font-size: 10.5px; font-weight: 600; line-height: 18px; text-align: center; }
 
-.logo { color: var(--principal); font-size: 28px; line-height: 1.2; text-align: center; }
+.logo { text-align: center; }
+.logo img { border-radius: 50%; }
 .encabezado .logo { display: flex; justify-self: center; border-radius: 50%; }
-.encabezado .logo img { width: 60px; height: 60px; }
-.compacto .encabezado { gap: 4px 0; padding-block: 3px 8px; }
-.compacto .encabezado .logo img { width: 46px; height: 46px; }
+.encabezado .logo img { width: 92px; height: 92px; }
+.compacto .encabezado .logo img { width: 68px; height: 68px; }
 
-/* Categoría, texto y lupa en una sola pieza. */
-.buscador { display: flex; grid-column: 1 / -1; min-width: 0; padding: 3px; border: 1px solid var(--rosa-claro); border-radius: 999px; background: var(--fondo); transition: border-color .2s ease, box-shadow .2s ease; }
-.buscador:focus-within { border-color: var(--principal); box-shadow: 0 0 0 3px var(--rosa-suave); }
-.buscador select { flex: none; width: 112px; min-height: 42px; padding: 0 4px 0 14px; border: 0; border-right: 1px solid var(--borde); border-radius: 999px 0 0 999px; background: transparent; color: var(--texto); font: inherit; font-size: 16px; text-overflow: ellipsis; }
+.buscador { display: flex; grid-column: 1 / -1; min-width: 0; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo); }
+.buscador:focus-within { border-color: var(--texto); }
+.buscador select { flex: none; width: 104px; min-height: 42px; padding: 0 2px 0 10px; border: 0; border-right: 1px solid var(--borde); border-radius: 0; background: transparent; color: var(--texto); font: inherit; font-size: 16px; text-overflow: ellipsis; }
 .buscador input { flex: 1; min-width: 0; min-height: 42px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; }
 .buscador input::placeholder { color: var(--texto-suave); opacity: 1; }
-.buscador button { display: grid; flex: none; place-items: center; width: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--principal); color: white; cursor: pointer; }
-.buscador button:hover { background: var(--principal-oscuro); }
+.buscador button { display: grid; flex: none; place-items: center; width: 46px; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .buscador :focus-visible { outline-offset: -3px; }
-.buscador button:focus-visible { outline-color: white; }
-.compacto .buscador select, .compacto .buscador input { min-height: 36px; }
-.compacto .buscador button { width: 36px; }
+.compacto .buscador select, .compacto .buscador input { min-height: 38px; }
 
 /* ---------- Menú ---------- */
 
 /* En celular está plegado hasta que se toca el botón, y se despliega sobre la página. */
-.menu { display: none; position: absolute; top: 100%; right: 0; left: 0; max-height: 65dvh; padding: 6px 24px 14px; overflow-y: auto; overscroll-behavior: contain; background: var(--rosa-suave); box-shadow: var(--sombra-alta); }
+.menu { display: none; position: absolute; top: 100%; right: 0; left: 0; max-height: 65dvh; padding: 4px 24px 16px; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--borde); background: var(--superficie); box-shadow: var(--sombra); }
 .menu.abierto { display: block; }
 .menu ul { list-style: none; }
-.menu a, .menu button { display: block; width: 100%; min-height: 50px; padding: 13px 0; border: 0; border-bottom: 1px solid var(--rosa-claro); background: none; color: var(--texto); font: inherit; font-size: 15px; letter-spacing: .02em; text-align: left; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.menu a, .menu button { display: block; width: 100%; min-height: 50px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--borde); background: none; color: var(--texto); font: inherit; font-size: 13px; letter-spacing: .12em; text-align: left; text-transform: uppercase; cursor: pointer; transition: border-color .2s ease; }
 .menu li:last-child > * { border-bottom: 0; }
-.menu a:hover, .menu button:hover { color: var(--principal); }
-.menu button[aria-pressed=true] { padding-left: 12px; box-shadow: inset 3px 0 var(--principal); color: var(--principal); font-weight: 700; }
+.menu button[aria-pressed=true] { font-weight: 700; box-shadow: inset 3px 0 var(--rosa); padding-left: 14px; }
 
-/* El carrito va fijo en el encabezado: el botón flotante no se usa. */
-.flotante { display: none; }
+/* ---------- Aviso al agregar ---------- */
 
-/* Aviso al agregar al carrito. */
-.aviso { position: fixed; inset: auto 16px max(20px, env(safe-area-inset-bottom)); width: fit-content; max-width: min(420px, calc(100% - 32px)); margin: 0 auto; padding: 12px 20px; border: 0; border-left: 4px solid var(--turquesa); border-radius: var(--radio-tarjeta); background: var(--texto); color: white; box-shadow: var(--sombra-alta); font-size: 14px; }
+.aviso { position: fixed; inset: auto 16px max(20px, env(safe-area-inset-bottom)); width: fit-content; max-width: min(420px, calc(100% - 32px)); margin: 0 auto; padding: 14px 22px; border: 0; border-bottom: 3px solid var(--rosa); background: var(--texto); color: white; box-shadow: var(--sombra); font-size: 14px; }
 .aviso:popover-open { animation: subir .25s ease; }
 @keyframes subir { from { opacity: 0; transform: translateY(12px); } }
 
-/* Se lee en voz alta, pero no se ve. */
-.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
 /* ---------- Carrito ---------- */
 
-/* Con el carrito abierto, la página de atrás no se mueve. */
 html:has(.carrito[open]) { overflow: hidden; }
-
-.carrito {
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0 0 0 auto;
-  padding: 0;
-  border: 0;
-  background: var(--fondo);
-  color: var(--texto);
-}
-.carrito[open] { animation: entrar .25s ease; }
-.carrito::backdrop { background: rgb(43 31 39 / .45); }
+.carrito { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--fondo); color: var(--texto); }
+.carrito[open] { animation: entrar .28s ease; }
+.carrito::backdrop { background: rgb(32 32 32 / .45); }
 @keyframes entrar { from { transform: translateX(100%); } }
-
 .carrito-contenido { display: flex; flex-direction: column; height: 100%; }
-
 .carrito-titulo { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 12px 20px; border-bottom: 1px solid var(--borde); }
-.carrito-titulo h2 { color: var(--principal); font-size: 26px; }
-.carrito-titulo button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--principal); cursor: pointer; }
-
+.carrito-titulo h2 { font-size: 24px; }
+.carrito-titulo button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 /* Solo se desplaza la lista: el total queda siempre a la vista. */
 .carrito-cuerpo { flex: 1; min-height: 0; padding: 0 20px; overflow-y: auto; overscroll-behavior: contain; }
-.carrito-estado { margin: 20px 0; color: var(--texto-suave); text-align: center; }
+.carrito-estado { margin: 32px 0; color: var(--texto-suave); text-align: center; }
 .carrito-cuerpo ul { list-style: none; }
 
-.linea { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--borde); }
-.linea h3 { font-size: 16px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
-.linea-color { grid-column: 1 / -1; font-size: 14px; font-weight: 600; }
-.linea-precio { grid-column: 1 / -1; color: var(--texto-suave); font-size: 14px; }
-.subtotal { color: var(--principal); font-size: 18px; font-weight: 600; text-align: right; }
-.quitar, .seguir { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--principal); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.quitar { justify-self: end; margin-right: -8px; }
+.linea { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; grid-template-areas: "foto nombre quitar" "foto color color" "foto precio precio" "foto cantidad subtotal"; align-items: center; gap: 2px 14px; padding: 18px 0; border-bottom: 1px solid var(--borde); }
+.linea .imagen { grid-area: foto; align-self: start; aspect-ratio: 4 / 5; }
+.linea .imagen img { object-fit: cover; }
+.linea h3 { grid-area: nombre; font-size: 14px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.linea-color { grid-area: color; font-size: 13px; }
+.linea-precio { grid-area: precio; color: var(--texto-suave); font-size: 13px; }
+.linea .cantidades { grid-area: cantidad; margin-top: 6px; }
+.subtotal { grid-area: subtotal; font-size: 16px; font-weight: 600; text-align: right; }
+.quitar, .seguir { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--texto); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.quitar { grid-area: quitar; align-self: start; margin: -10px -8px 0 0; color: var(--texto-suave); }
 
-.cantidades { display: flex; align-items: center; justify-self: start; border: 1px solid var(--rosa-claro); border-radius: var(--radio); background: white; }
-.cantidades button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--principal); font: inherit; font-size: 22px; cursor: pointer; }
-.cantidades button:hover:enabled { background: var(--rosa-suave); }
-.cantidades button:disabled { opacity: .35; cursor: default; }
-.cantidad { min-width: 28px; font-weight: 600; text-align: center; }
+.cantidades { display: flex; align-items: center; justify-self: start; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.cantidades button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--texto); font: inherit; font-size: 20px; cursor: pointer; }
+.cantidades button:hover:enabled { background: var(--beige); }
+.cantidades button:disabled { opacity: .3; cursor: default; }
+.cantidad { min-width: 28px; font-size: 14px; font-weight: 600; text-align: center; }
 
-.carrito-pie { padding: 14px 20px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); background: white; }
+.carrito-pie { padding: 16px 20px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); background: var(--superficie); }
 .carrito-pie button { display: flex; justify-content: center; width: 100%; }
-.total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; }
-.nota { margin: 6px 0 14px; color: var(--texto-suave); font-size: 14px; }
-
-/* ---------- Pago online ---------- */
-
 .carrito-pie .boton + .boton { margin-top: 8px; }
-.boton.secundario { border: 1px solid var(--principal); background: white; color: var(--principal); }
-.boton.secundario:hover { background: var(--rosa-suave); }
-.boton:disabled { opacity: .6; cursor: default; }
+.total { display: flex; justify-content: space-between; font-family: var(--titulos); font-size: 22px; }
+.nota { margin: 4px 0 14px; color: var(--texto-suave); font-size: 13px; }
+
+/* ---------- Datos del comprador ---------- */
 
 /* Con el formulario abierto el pie se achica, para que se vea "Ir a pagar". */
 .carrito-contenido:has(.form-pago:not([hidden])) :is(.nota, #pagar) { display: none; }
-
-.form-pago { display: grid; gap: 12px; padding: 18px 0; }
-.form-pago h3 { color: var(--principal); font-size: 18px; }
-.form-pago label { display: grid; gap: 4px; font-size: 14px; }
-.form-pago input { min-height: 46px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: var(--radio); background: white; color: inherit; font: inherit; font-size: 16px; }
-.form-pago .boton { justify-content: center; }
-.pago-error { color: var(--principal-oscuro); font-size: 14px; font-weight: 600; }
+.form-pago { display: grid; gap: 14px; padding: 22px 0; }
+.form-pago h3 { font-family: var(--titulos); font-size: 20px; font-weight: 400; }
+.form-pago label { display: grid; gap: 6px; font-size: 13px; }
+.form-pago input { min-height: 48px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: var(--radio); background: var(--superficie); color: inherit; font: inherit; font-size: 16px; }
+.pago-error { color: var(--error); font-size: 14px; font-weight: 600; }
 .pago-error:empty { display: none; }
 
-.retorno { display: grid; justify-items: center; gap: 16px; max-width: 460px; margin: 0 auto; padding: 48px var(--margen); text-align: center; }
-.retorno h1 { color: var(--principal); font-size: 32px; line-height: 1.15; }
-.retorno .seguir { display: inline-flex; align-items: center; text-decoration: underline; }
+/* ---------- Vuelta desde Mercado Pago ---------- */
 
-/* ---------- Menú de categorías ---------- */
-
-.menu-categorias { grid-column: 1 / -1; min-width: 0; margin: 6px -12px -12px -20px; }
-.menu-categorias ul { display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; list-style: none; scrollbar-width: none; }
-.menu-categorias li { flex: none; }
-.menu-categorias li:first-child { margin-left: auto; }
-.menu-categorias li:last-child { margin-right: auto; }
-.menu-categorias button { min-height: 46px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--texto); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
-.menu-categorias button:hover { color: var(--principal); }
-.menu-categorias button[aria-pressed=true] { border-bottom-color: var(--principal); color: var(--principal); font-weight: 700; }
-.menu-categorias button:focus-visible { outline-offset: -3px; }
+.retorno { display: grid; justify-items: center; gap: 18px; max-width: 480px; margin: 0 auto; padding: 56px var(--margen); text-align: center; }
+.retorno h1 { font-size: 34px; line-height: 1.15; }
+.retorno .seguir { display: inline-flex; align-items: center; }
 
 /* ---------- Pantallas grandes ---------- */
 
 @media (min-width: 800px) {
-  :root { --margen: max(40px, calc((100% - 1180px) / 2)); --seccion: 52px; }
+  :root { --margen: max(32px, calc((100% - 1240px) / 2)); --seccion: 80px; }
+  html { scroll-padding-top: 108px; }
+  h2 { font-size: 38px; }
 
-  h2 { font-size: 36px; }
-
-  html { scroll-padding-top: 116px; }
-
-  .encabezado { grid-template-columns: minmax(max-content, 1fr) minmax(0, 560px) minmax(max-content, 1fr); column-gap: 28px; padding: 10px var(--margen); }
+  .encabezado { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 32px; padding: 8px var(--margen); }
   .boton-menu, .solo-celular { display: none; }
-  .encabezado .logo { justify-self: start; }
+  .buscador { grid-column: 1; grid-row: 1; max-width: 380px; }
+  .buscador select { width: 128px; font-size: 14px; }
+  .encabezado .logo { grid-column: 2; grid-row: 1; }
   .encabezado .logo img { width: 80px; height: 80px; }
-  .buscador { grid-column: auto; }
-  .buscador select { width: 170px; font-size: 15px; }
-  .acciones { order: 1; gap: 8px; }
-  .accion { grid-auto-flow: column; align-items: center; gap: 12px; padding: 0 12px; font-size: 14px; }
-  .compacto .encabezado { padding-block: 7px; }
-  .compacto .encabezado .logo img { width: 56px; height: 56px; }
+  .compacto .encabezado { padding-block: 4px; }
+  .compacto .encabezado .logo img { width: 58px; height: 58px; }
+  .acciones { grid-column: 3; grid-row: 1; gap: 12px; }
+  .accion { grid-auto-flow: column; align-items: center; gap: 10px; padding: 0 8px; font-size: 13px; }
 
-  .menu, .menu.abierto { display: block; position: static; max-height: none; padding: 0 var(--margen); overflow: visible; box-shadow: none; }
-  .menu ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(18px, 3.2vw, 44px); }
-  .menu a, .menu button, .menu li:last-child > * { width: auto; min-height: 52px; padding: 2px 4px 0; border: 0; border-bottom: 2px solid transparent; line-height: 48px; }
-  .menu a:hover, .menu button:hover { border-bottom-color: var(--rosa-claro); }
-  .menu button[aria-pressed=true], .menu li:last-child > [aria-pressed=true] { padding-left: 4px; border-bottom-color: var(--principal); box-shadow: none; }
-  .compacto .menu a, .compacto .menu button { min-height: 40px; line-height: 36px; }
+  .menu, .menu.abierto { display: block; position: static; max-height: none; padding: 0 var(--margen); overflow: visible; border: 0; border-top: 1px solid var(--borde); box-shadow: none; }
+  .menu ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(14px, 2.6vw, 44px); }
+  .menu a, .menu button, .menu li:last-child > * { width: auto; min-height: 44px; padding: 2px 0 0; border: 0; border-bottom: 1px solid transparent; font-size: 11.5px; line-height: 40px; }
+  .menu a:hover, .menu button:hover { border-bottom-color: var(--gris); }
+  .menu button[aria-pressed=true], .menu li:last-child > [aria-pressed=true] { padding-left: 0; border-bottom: 2px solid var(--texto); box-shadow: none; }
+  .compacto .menu a, .compacto .menu button { min-height: 36px; line-height: 32px; }
 
-  .carrito { width: 440px; }
-
+  .carrito { width: 460px; }
 }
 
-/* ---------- Solo celular ---------- */
-
-@media (max-width: 799px) {
-  /* WhatsApp ya está en el encabezado e Instagram pasa al menú. */
-  .tira { display: none; }
-  html { scroll-padding-top: 132px; }
-  .encabezado { padding-top: 6px; row-gap: 4px; }
-  .encabezado .logo img { width: 92px; height: 92px; }
-  .compacto .encabezado .logo img { width: 68px; height: 68px; }
-}
-
-/* Si la persona pidió menos movimiento en su celular, no hay animaciones. */
+/* Si la persona pidió menos movimiento, no hay animaciones. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }

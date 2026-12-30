@@ -2,7 +2,8 @@
 // Los datos se escriben siempre con textContent: así un nombre raro
 // se muestra como texto y nunca se ejecuta como código.
 
-import { enPesos, nombreDeCategoria, nombreParaMostrar, simplificar } from './formato.js';
+import { enPesos, nombreParaMostrar, simplificar } from './formato.js';
+import { marcaDe } from './marcas.js';
 
 // Solo las variantes cuyo nombre empieza con un color tienen circulito.
 const COLORES = {
@@ -76,6 +77,21 @@ export function ponerImagen(marco, { foto, categoria }, nombre) {
   marco.append(imagen);
 }
 
+// La marca se muestra solo si el nombre del producto la dice.
+export function ponerMarca(elemento, producto) {
+  const marca = marcaDe(producto);
+  elemento.textContent = marca ?? '';
+  elemento.hidden = !marca;
+}
+
+function armarDisponibilidad({ stock }) {
+  const texto = document.createElement('p');
+  texto.className = stock === 1 ? 'disponibilidad poco' : 'disponibilidad';
+  if (stock === 0) texto.textContent = 'Sin stock';
+  else texto.textContent = stock === 1 ? 'Última unidad' : `${stock} disponibles`;
+  return texto;
+}
+
 export function armarTarjeta(producto) {
   const tarjeta = document.getElementById('molde-producto').content.cloneNode(true).firstElementChild;
   const nombre = nombreParaMostrar(producto.nombre);
@@ -83,11 +99,12 @@ export function armarTarjeta(producto) {
 
   ponerImagen(tarjeta.querySelector('.imagen'), producto, nombre);
   ponerColores(tarjeta.querySelector('.colores'), coloresDe(producto.colores));
-  tarjeta.querySelector('.categoria').textContent = nombreDeCategoria(producto.categoria);
+  ponerMarca(tarjeta.querySelector('.marca'), producto);
   const titulo = tarjeta.querySelector('h3');
   titulo.textContent = nombre;
   titulo.title = nombre; // si no entra en dos líneas, se ve entero al pasar el mouse
   tarjeta.querySelector('.precio').textContent = enPesos(producto.precio);
+  tarjeta.querySelector('.precio').after(armarDisponibilidad(producto));
   tarjeta.querySelector('.ver').setAttribute('aria-label', `Ver producto: ${nombre}`);
   return tarjeta;
 }

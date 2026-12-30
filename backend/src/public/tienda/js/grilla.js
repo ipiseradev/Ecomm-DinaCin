@@ -15,7 +15,6 @@ export function armarEnGrilla(producto) {
   const tarjeta = armarTarjeta(producto);
   const nombre = tarjeta.querySelector('h3').textContent;
 
-  tarjeta.querySelector('.categoria').remove();
   // La lupa abre el detalle también con el teclado.
   tarjeta.querySelector('.imagen').append(buscarId('molde-lupa').content.cloneNode(true));
   tarjeta.querySelector('.lupa').setAttribute('aria-label', `Ver producto: ${nombre}`);
