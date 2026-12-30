@@ -30,7 +30,22 @@
 <body id="inicio">
   <a class="saltar" href="#contenido">Ir al contenido</a>
 
-  <p class="franja">Pedí online o por WhatsApp<span class="solo-mp franja-mp-texto"> · Pagá con Mercado Pago</span></p>
+  <!-- Avisos que se mueven solos. La segunda lista es una copia para que la vuelta no tenga cortes:
+       si se cambia un texto, hay que cambiarlo en las dos. -->
+  <div class="franja">
+    <div class="franja-pista">
+      <ul class="franja-grupo">
+        <li id="franja-mp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18"/></svg><p><strong>Pagá con Mercado Pago</strong> <span>Desde el carrito</span></p></li>
+        <li id="franja-whatsapp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 00-7 12l-1 4 4-1a8 8 0 104-15z"/></svg><p><strong>Pedí por WhatsApp</strong> <span>Te ayudamos a elegir</span></p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><p><strong>Stock a la vista</strong> <span>Sabés cuántas unidades quedan</span></p></li>
+      </ul>
+      <ul class="franja-grupo" aria-hidden="true">
+        <li class="copia-mp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18"/></svg><p><strong>Pagá con Mercado Pago</strong> <span>Desde el carrito</span></p></li>
+        <li class="copia-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 00-7 12l-1 4 4-1a8 8 0 104-15z"/></svg><p><strong>Pedí por WhatsApp</strong> <span>Te ayudamos a elegir</span></p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><p><strong>Stock a la vista</strong> <span>Sabés cuántas unidades quedan</span></p></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- Encabezado y menú quedan fijos arriba. tienda.js los achica al bajar. -->
   <div id="cabecera" class="cabecera">
@@ -110,21 +125,6 @@
           <button class="boton" type="button" data-categoria="Piel">Ver skincare</button>
         </div>
       </section>
-
-      <ul class="ventajas">
-        <li id="franja-mp" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18"/></svg>
-          <p><strong>Pagá con Mercado Pago</strong><span>Desde el carrito</span></p>
-        </li>
-        <li id="franja-whatsapp" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 00-7 12l-1 4 4-1a8 8 0 104-15z"/></svg>
-          <p><strong>Pedí por WhatsApp</strong><span>Te ayudamos a elegir</span></p>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>
-          <p><strong>Stock a la vista</strong><span>Sabés cuántas unidades quedan</span></p>
-        </li>
-      </ul>
 
       <ul class="bloques" aria-label="Destacados por rubro">
         <li><button type="button" data-categoria="maquillaje">

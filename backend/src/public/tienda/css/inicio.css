@@ -1,4 +1,4 @@
-/* inicio.css: la portada (hero, ventajas, rubros, categorías y filas de productos) y el pie.
+/* inicio.css: la portada (banner, rubros, categorías y filas de productos) y el pie.
    Primero celular; al final, los cambios para pantallas más grandes. */
 
 /* La portada y el catálogo se turnan: productos.js pone "en-catalogo" al buscar o explorar. */
@@ -6,7 +6,7 @@
 
 .portada-error { display: grid; justify-items: center; gap: 12px; padding: 24px var(--margen); background: var(--rosa-suave); text-align: center; }
 
-.hero ul, .ventajas, .bloques, .circulos, .fila-lista { list-style: none; }
+.bloques, .circulos, .fila-lista { list-style: none; }
 :is(.bloque-foto, .circulo-foto).imagen img { object-fit: cover; }
 .cargando-catalogo :is(.bloque-foto, .circulo-foto) { animation: latir 1.1s ease-in-out infinite alternate; }
 
@@ -21,15 +21,6 @@
 .hero h1 { margin: 10px 0 12px; font-size: 38px; line-height: 1.15; }
 .bajada { max-width: 34ch; margin-bottom: 18px; font-size: 15px; }
 .hero .boton { padding-inline: 30px; }
-
-/* ---------- Ventajas ---------- */
-
-.ventajas { display: grid; gap: 14px; padding: 20px; background: var(--lila); }
-.ventajas li { display: flex; align-items: center; gap: 14px; }
-.ventajas svg { width: 20px; height: 20px; color: var(--acento); }
-.ventajas p { display: grid; font-size: 13px; line-height: 1.4; }
-.ventajas strong { font-size: 14px; }
-.ventajas span { color: var(--texto-suave); }
 
 /* ---------- Rubros grandes ---------- */
 
@@ -85,7 +76,6 @@
 }
 
 @media (min-width: 600px) {
-  .ventajas { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); justify-items: center; }
   .bloques { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .bloque-foto.imagen { height: auto; aspect-ratio: 7 / 8; }
   .circulos { display: flex; justify-content: space-between; }
@@ -99,8 +89,6 @@
 /* ---------- Pantallas grandes ---------- */
 
 @media (min-width: 800px) {
-  .ventajas { padding: 20px var(--margen); }
-  .ventajas span { font-size: 13px; }
 
   .bloques { gap: 20px; }
   .bloques .bloque-pie { display: flex; position: static; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0 0; background: none; }
