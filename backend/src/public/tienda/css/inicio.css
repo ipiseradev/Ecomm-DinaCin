@@ -1,18 +1,18 @@
 /* inicio.css: la portada (hero, categorías, destacados, banner) y el pie.
    Primero celular; al final, los cambios para pantallas más grandes. */
 
-.portada-error { display: grid; justify-items: center; gap: 12px; padding: 24px var(--margen); background: var(--beige); text-align: center; }
+.portada-error { display: grid; justify-items: center; gap: 12px; padding: 24px var(--margen); background: var(--rosa-suave); text-align: center; }
 
 /* Fotos de la portada: llenan su lugar. Sin foto queda el dibujo. */
-.hero-foto, .categoria-foto, .editorial-foto { display: grid; background: var(--beige); color: var(--gris); }
+.hero-foto, .categoria-foto, .editorial-foto { display: grid; background: var(--rosa-suave); color: var(--gris); }
 :is(.hero-foto, .categoria-foto, .editorial-foto) img { object-fit: cover; }
 :is(.hero-foto, .categoria-foto, .editorial-foto).con-foto svg { visibility: hidden; }
 /* Mientras llegan los productos. */
-.cargando-catalogo :is(.hero-foto, .categoria-foto, .editorial-foto) { animation: latir 1.1s ease-in-out infinite alternate; }
+.cargando-catalogo :is(.categoria-foto, .editorial-foto) { animation: latir 1.1s ease-in-out infinite alternate; }
 
 /* ---------- Hero ---------- */
 
-.hero { display: grid; background: var(--beige); }
+.hero { display: grid; background: var(--rosa-suave); }
 .hero-foto.imagen { aspect-ratio: 16 / 10; }
 .hero-texto { padding: 22px var(--margen) 28px; text-align: center; }
 .hero h1 { margin: 6px 0; font-size: 34px; line-height: 1.08; text-wrap: balance; }
@@ -23,19 +23,19 @@
 /* ---------- Secciones ---------- */
 
 .bloque { padding: var(--seccion) var(--margen); }
-.bloque-titulo { margin-bottom: 26px; text-align: center; }
+.bloque-titulo { margin-bottom: 16px; text-align: center; }
 .bloque-titulo .antetitulo { margin-bottom: 6px; }
 
 /* ---------- Categorías ---------- */
 
-.mosaicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; list-style: none; }
+.mosaicos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; list-style: none; }
 .mosaicos button { display: flex; flex-direction: column; gap: 4px; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
-.categoria-foto.imagen { width: 100%; margin-bottom: 8px; aspect-ratio: 4 / 5; }
+.categoria-foto.imagen { width: 100%; margin-bottom: 4px; aspect-ratio: 1; }
 .categoria-foto img { transition: transform .5s ease; }
 .mosaicos button:hover img { transform: scale(1.04); }
-.mosaicos .nombre { font-family: var(--titulos); font-size: 19px; line-height: 1.2; }
-.mosaicos .detalle-categoria { color: var(--texto-suave); font-size: 12.5px; line-height: 1.4; }
-.mosaicos button[aria-pressed=true] .nombre { text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.mosaicos .nombre { font-family: var(--titulos); font-size: 14px; line-height: 1.2; text-align: center; }
+.mosaicos .detalle-categoria { display: none; color: var(--texto-suave); font-size: 12.5px; line-height: 1.4; }
+.mosaicos button[aria-pressed=true] .nombre { color: var(--principal); text-decoration: underline; text-decoration-color: var(--principal); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
 /* ---------- Destacados ---------- */
 
@@ -46,30 +46,32 @@
 
 .editorial { display: grid; background: var(--rosa); }
 .editorial-foto.imagen { aspect-ratio: 4 / 3; }
-.editorial-texto { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 40px var(--margen); text-align: center; }
+.editorial-texto { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 28px var(--margen); text-align: center; }
 .editorial-texto .antetitulo { color: var(--texto); }
 .editorial-texto h2 { max-width: 14ch; font-size: 32px; text-wrap: balance; }
 .editorial-texto p:not(.antetitulo) { max-width: 36ch; }
 
 /* ---------- Pie ---------- */
 
-.pie { display: grid; gap: 32px; padding: 48px var(--margen); background: var(--beige); font-size: 14px; text-align: center; }
+.pie { display: grid; gap: 32px; padding: 48px var(--margen); background: var(--rosa-suave); font-size: 14px; text-align: center; }
 .pie h2 { margin-bottom: 10px; font-size: 18px; }
 .pie nav a { display: block; padding: 10px 0; }
-.pie nav a:hover, .contacto a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pie nav a:hover, .contacto a:hover { color: var(--principal); text-decoration: underline; text-underline-offset: 4px; }
 .contacto { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .contacto a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
 .pie-contacto:has(.contacto[hidden]) { display: none; }
 .pagos:not(:has(li:not([hidden]))) { display: none; }
 .pagos ul { list-style: none; }
 .pagos li { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; }
-.pagos a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.pagos a { color: var(--principal); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Tablet ---------- */
 
 @media (min-width: 600px) {
-  .mosaicos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; max-width: 1240px; margin: 0 auto; }
-  .categoria-foto.imagen { aspect-ratio: 1; }
+  .mosaicos { gap: 32px 20px; max-width: 1240px; margin: 0 auto; }
+  .mosaicos button { text-align: left; }
+  .mosaicos .nombre { font-size: 19px; text-align: left; }
+  .mosaicos .detalle-categoria { display: block; }
   .destacados-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
   .hero-foto.imagen { aspect-ratio: 2 / 1; }
   .pie { grid-template-columns: repeat(2, 1fr); text-align: left; }

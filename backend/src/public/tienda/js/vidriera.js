@@ -25,17 +25,10 @@ function ordenar(candidatos, elegidos = []) {
   return [...candidatos].sort((a, b) => puesto(a) - puesto(b));
 }
 
-// Una foto grande de un producto: la del hero y la del banner. Sin fotos, queda el dibujo.
-function ponerFotoGrande(id, conFoto, elegido) {
-  const [producto] = ordenar(conFoto, [elegido]);
-  if (!producto) return;
-  const marco = buscarId(id);
-  ponerImagen(marco, producto, nombreParaMostrar(producto.nombre));
-  if (id === 'hero-foto') { // es lo primero que se ve
-    const foto = marco.querySelector('img');
-    foto.loading = 'eager';
-    foto.fetchPriority = 'high';
-  }
+// La foto del banner del medio. Sin fotos, queda el dibujo.
+function ponerEditorial(conFoto) {
+  const [producto] = ordenar(conFoto, [CONFIG.vidriera.editorial]);
+  if (producto) ponerImagen(buscarId('editorial-foto'), producto, nombreParaMostrar(producto.nombre));
 }
 
 // Una foto por categoría. Es decorativa: el botón ya tiene el nombre.
@@ -102,8 +95,7 @@ export function iniciarVidriera() {
 export function armarVidriera(productos) {
   catalogo = productos;
   const conFoto = productos.filter((p) => p.foto);
-  ponerFotoGrande('hero-foto', conFoto, CONFIG.vidriera.hero);
-  ponerFotoGrande('editorial-foto', conFoto, CONFIG.vidriera.editorial);
+  ponerEditorial(conFoto);
   ponerCategorias(conFoto);
   ponerDestacados(conFoto);
 }

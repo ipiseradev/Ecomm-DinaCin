@@ -17,6 +17,7 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "Store", "name": "Dinas Cin", "url": "https://dinascin.duckdns.org/tienda/", "logo": "https://dinascin.duckdns.org/img/logo-header.webp", "sameAs": ["https://www.instagram.com/dinas.cin"]}
   </script>
+  <link rel="preload" as="image" href="../img/hero-985.webp" imagesrcset="../img/hero-640.webp 640w, ../img/hero-985.webp 985w" imagesizes="(min-width: 800px) 58vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/tienda.css">
   <link rel="stylesheet" href="css/catalogo.css">
   <link rel="stylesheet" href="css/inicio.css">
@@ -90,7 +91,11 @@
     <!-- Se esconde entera mientras se busca. Las fotos las pone vidriera.js. -->
     <div id="portada">
       <section class="hero" aria-labelledby="hero-titulo">
-        <div id="hero-foto" class="imagen hero-foto"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></div>
+        <!-- Foto fija y liviana, para que se vea enseguida sin esperar a los productos.
+             Para cambiarla hay que reemplazar los dos archivos de img/ y el texto alternativo. -->
+        <div class="imagen hero-foto con-foto">
+          <img src="../img/hero-985.webp" srcset="../img/hero-640.webp 640w, ../img/hero-985.webp 985w" sizes="(min-width: 800px) 58vw, 100vw" width="985" height="1000" alt="Espuma Facial Mely" fetchpriority="high">
+        </div>
         <div class="hero-texto">
           <p class="antetitulo">Maquillaje · Skincare · Accesorios</p>
           <h1 id="hero-titulo">Un mimo para vos</h1>

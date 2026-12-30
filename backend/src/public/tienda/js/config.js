@@ -8,7 +8,7 @@ export const CONFIG = {
 
   // Solo el nombre de usuario, sin la dirección completa. Ejemplo de formato: 'usuario'
   tiktok: 'dinascin1',
-  tiktok_respaldo: 'dinacin.respaldo',
+  tiktok_respaldo: '',
   instagram: 'dinas.cin',
 
   // Marcas para el filtro de la tienda. Tienen que estar escritas como en el nombre
@@ -18,7 +18,6 @@ export const CONFIG = {
   // Qué productos mostrar en la portada, por número (id). Solo se usan los que tienen foto.
   // Lo que falte se completa solo.
   vidriera: {
-    hero: 28,      // la foto grande de arriba
     editorial: 42, // la foto del banner del medio
     categorias: { Labios: 39, Ojos: 30, Piel: 31, Pelo: 16, 'Perfumes y cuerpo': 22, Accesorios: 43 },
     destacados: [75, 32, 66, 26],
