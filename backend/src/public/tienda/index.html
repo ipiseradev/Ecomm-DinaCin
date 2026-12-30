@@ -17,7 +17,8 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "Store", "name": "Dinas Cin", "url": "https://dinascin.duckdns.org/tienda/", "logo": "https://dinascin.duckdns.org/img/logo-header.webp", "sameAs": ["https://www.instagram.com/dinas.cin"]}
   </script>
-  <link rel="preload" as="image" href="../img/hero-985.webp" imagesrcset="../img/hero-640.webp 640w, ../img/hero-985.webp 985w" imagesizes="(min-width: 800px) 62vw, 100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 700px)" imagesrcset="img/banner-escritorio-1280.webp 1280w, img/banner-escritorio-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 699px)" imagesrcset="img/banner-celular-720.webp 720w, img/banner-celular-1080.webp 1080w" imagesizes="100vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
@@ -94,10 +95,14 @@
     <!-- La portada. Se esconde al buscar o al entrar a una categoría. Las fotos las pone vidriera.js. -->
     <div id="portada">
       <section class="hero" aria-labelledby="hero-titulo">
-        <!-- Foto fija y liviana (producto 28). Para cambiarla hay que reemplazar los dos archivos de img/. -->
-        <div class="imagen hero-foto con-foto">
-          <img src="../img/hero-985.webp" srcset="../img/hero-640.webp 640w, ../img/hero-985.webp 985w" sizes="(min-width: 800px) 62vw, 100vw" width="985" height="1000" alt="Espuma Facial Mely" fetchpriority="high">
-        </div>
+        <!-- Banner: en pantallas de menos de 700 px va la versión cuadrada. Tocarlo lleva a los productos. -->
+        <button class="banner" type="button" data-categoria="">
+          <picture>
+            <source media="(max-width: 699px)" srcset="img/banner-celular-720.webp 720w, img/banner-celular-1080.webp 1080w" sizes="100vw" width="1080" height="1080">
+            <img src="img/banner-escritorio-1280.webp" srcset="img/banner-escritorio-1280.webp 1280w, img/banner-escritorio-1920.webp 1920w" sizes="100vw" width="1920" height="750" fetchpriority="high"
+              alt="Dinas Cin, maquillaje, skincare y accesorios. Un mimo para vos: una mujer sonríe con una paleta de sombras junto al logo de la tienda. Ver los productos">
+          </picture>
+        </button>
         <div class="hero-texto">
           <p class="antetitulo">Skincare</p>
           <h1 id="hero-titulo">Un mimo para<br> tu rutina</h1>
