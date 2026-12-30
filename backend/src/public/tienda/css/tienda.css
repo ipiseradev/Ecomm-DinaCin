@@ -5,6 +5,7 @@
   --bordo-oscuro: #5e0a22;
   --rosa: #f8e6ea;
   --rosa-medio: #efc9d2;
+  --gris: #f6f4f5;       /* panel de filtros y tarjetas de la Tienda */
   --fondo: #fffcfb;
   --texto: #33232a;
   --texto-suave: #75606a;
@@ -133,6 +134,13 @@ a { color: inherit; text-decoration: none; }
 
 /* Que el botón no tape el final de la página ni lo que se enfoca con el teclado. */
 body:has(.flotante:not([hidden])) .pie { padding-bottom: 104px; }
+
+/* "Pedidos", abajo a la izquierda */
+.flotante-pedidos { display: flex; position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; border: 2px solid white; border-radius: 999px; background: #17774a; color: white; box-shadow: 0 6px 20px rgb(0 0 0 / .25); font-weight: 700; text-decoration: none; }
+.flotante-pedidos[hidden] { display: none; }
+.flotante-pedidos:hover { background: #11603b; }
+.flotante-pedidos svg { width: 24px; height: 24px; }
+body:has(.flotante-pedidos:not([hidden])) .pie { padding-bottom: 104px; }
 html:has(.flotante:not([hidden])) { scroll-padding-bottom: 90px; }
 
 /* Se lee en voz alta, pero no se ve. */

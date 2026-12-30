@@ -4,7 +4,8 @@
 import { agregarAlCarrito } from './carrito-panel.js';
 import { CONFIG } from './config.js';
 import { abrirDetalle } from './detalle.js';
-import { nombreParaMostrar, simplificar } from './formato.js';
+import { nombreParaMostrar } from './formato.js';
+import { marcasPresentes } from './marcas.js';
 import { tieneColores } from './stock.js';
 import { armarTarjeta, ponerImagen } from './tarjeta.js';
 
@@ -58,8 +59,7 @@ function ponerAccesos(conFoto) {
 }
 
 function ponerMarcas(productos) {
-  const nombres = productos.map((p) => simplificar(p.nombre));
-  const presentes = CONFIG.marcas.filter((marca) => nombres.some((n) => n.includes(simplificar(marca))));
+  const presentes = marcasPresentes(productos).map(({ marca }) => marca);
   buscarId('marcas-lista').replaceChildren(...presentes.map((marca) => {
     const item = document.createElement('li');
     const boton = document.createElement('button');

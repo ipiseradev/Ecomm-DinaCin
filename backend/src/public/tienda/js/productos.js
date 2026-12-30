@@ -2,14 +2,14 @@
 
 import { traerProductos } from './api.js';
 import { avisarCarga, usarCatalogo } from './carrito-panel.js';
-import { abrirDetalle, iniciarDetalle } from './detalle.js';
-import { categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros, ponerCategoria } from './filtros.js';
+import { iniciarDetalle } from './detalle.js';
+import { armarFiltros, categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros, ponerCategoria } from './filtros.js';
 import { simplificar } from './formato.js';
-import { armarTarjeta } from './tarjeta.js';
+import { armarEnGrilla, iniciarVistas, tocarEnGrilla } from './grilla.js';
 import { iniciarCarrusel } from './carrusel.js';
 import { armarVidriera, iniciarVidriera } from './vidriera.js';
 
-const POR_TANDA = 12; // se reparte justo en 2, 3 y 4 columnas
+let porTanda = 12; // se cambia con "Mostrar"
 
 const buscarId = (id) => document.getElementById(id);
 const grilla = buscarId('grilla');
@@ -58,19 +58,10 @@ function mostrar() {
 
 function agregarTanda() {
   const desde = grilla.children.length;
-  const nuevas = visibles.slice(desde, desde + POR_TANDA).map(armarTarjeta);
+  const nuevas = visibles.slice(desde, desde + porTanda).map(armarEnGrilla);
   grilla.append(...nuevas);
   cargarMas.hidden = grilla.children.length >= visibles.length;
   return nuevas[0];
-}
-
-// ---------- Tocar un producto ----------
-
-// El botón sirve con teclado; la foto, además, se puede tocar.
-function tocarProducto(evento) {
-  if (!evento.target.closest('.ver, .imagen')) return;
-  const id = Number(evento.target.closest('.producto').dataset.id);
-  abrirDetalle(productos.find((producto) => producto.id === id));
 }
 
 // ---------- Traer los productos ----------
@@ -86,6 +77,7 @@ export async function cargar() {
     orden.disabled = false;
     usarCatalogo(productos);
     armarVidriera(productos);
+    armarFiltros(productos);
     mostrar();
   } catch {
     estado.textContent = 'No pudimos cargar los productos. Revisá tu conexión y probá de nuevo.';
@@ -122,7 +114,17 @@ export function iniciarProductos() {
     actualizar();
     buscarId('productos').scrollIntoView();
   });
-  grilla.addEventListener('click', tocarProducto);
+  grilla.addEventListener('click', (evento) => tocarEnGrilla(evento, productos));
+  iniciarVistas();
+  document.querySelector('.mostrar').addEventListener('click', ({ target }) => {
+    const boton = target.closest('[data-mostrar]');
+    if (!boton) return;
+    porTanda = Number(boton.dataset.mostrar);
+    for (const otro of boton.parentElement.querySelectorAll('button')) {
+      otro.setAttribute('aria-pressed', otro === boton);
+    }
+    actualizar();
+  });
   cargarMas.addEventListener('click', () => {
     // El foco pasa al primero de los nuevos, para seguir desde ahí con el teclado.
     agregarTanda()?.querySelector('.ver').focus({ preventScroll: true });

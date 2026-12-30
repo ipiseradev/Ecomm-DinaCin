@@ -187,14 +187,54 @@
     </div>
 
     <section id="productos" class="productos">
-      <h2>Productos</h2>
       <div class="catalogo">
-        <div>
+        <div class="barra-tienda">
+          <h2>Tienda</h2>
+          <div class="mostrar" role="group" aria-label="Cuántos productos mostrar">
+            <span>Mostrar:</span>
+            <button type="button" data-mostrar="9" aria-pressed="false">9</button>
+            <button type="button" data-mostrar="12" aria-pressed="true">12</button>
+            <button type="button" data-mostrar="18" aria-pressed="false">18</button>
+            <button type="button" data-mostrar="24" aria-pressed="false">24</button>
+          </div>
+          <div class="vistas" role="group" aria-label="Vista">
+            <button type="button" data-vista="lista" aria-label="Vista de lista" title="Vista de lista" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>
+            </button>
+            <button type="button" data-vista="3" aria-label="Vista de 3 columnas" title="Vista de 3 columnas" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M12 5v14M19 5v14"/></svg>
+            </button>
+            <button type="button" data-vista="4" aria-label="Vista de 4 columnas" title="Vista de 4 columnas" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M9.300 5v14M14.700 5v14M20 5v14"/></svg>
+            </button>
+          </div>
+          <select id="orden" aria-label="Ordenar" autocomplete="off" disabled>
+            <option value="nombre">Ordenar por nombre</option>
+            <option value="menor-precio">Menor precio</option>
+            <option value="mayor-precio">Mayor precio</option>
+            <option value="recientes">Más nuevos</option>
+          </select>
+        </div>
+
+        <div class="lateral">
           <button id="abrir-filtros" class="abrir-filtros" type="button" aria-expanded="false" aria-controls="filtros">
             Filtros <span id="filtros-activos"></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
           </button>
           <form id="filtros" class="filtros" aria-label="Filtros" autocomplete="off">
+            <section id="filtro-precio" class="filtro-bloque" aria-labelledby="precio-titulo" hidden>
+              <h3 id="precio-titulo">Filtrar por precio</h3>
+              <div id="barra-precio" class="barra-precio">
+                <input id="precio-desde" type="range" aria-label="Precio mínimo">
+                <input id="precio-hasta" type="range" aria-label="Precio máximo">
+              </div>
+              <p class="precio-elegido">Precio: <span id="precio-elegido"></span></p>
+              <button id="filtrar-precio" class="boton" type="button">Filtrar</button>
+            </section>
+            <section id="filtro-marcas" class="filtro-bloque" aria-labelledby="marca-titulo" hidden>
+              <h3 id="marca-titulo">Filtrar por marca</h3>
+              <div id="filtro-marcas-lista" class="filtro-marcas"></div>
+            </section>
             <details open>
               <summary>Categoría <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
               <div>
@@ -211,32 +251,15 @@
               <summary>Disponibilidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
               <div><label><input type="checkbox" name="stock"> Solo con stock</label></div>
             </details>
-            <details>
-              <summary>Precio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
-              <div>
-              <label><input type="radio" name="precio" value="" checked> Todos</label>
-              <label><input type="radio" name="precio" value="1"> Hasta $ 2.000</label>
-              <label><input type="radio" name="precio" value="2"> $ 2.001 a $ 3.500</label>
-              <label><input type="radio" name="precio" value="3"> $ 3.501 a $ 7.000</label>
-              <label><input type="radio" name="precio" value="4"> Más de $ 7.000</label>
-              </div>
-            </details>
             <button id="limpiar-filtros" class="limpiar" type="button" hidden>Limpiar filtros</button>
             <button id="ver-resultados" class="boton" type="button">Ver productos</button>
           </form>
         </div>
 
-        <div>
+        <div class="resultados">
           <div class="herramientas">
             <p id="estado" role="status">Cargando productos…</p>
-            <label>Ordenar
-              <select id="orden" autocomplete="off" disabled>
-                <option value="nombre">Nombre</option>
-                <option value="menor-precio">Menor precio</option>
-                <option value="mayor-precio">Mayor precio</option>
-                <option value="recientes">Más nuevos</option>
-              </select>
-            </label>
+            <p id="grilla-aviso" class="solo-lector" role="status"></p>
           </div>
           <button id="reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
           <ul id="grilla" class="grilla cargando"></ul>
@@ -321,6 +344,18 @@
       <button class="ver" type="button">Ver producto</button>
     </li>
   </template>
+
+  <template id="molde-lupa">
+    <button class="lupa" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+    </button>
+  </template>
+
+  <!-- Pedidos por WhatsApp, abajo a la izquierda: el carrito va a la derecha. -->
+  <a id="pedidos-flotante" class="flotante-pedidos" target="_blank" rel="noopener" aria-label="Pedidos por WhatsApp" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
+    Pedidos
+  </a>
 
   <!-- El detalle de un producto. detalle.js lo completa. -->
   <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre">

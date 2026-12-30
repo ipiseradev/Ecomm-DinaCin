@@ -7,7 +7,7 @@ Tienda online de maquillaje, skincare y accesorios, con un panel de administraci
 ### Tienda (`/tienda/`)
 
 - Página principal con carrusel de banners, accesos rápidos, marcas, categorías con fotos y cuatro destacados con stock. Las marcas y las fotos se eligen en `backend/src/public/tienda/js/config.js` (`marcas` y `vidriera`); lo que falte se completa solo.
-- Catálogo de productos con filtros por categoría, disponibilidad y precio, buscador (no distingue tildes), orden por nombre o precio y detalle de cada producto.
+- Sección Tienda con filtros por precio (barra de dos manijas), marca, categoría y disponibilidad; buscador (no distingue tildes), orden, cantidad por tanda (9, 12, 18 o 24), vista en lista o en 3 y 4 columnas, detalle de cada producto y botón flotante de pedidos por WhatsApp.
 - Stock visible en el detalle ("Quedan 3 unidades", "¡Última unidad!", "Sin stock") y cantidad limitada a lo que hay. Sin stock no se puede comprar, pero se puede consultar por WhatsApp.
 - Productos con colores: círculo y nombre, hay que elegir uno, y cada color tiene su stock. El color aparece en el carrito, el mensaje de WhatsApp y los pedidos.
 - Carrito guardado en el navegador, con hasta 99 unidades por producto.
