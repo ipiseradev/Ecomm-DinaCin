@@ -213,6 +213,21 @@ html:has(.carrito[open]) { overflow: hidden; }
   .carrito { width: 460px; }
 }
 
+/* ---------- Solo celular: menú, logo, buscador y carrito en una fila de 60 px ---------- */
+
+@media (max-width: 699px) {
+  html { scroll-padding-top: 68px; }
+  .encabezado, .compacto .encabezado { grid-template-columns: 40px 44px minmax(0, 1fr) auto; gap: 0 8px; height: 60px; padding: 0 10px; }
+  .boton-menu { width: 40px; margin: 0; }
+  .encabezado .logo { grid-column: 2; grid-row: 1; }
+  .encabezado .logo img, .compacto .encabezado .logo img { width: 44px; height: 44px; }
+  .buscador { grid-column: 3; grid-row: 1; }
+  .buscador input { padding-right: 4px; }
+  .buscador button { width: 40px; }
+  .boton-carrito { grid-column: 4; grid-row: 1; gap: 4px; min-width: 40px; justify-content: center; }
+  .menu { display: none; } /* las categorías están en el menú y en los círculos */
+}
+
 /* Si la persona pidió menos movimiento, no hay animaciones. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

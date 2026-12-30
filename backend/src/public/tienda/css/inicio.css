@@ -116,3 +116,18 @@
   .fila-lista { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 20px; }
   .fila-lista > li:nth-child(n+9) { display: flex; }
 }
+
+/* ---------- Solo celular ---------- */
+
+@media (max-width: 699px) {
+  .hero-texto { padding: 16px 20px 20px; text-align: center; }
+  .hero h1 { margin: 0 0 6px; font-size: 30px; }
+  .bajada { margin: 0 auto 14px; line-height: 1.45; }
+
+  .bloques { display: none; }
+
+  /* Una sola fila que se desliza con el dedo; llega hasta los bordes de la pantalla. */
+  .circulos { display: flex; justify-content: flex-start; gap: 12px; margin: 0 calc(-1 * var(--margen)); padding: 4px var(--margen); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--margen); scrollbar-width: none; }
+  .circulos li { flex: none; width: 78px; scroll-snap-align: start; }
+  .circulo-foto.imagen { width: 72px; }
+}
