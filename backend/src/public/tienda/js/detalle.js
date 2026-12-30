@@ -54,6 +54,7 @@ function actualizar() {
   buscarId('detalle-color-elegido').textContent = color ? `: ${nombreParaMostrar(color.nombre)}` : '';
 
   buscarId('detalle-cantidad').hidden = !maximo;
+  buscarId('detalle-cantidad').dataset.maximo = maximo; // en celular, con 1 no se muestra
   buscarId('detalle-numero').textContent = cantidad;
   buscarId('detalle-restar').disabled = cantidad <= 1;
   buscarId('detalle-sumar').disabled = cantidad >= maximo;
@@ -113,7 +114,11 @@ export function abrirDetalle(elegido) {
 export function iniciarDetalle() {
   buscarId('detalle-cerrar').addEventListener('click', () => ventana.close());
   ventana.addEventListener('click', (evento) => {
-    if (evento.target === ventana) ventana.close(); // tocó afuera
+    // Tocó afuera. El fondo de la barra de botones también es "la ventana", pero está adentro.
+    if (evento.target !== ventana) return;
+    const { left, right, top, bottom } = ventana.getBoundingClientRect();
+    const { clientX: x, clientY: y } = evento;
+    if (x < left || x > right || y < top || y > bottom) ventana.close();
   });
 
   colores.addEventListener('change', ({ target }) => {

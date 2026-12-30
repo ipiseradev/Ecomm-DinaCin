@@ -98,6 +98,8 @@ html:has(.detalle[open]) { overflow: hidden; }
 .detalle { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--superficie); color: var(--texto); }
 .detalle::backdrop { background: rgb(51 32 58 / .55); }
 .detalle[open] { display: flex; flex-direction: column; overflow: hidden; animation: subir .25s ease; }
+.detalle:focus { outline: none; }
+#detalle-consultar svg { display: none; width: 18px; height: 18px; } /* el ícono va solo en celular */
 .detalle-cerrar { display: grid; flex: none; place-items: center; align-self: flex-end; width: 46px; height: 46px; margin: 4px 6px; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .detalle-cuerpo { flex: 1; min-height: 0; padding: 0 20px 28px; overflow-y: auto; }
 .detalle .imagen { max-width: 420px; margin: 0 auto; aspect-ratio: 1; }
@@ -126,15 +128,6 @@ html:has(.detalle[open]) { overflow: hidden; }
 .detalle-stock[data-estado=ultima] { color: var(--error); }
 .detalle-stock[data-estado=sin], .detalle-stock[data-estado=""] { color: var(--texto-suave); }
 .detalle-cantidad { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-size: 14px; }
-
-/* En celular, "Agregar al carrito" queda a mano mientras se lee la ficha. */
-@media (max-width: 599px) {
-  .detalle .imagen { aspect-ratio: auto; height: 38dvh; }
-  .detalle-acciones { display: contents; }
-  .detalle-acciones .boton { width: 100%; margin-top: 8px; }
-  #detalle-agregar { position: sticky; z-index: 1; bottom: 0; margin-top: 20px; box-shadow: 0 -10px 0 var(--superficie); }
-  #detalle-agregar:disabled { opacity: 1; border-color: var(--borde-control); background: var(--rosa-suave); color: var(--texto-suave); }
-}
 
 /* ---------- Tablet ---------- */
 
@@ -180,3 +173,41 @@ html:has(.detalle[open]) { overflow: hidden; }
 .vistas [data-vista="4"] { display: none; }
 @media (min-width: 600px) and (max-width: 799px), (min-width: 1100px) { .vistas [data-vista="4"] { display: grid; } }
 @media (min-width: 800px) and (max-width: 1099px) { .grilla[data-vista="4"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Ficha en celular ---------- */
+
+@media (max-width: 699px) {
+  .detalle { width: 100%; height: 100dvh; max-height: none; margin: 0; }
+  .detalle-cerrar { position: absolute; z-index: 3; top: 8px; right: 8px; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: white; box-shadow: 0 2px 10px rgb(51 32 58 / .18); }
+  .detalle-cuerpo { display: block; padding: 0 0 20px; }
+
+  /* La foto entera, a todo el ancho y sin fondo gris. Sin foto queda el dibujo. */
+  .detalle .imagen { max-width: none; height: auto; margin: 0; aspect-ratio: auto; border-radius: 0; background: white; }
+  .detalle .imagen:not(.con-foto), .detalle .imagen.cargando-foto { height: 45vh; }
+  .detalle .imagen.con-foto:not(.cargando-foto) { display: block; }
+  .detalle .imagen.con-foto > svg { display: none; } /* oculto igual ocupaba lugar arriba de la foto */
+  .detalle .imagen img { display: block; position: static; height: auto; max-height: 45vh; object-fit: contain; }
+
+  .detalle-cuerpo > div:not(.imagen) { display: flex; flex-direction: column; padding: 0 16px; }
+  .detalle .categoria { margin-top: 12px; }
+  .detalle h2 { margin: 2px 0 4px; font-size: 24px; }
+  .detalle .marca { margin: 0 0 4px; }
+  .detalle .precio { font-size: 20px; }
+  .detalle-stock { align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: 99px; background: var(--tarjeta); font-size: 12px; }
+  .opciones-color { order: 1; margin-top: 14px; }
+  .detalle-descripcion { order: 2; }
+  .detalle-cantidad { order: 3; }
+  .detalle-cantidad[data-maximo="1"] { display: none; }
+  .detalle-pagos { order: 5; margin-top: 8px; }
+
+  .detalle-acciones { display: contents; }
+  .detalle-acciones #detalle-consultar, .detalle-acciones #detalle-consultar.primero { display: inline-flex; order: 4; align-self: flex-start; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--principal); font-size: 14px; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 4px; }
+  #detalle-consultar svg { display: block; }
+
+  /* Barra fija de compra. Su fondo ocupa lugar propio, así no tapa nada de la ficha. */
+  .detalle[open]::after { content: ""; flex: none; height: calc(72px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); background: var(--superficie); }
+  #detalle-agregar, #detalle-comprar { position: fixed; z-index: 2; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(50% - 20px); height: 48px; min-height: 48px; padding: 4px 6px; font-size: 12px; letter-spacing: .02em; }
+  #detalle-agregar { left: 16px; }
+  #detalle-comprar { right: 16px; background: var(--superficie); }
+  html:has(.detalle[open]) .aviso { bottom: calc(88px + env(safe-area-inset-bottom)); }
+}

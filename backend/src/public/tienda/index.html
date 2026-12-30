@@ -338,7 +338,8 @@
   <div id="aviso" class="aviso" popover="manual" aria-hidden="true"></div>
 
   <!-- El detalle de un producto. detalle.js lo completa. -->
-  <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre">
+  <!-- El foco empieza en la ventana y no en "Cerrar": el contorno aparece recién al usar el teclado. -->
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre" tabindex="-1" autofocus>
     <button id="detalle-cerrar" class="detalle-cerrar" type="button" aria-label="Cerrar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -368,7 +369,10 @@
         <div class="detalle-acciones">
           <button id="detalle-agregar" class="boton" type="button">Agregar al carrito</button>
           <button id="detalle-comprar" class="boton secundario" type="button">Comprar ahora</button>
-          <a id="detalle-consultar" class="boton secundario" target="_blank" rel="noopener" hidden>Consultar por WhatsApp</a>
+          <a id="detalle-consultar" class="boton secundario" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 00-7 12l-1 4 4-1a8 8 0 104-15z"/></svg>
+            Consultar por WhatsApp
+          </a>
         </div>
         <p id="detalle-pagos" class="detalle-pagos"></p>
         <p id="detalle-aviso" class="solo-lector" role="status"></p>
