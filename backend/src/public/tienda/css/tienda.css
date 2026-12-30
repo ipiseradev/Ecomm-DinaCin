@@ -1,22 +1,26 @@
 /* tienda.css: estilos de la tienda. Primero celular; al final, los cambios para pantallas grandes. */
 
 :root {
-  --bordo: #7b0f2e;
-  --bordo-oscuro: #5e0a22;
-  --rosa: #f8e6ea;
-  --rosa-medio: #efc9d2;
-  --gris: #f6f4f5;       /* panel de filtros y tarjetas de la Tienda */
-  --fondo: #fffcfb;
-  --texto: #33232a;
-  --texto-suave: #75606a;
-  --borde: #f0dfe3;
-  --borde-control: #a87d8a; /* campos y botones: se distinguen bien del fondo */
+  /* Colores del logo: rosa principal, lila de acento y turquesa solo en detalles. */
+  --principal: #c2255c;
+  --principal-oscuro: #a11d4c;
+  --rosa-suave: #fdeef4;
+  --rosa-claro: #f6cfdd;
+  --lila: #7c4dbe;
+  --lila-suave: #f3edfc;
+  --turquesa: #4fcfc8;
+  --gris: #fbf8fa;       /* panel de filtros y tarjetas de la Tienda */
+  --fondo: #fff;
+  --texto: #2b1f27;
+  --texto-suave: #6b5a66;
+  --borde: #eadfe6;
+  --borde-control: #a8899c; /* campos y botones: se distinguen bien del fondo */
   --titulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
   --margen: 20px;
-  --radio: 6px;          /* botones y campos */
-  --radio-tarjeta: 12px; /* fotos y tarjetas */
-  --sombra: 0 4px 14px rgb(94 10 34 / .08);
-  --sombra-alta: 0 12px 26px rgb(94 10 34 / .16);
+  --radio: 999px;        /* botones y campos */
+  --radio-tarjeta: 16px; /* fotos y tarjetas */
+  --sombra: 0 4px 14px rgb(110 40 80 / .08);
+  --sombra-alta: 0 12px 26px rgb(110 40 80 / .16);
   --seccion: 36px;       /* aire arriba y abajo de cada sección */
 }
 
@@ -52,7 +56,7 @@ svg {
 }
 
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--bordo); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
 
 .boton {
   display: inline-flex;
@@ -63,7 +67,7 @@ a { color: inherit; text-decoration: none; }
   min-height: 48px;
   padding: 10px 26px;
   border-radius: var(--radio);
-  background: var(--bordo);
+  background: var(--principal);
   color: white;
   justify-content: center;
   font-size: 13px;
@@ -73,17 +77,16 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   transition: background .2s ease;
 }
-.boton:hover { background: var(--bordo-oscuro); }
+.boton:hover { background: var(--principal-oscuro); }
 
 /* ---------- Franja de arriba ---------- */
 
-.tira { display: flex; justify-content: space-between; gap: 12px; padding: 0 var(--margen); background: var(--bordo); color: white; font-size: 12px; letter-spacing: .03em; }
+.tira { display: flex; justify-content: space-between; gap: 12px; padding: 0 var(--margen); background: var(--lila-suave); color: var(--texto); font-size: 12px; letter-spacing: .03em; }
 .tira:not(:has(a:not([hidden]))) { display: none; }
 .tira a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; }
 .tira a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tira a:last-child { margin-left: auto; }
-.tira svg { width: 14px; height: 14px; }
-.tira :focus-visible { outline-color: white; outline-offset: -3px; }
+.tira svg { width: 14px; height: 14px; color: var(--lila); }
 
 /* ---------- Encabezado ---------- */
 
@@ -94,7 +97,7 @@ html { scroll-padding-top: 108px; }
 
 .encabezado {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
   align-items: center;
   gap: 8px 0;
   padding: 8px 10px 12px;
@@ -102,31 +105,35 @@ html { scroll-padding-top: 108px; }
   background: white;
 }
 
-.boton-menu, .boton-carrito { display: grid; place-items: center; min-width: 48px; min-height: 52px; padding: 0; border: 0; border-radius: var(--radio-tarjeta); background: none; color: var(--bordo); cursor: pointer; }
+.boton-menu, .accion { display: grid; place-items: center; align-content: center; min-width: 48px; min-height: 52px; padding: 0; border: 0; border-radius: var(--radio-tarjeta); background: none; color: var(--principal); cursor: pointer; }
 .boton-menu { justify-self: start; }
 .boton-menu svg { width: 26px; height: 26px; }
-.boton-carrito { align-content: center; justify-self: end; gap: 1px; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.2; }
-.boton-carrito:hover { background: var(--rosa); }
+/* WhatsApp y carrito, siempre a la vista. */
+.acciones { display: flex; justify-self: end; gap: 2px; }
+.accion { gap: 1px; font: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+.accion > svg { width: 30px; height: 30px; }
+.accion:hover { background: var(--rosa-suave); }
+#cabecera-whatsapp { color: #17774a; }
 .icono-carrito { position: relative; display: grid; }
 .icono-carrito svg { width: 30px; height: 30px; }
-.unidades { position: absolute; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--bordo); color: white; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+.unidades { position: absolute; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--lila); color: white; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
 /* Apoyado en la esquina del ícono, sin tapar la palabra "Carrito". */
 .icono-carrito .unidades { top: -4px; left: 19px; min-width: 18px; border: 2px solid white; font-size: 11px; line-height: 14px; }
 
-.logo { color: var(--bordo); font-size: 28px; line-height: 1.2; text-align: center; }
+.logo { color: var(--principal); font-size: 28px; line-height: 1.2; text-align: center; }
 .encabezado .logo { display: flex; justify-self: center; border-radius: 50%; }
 .encabezado .logo img { width: 60px; height: 60px; }
 .compacto .encabezado { gap: 4px 0; padding-block: 3px 8px; }
 .compacto .encabezado .logo img { width: 46px; height: 46px; }
 
 /* Categoría, texto y lupa en una sola pieza. */
-.buscador { display: flex; grid-column: 1 / -1; min-width: 0; padding: 3px; border: 1px solid var(--rosa-medio); border-radius: 999px; background: var(--fondo); transition: border-color .2s ease, box-shadow .2s ease; }
-.buscador:focus-within { border-color: var(--bordo); box-shadow: 0 0 0 3px var(--rosa); }
+.buscador { display: flex; grid-column: 1 / -1; min-width: 0; padding: 3px; border: 1px solid var(--rosa-claro); border-radius: 999px; background: var(--fondo); transition: border-color .2s ease, box-shadow .2s ease; }
+.buscador:focus-within { border-color: var(--principal); box-shadow: 0 0 0 3px var(--rosa-suave); }
 .buscador select { flex: none; width: 112px; min-height: 42px; padding: 0 4px 0 14px; border: 0; border-right: 1px solid var(--borde); border-radius: 999px 0 0 999px; background: transparent; color: var(--texto); font: inherit; font-size: 16px; text-overflow: ellipsis; }
 .buscador input { flex: 1; min-width: 0; min-height: 42px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; }
 .buscador input::placeholder { color: var(--texto-suave); opacity: 1; }
-.buscador button { display: grid; flex: none; place-items: center; width: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--bordo); color: white; cursor: pointer; }
-.buscador button:hover { background: var(--bordo-oscuro); }
+.buscador button { display: grid; flex: none; place-items: center; width: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--principal); color: white; cursor: pointer; }
+.buscador button:hover { background: var(--principal-oscuro); }
 .buscador :focus-visible { outline-offset: -3px; }
 .buscador button:focus-visible { outline-color: white; }
 .compacto .buscador select, .compacto .buscador input { min-height: 36px; }
@@ -135,31 +142,21 @@ html { scroll-padding-top: 108px; }
 /* ---------- Menú ---------- */
 
 /* En celular está plegado hasta que se toca el botón, y se despliega sobre la página. */
-.menu { display: none; position: absolute; top: 100%; right: 0; left: 0; max-height: 65dvh; padding: 6px 24px 14px; overflow-y: auto; overscroll-behavior: contain; background: var(--rosa); box-shadow: var(--sombra-alta); }
+.menu { display: none; position: absolute; top: 100%; right: 0; left: 0; max-height: 65dvh; padding: 6px 24px 14px; overflow-y: auto; overscroll-behavior: contain; background: var(--rosa-suave); box-shadow: var(--sombra-alta); }
 .menu.abierto { display: block; }
 .menu ul { list-style: none; }
-.menu a, .menu button { display: block; width: 100%; min-height: 50px; padding: 13px 0; border: 0; border-bottom: 1px solid var(--rosa-medio); background: none; color: var(--texto); font: inherit; font-size: 15px; letter-spacing: .02em; text-align: left; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.menu a, .menu button { display: block; width: 100%; min-height: 50px; padding: 13px 0; border: 0; border-bottom: 1px solid var(--rosa-claro); background: none; color: var(--texto); font: inherit; font-size: 15px; letter-spacing: .02em; text-align: left; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
 .menu li:last-child > * { border-bottom: 0; }
-.menu a:hover, .menu button:hover { color: var(--bordo); }
-.menu button[aria-pressed=true] { padding-left: 12px; box-shadow: inset 3px 0 var(--bordo); color: var(--bordo); font-weight: 700; }
+.menu a:hover, .menu button:hover { color: var(--principal); }
+.menu button[aria-pressed=true] { padding-left: 12px; box-shadow: inset 3px 0 var(--principal); color: var(--principal); font-weight: 700; }
 
-/* ---------- Botón flotante del carrito ---------- */
+/* El carrito va fijo en el encabezado: el botón flotante no se usa. */
+.flotante { display: none; }
 
-.flotante { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 2px solid white; border-radius: 50%; background: var(--bordo); color: white; box-shadow: 0 6px 20px rgb(94 10 34 / .35); cursor: pointer; }
-.flotante:hover { background: var(--bordo-oscuro); }
-.flotante svg { width: 26px; height: 26px; }
-.flotante .unidades { top: -4px; right: -4px; border: 1px solid var(--bordo); background: white; color: var(--bordo); }
-
-/* Que el botón no tape el final de la página ni lo que se enfoca con el teclado. */
-body:has(.flotante:not([hidden])) .pie { padding-bottom: 104px; }
-
-/* "Pedidos", abajo a la izquierda */
-.flotante-pedidos { display: flex; position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; border: 2px solid white; border-radius: 999px; background: #17774a; color: white; box-shadow: 0 6px 20px rgb(0 0 0 / .25); font-weight: 700; text-decoration: none; }
-.flotante-pedidos[hidden] { display: none; }
-.flotante-pedidos:hover { background: #11603b; }
-.flotante-pedidos svg { width: 24px; height: 24px; }
-body:has(.flotante-pedidos:not([hidden])) .pie { padding-bottom: 104px; }
-html:has(.flotante:not([hidden])) { scroll-padding-bottom: 90px; }
+/* Aviso al agregar al carrito. */
+.aviso { position: fixed; inset: auto 16px max(20px, env(safe-area-inset-bottom)); width: fit-content; max-width: min(420px, calc(100% - 32px)); margin: 0 auto; padding: 12px 20px; border: 0; border-left: 4px solid var(--turquesa); border-radius: var(--radio-tarjeta); background: var(--texto); color: white; box-shadow: var(--sombra-alta); font-size: 14px; }
+.aviso:popover-open { animation: subir .25s ease; }
+@keyframes subir { from { opacity: 0; transform: translateY(12px); } }
 
 /* Se lee en voz alta, pero no se ve. */
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -181,14 +178,14 @@ html:has(.carrito[open]) { overflow: hidden; }
   color: var(--texto);
 }
 .carrito[open] { animation: entrar .25s ease; }
-.carrito::backdrop { background: rgb(51 35 42 / .45); }
+.carrito::backdrop { background: rgb(43 31 39 / .45); }
 @keyframes entrar { from { transform: translateX(100%); } }
 
 .carrito-contenido { display: flex; flex-direction: column; height: 100%; }
 
 .carrito-titulo { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 12px 20px; border-bottom: 1px solid var(--borde); }
-.carrito-titulo h2 { color: var(--bordo); font-size: 26px; }
-.carrito-titulo button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--bordo); cursor: pointer; }
+.carrito-titulo h2 { color: var(--principal); font-size: 26px; }
+.carrito-titulo button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--principal); cursor: pointer; }
 
 /* Solo se desplaza la lista: el total queda siempre a la vista. */
 .carrito-cuerpo { flex: 1; min-height: 0; padding: 0 20px; overflow-y: auto; overscroll-behavior: contain; }
@@ -199,13 +196,13 @@ html:has(.carrito[open]) { overflow: hidden; }
 .linea h3 { font-size: 16px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
 .linea-color { grid-column: 1 / -1; font-size: 14px; font-weight: 600; }
 .linea-precio { grid-column: 1 / -1; color: var(--texto-suave); font-size: 14px; }
-.subtotal { color: var(--bordo); font-size: 18px; font-weight: 600; text-align: right; }
-.quitar, .seguir { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--bordo); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.subtotal { color: var(--principal); font-size: 18px; font-weight: 600; text-align: right; }
+.quitar, .seguir { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--principal); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .quitar { justify-self: end; margin-right: -8px; }
 
-.cantidades { display: flex; align-items: center; justify-self: start; border: 1px solid var(--rosa-medio); border-radius: var(--radio); background: white; }
-.cantidades button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--bordo); font: inherit; font-size: 22px; cursor: pointer; }
-.cantidades button:hover:enabled { background: var(--rosa); }
+.cantidades { display: flex; align-items: center; justify-self: start; border: 1px solid var(--rosa-claro); border-radius: var(--radio); background: white; }
+.cantidades button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--principal); font: inherit; font-size: 22px; cursor: pointer; }
+.cantidades button:hover:enabled { background: var(--rosa-suave); }
 .cantidades button:disabled { opacity: .35; cursor: default; }
 .cantidad { min-width: 28px; font-weight: 600; text-align: center; }
 
@@ -217,23 +214,23 @@ html:has(.carrito[open]) { overflow: hidden; }
 /* ---------- Pago online ---------- */
 
 .carrito-pie .boton + .boton { margin-top: 8px; }
-.boton.secundario { border: 1px solid var(--bordo); background: white; color: var(--bordo); }
-.boton.secundario:hover { background: var(--rosa); }
+.boton.secundario { border: 1px solid var(--principal); background: white; color: var(--principal); }
+.boton.secundario:hover { background: var(--rosa-suave); }
 .boton:disabled { opacity: .6; cursor: default; }
 
 /* Con el formulario abierto el pie se achica, para que se vea "Ir a pagar". */
 .carrito-contenido:has(.form-pago:not([hidden])) :is(.nota, #pagar) { display: none; }
 
 .form-pago { display: grid; gap: 12px; padding: 18px 0; }
-.form-pago h3 { color: var(--bordo); font-size: 18px; }
+.form-pago h3 { color: var(--principal); font-size: 18px; }
 .form-pago label { display: grid; gap: 4px; font-size: 14px; }
 .form-pago input { min-height: 46px; padding: 8px 14px; border: 1px solid var(--borde-control); border-radius: var(--radio); background: white; color: inherit; font: inherit; font-size: 16px; }
 .form-pago .boton { justify-content: center; }
-.pago-error { color: var(--bordo-oscuro); font-size: 14px; font-weight: 600; }
+.pago-error { color: var(--principal-oscuro); font-size: 14px; font-weight: 600; }
 .pago-error:empty { display: none; }
 
 .retorno { display: grid; justify-items: center; gap: 16px; max-width: 460px; margin: 0 auto; padding: 48px var(--margen); text-align: center; }
-.retorno h1 { color: var(--bordo); font-size: 32px; line-height: 1.15; }
+.retorno h1 { color: var(--principal); font-size: 32px; line-height: 1.15; }
 .retorno .seguir { display: inline-flex; align-items: center; text-decoration: underline; }
 
 /* ---------- Menú de categorías ---------- */
@@ -244,8 +241,8 @@ html:has(.carrito[open]) { overflow: hidden; }
 .menu-categorias li:first-child { margin-left: auto; }
 .menu-categorias li:last-child { margin-right: auto; }
 .menu-categorias button { min-height: 46px; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--texto); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
-.menu-categorias button:hover { color: var(--bordo); }
-.menu-categorias button[aria-pressed=true] { border-bottom-color: var(--bordo); color: var(--bordo); font-weight: 700; }
+.menu-categorias button:hover { color: var(--principal); }
+.menu-categorias button[aria-pressed=true] { border-bottom-color: var(--principal); color: var(--principal); font-weight: 700; }
 .menu-categorias button:focus-visible { outline-offset: -3px; }
 
 /* ---------- Pantallas grandes ---------- */
@@ -263,20 +260,20 @@ html:has(.carrito[open]) { overflow: hidden; }
   .encabezado .logo img { width: 80px; height: 80px; }
   .buscador { grid-column: auto; }
   .buscador select { width: 170px; font-size: 15px; }
-  .boton-carrito { order: 1; grid-auto-flow: column; align-items: center; gap: 14px; padding: 0 14px; font-size: 14px; }
+  .acciones { order: 1; gap: 8px; }
+  .accion { grid-auto-flow: column; align-items: center; gap: 12px; padding: 0 12px; font-size: 14px; }
   .compacto .encabezado { padding-block: 7px; }
   .compacto .encabezado .logo img { width: 56px; height: 56px; }
 
   .menu, .menu.abierto { display: block; position: static; max-height: none; padding: 0 var(--margen); overflow: visible; box-shadow: none; }
   .menu ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(18px, 3.2vw, 44px); }
   .menu a, .menu button, .menu li:last-child > * { width: auto; min-height: 52px; padding: 2px 4px 0; border: 0; border-bottom: 2px solid transparent; line-height: 48px; }
-  .menu a:hover, .menu button:hover { border-bottom-color: var(--rosa-medio); }
-  .menu button[aria-pressed=true], .menu li:last-child > [aria-pressed=true] { padding-left: 4px; border-bottom-color: var(--bordo); box-shadow: none; }
+  .menu a:hover, .menu button:hover { border-bottom-color: var(--rosa-claro); }
+  .menu button[aria-pressed=true], .menu li:last-child > [aria-pressed=true] { padding-left: 4px; border-bottom-color: var(--principal); box-shadow: none; }
   .compacto .menu a, .compacto .menu button { min-height: 40px; line-height: 36px; }
 
   .carrito { width: 440px; }
 
-  .flotante { right: 28px; bottom: 28px; }
 }
 
 /* Si la persona pidió menos movimiento en su celular, no hay animaciones. */

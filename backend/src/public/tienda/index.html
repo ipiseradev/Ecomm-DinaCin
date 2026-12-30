@@ -6,7 +6,7 @@
   <title>Dinas Cin | Maquillaje, skincare y accesorios</title>
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <meta name="description" content="Dinas Cin: maquillaje, skincare y accesorios.">
-  <meta name="theme-color" content="#7b0f2e">
+  <meta name="theme-color" content="#c2255c">
   <link rel="stylesheet" href="css/tienda.css">
   <link rel="stylesheet" href="css/catalogo.css">
   <link rel="stylesheet" href="css/inicio.css">
@@ -34,13 +34,19 @@
 
     <a class="logo" href="#inicio"><img src="../img/logo-header.webp" width="80" height="80" alt="Dinas Cin"></a>
 
-    <button id="abrir-carrito" class="boton-carrito" type="button" aria-label="Carrito" aria-haspopup="dialog">
-      <span class="icono-carrito">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10.500V7a3 3 0 016 0v3.500"/></svg>
-        <span id="carrito-unidades" class="unidades" hidden></span>
-      </span>
-      <span>Carrito</span>
-    </button>
+    <div class="acciones">
+      <a id="cabecera-whatsapp" class="accion" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button id="abrir-carrito" class="accion" type="button" aria-label="Carrito" aria-haspopup="dialog">
+        <span class="icono-carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10.500V7a3 3 0 016 0v3.500"/></svg>
+          <span id="carrito-unidades" class="unidades" hidden></span>
+        </span>
+        <span>Carrito</span>
+      </button>
+    </div>
 
     <!-- El buscador se activa cuando terminan de cargar los productos. -->
     <form class="buscador" role="search">
@@ -73,87 +79,29 @@
   </div>
 
   <main>
-    <!-- Se esconde entera mientras se busca. Las fotos y las marcas las pone vidriera.js. -->
+    <!-- Si fallan los productos, el aviso queda arriba, a la vista. -->
+    <div id="portada-error" class="portada-error" role="alert" hidden>
+      <p>No pudimos cargar los productos. Revisá tu conexión.</p>
+      <button id="portada-reintentar" class="boton" type="button">Reintentar</button>
+    </div>
+
+    <!-- Se esconde entera mientras se busca. Las fotos las pone vidriera.js. -->
     <div id="portada">
-      <section id="carrusel" class="carrusel" aria-roledescription="carrusel" aria-label="Novedades de la tienda">
-        <div class="pista">
-          <div class="banner banner-rosa" role="group" aria-roledescription="banner" aria-label="1 de 3">
-            <div class="banner-texto">
-              <p class="antetitulo">Maquillaje · Skincare · Accesorios</p>
-              <h1>Un mimo para vos</h1>
-              <p>Para tu rutina de todos los días.</p>
-              <a class="boton" href="#productos">Ver productos</a>
-            </div>
-            <div class="banner-fotos">
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></span></div>
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span></div>
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-accesorios"/></svg></span></div>
-            </div>
-          </div>
-          <div class="banner banner-bordo" role="group" aria-roledescription="banner" aria-label="2 de 3">
-            <div class="banner-texto">
-              <p class="antetitulo">Maquillaje</p>
-              <h2>Labios</h2>
-              <p>Bálsamos, brillos y labiales.</p>
-              <button class="boton" type="button" data-categoria="Labios">Ver labios</button>
-            </div>
-            <div class="banner-fotos">
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span></div>
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span></div>
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span></div>
-            </div>
-          </div>
-          <div class="banner banner-claro" role="group" aria-roledescription="banner" aria-label="3 de 3">
-            <div class="banner-texto">
-              <p class="antetitulo">Skincare</p>
-              <h2>Cuidado de la piel</h2>
-              <p>Geles, esponjas y mascarillas.</p>
-              <button class="boton" type="button" data-categoria="Piel">Ver skincare</button>
-            </div>
-            <div class="banner-fotos">
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></span></div>
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></span></div>
-              <div class="marco"><span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></span></div>
-            </div>
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="hero-texto">
+          <p class="antetitulo">Maquillaje · Skincare · Accesorios</p>
+          <h1 id="hero-titulo">Un mimo para vos</h1>
+          <p>Para tu rutina de todos los días.</p>
+          <div class="hero-botones">
+            <button class="boton" type="button" data-categoria="">Descubrir productos</button>
+            <button class="boton secundario" type="button" data-categoria="" data-orden="recientes">Ver novedades</button>
           </div>
         </div>
-        <div class="controles">
-          <button type="button" class="anterior" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <span class="puntos">
-            <button type="button" aria-label="Banner 1" aria-current="true"></button>
-            <button type="button" aria-label="Banner 2"></button>
-            <button type="button" aria-label="Banner 3"></button>
-          </span>
-          <button type="button" class="siguiente" aria-label="Banner siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          <button type="button" class="pausa" aria-label="Pausar el carrusel">
-            <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-            <svg class="icono-seguir" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-          </button>
+        <div id="hero-fotos" class="hero-fotos">
+          <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></div>
+          <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-piel"/></svg></div>
+          <div class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-accesorios"/></svg></div>
         </div>
-      </section>
-
-      <ul class="accesos" aria-label="Accesos rápidos">
-        <li><button type="button" data-categoria="">
-          <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg></span>
-          <span class="nombre">Todos los productos</span>
-        </button></li>
-        <li><button type="button" data-categoria="" data-orden="recientes">
-          <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-otros"/></svg></span>
-          <span class="nombre">Nuevos ingresos</span>
-        </button></li>
-        <li><button type="button" data-categoria="Labios">
-          <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-labios"/></svg></span>
-          <span class="nombre">Labios</span>
-        </button></li>
-        <li><button type="button" data-categoria="Accesorios">
-          <span class="imagen"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cat-accesorios"/></svg></span>
-          <span class="nombre">Accesorios</span>
-        </button></li>
-      </ul>
-
-      <section id="marcas" class="bloque marcas" aria-labelledby="marcas-titulo" hidden>
-        <h2 id="marcas-titulo">Marcas</h2>
-        <ul id="marcas-lista"></ul>
       </section>
 
       <section class="bloque" aria-labelledby="categorias-titulo">
@@ -268,6 +216,7 @@
             <p id="estado" role="status">Cargando productos…</p>
             <p id="grilla-aviso" class="solo-lector" role="status"></p>
           </div>
+          <button id="ver-todo" class="boton secundario ver-todo" type="button" data-categoria="" hidden>Ver todos los productos</button>
           <button id="reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
           <ul id="grilla" class="grilla cargando"></ul>
           <button id="cargar-mas" class="boton cargar-mas" type="button" hidden>Cargar más productos</button>
@@ -275,19 +224,6 @@
       </div>
     </section>
 
-    <section class="pagos" aria-labelledby="pagos-titulo">
-      <h2 id="pagos-titulo">Medios de pago</h2>
-      <ul>
-        <li id="franja-mp" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>
-          Mercado Pago
-        </li>
-        <li id="franja-whatsapp" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
-          <a id="consulta-whatsapp" target="_blank" rel="noopener">Coordiná tu pedido por WhatsApp</a>
-        </li>
-      </ul>
-    </section>
   </main>
 
   <footer class="pie">
@@ -324,6 +260,20 @@
       </a>
     </div>
     </div>
+
+    <div class="pagos">
+      <h2>Medios de pago</h2>
+      <ul>
+        <li id="franja-mp" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>
+          Mercado Pago
+        </li>
+        <li id="franja-whatsapp" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
+          <a id="consulta-whatsapp" target="_blank" rel="noopener">Coordiná tu pedido por WhatsApp</a>
+        </li>
+      </ul>
+    </div>
   </footer>
 
   <!-- Dibujos para los productos sin foto, uno por categoría. productos.js elige cuál usar. -->
@@ -358,11 +308,8 @@
     </button>
   </template>
 
-  <!-- Pedidos por WhatsApp, abajo a la izquierda: el carrito va a la derecha. -->
-  <a id="pedidos-flotante" class="flotante-pedidos" target="_blank" rel="noopener" aria-label="Pedidos por WhatsApp" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1112 20a8 8 0 01-4-1.100zM9 10.500h6M9 13.500h4"/></svg>
-    Pedidos
-  </a>
+  <!-- Aviso breve al agregar al carrito. aviso.js lo muestra. Lo leen en voz alta los otros avisos. -->
+  <div id="aviso" class="aviso" popover="manual" aria-hidden="true"></div>
 
   <!-- El detalle de un producto. detalle.js lo completa. -->
   <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre">

@@ -1,6 +1,7 @@
 // grilla.js: las tarjetas de la sección Tienda y su vista (lista, 3 o 4 columnas).
 // Los destacados de la portada usan la tarjeta común de tarjeta.js.
 
+import { avisar } from './aviso.js';
 import { agregarAlCarrito } from './carrito-panel.js';
 import { enlaceWhatsApp } from './contacto.js';
 import { abrirDetalle } from './detalle.js';
@@ -18,6 +19,13 @@ export function armarEnGrilla(producto) {
   // La lupa abre el detalle también con el teclado.
   tarjeta.querySelector('.imagen').append(buscarId('molde-lupa').content.cloneNode(true));
   tarjeta.querySelector('.lupa').setAttribute('aria-label', `Ver producto: ${nombre}`);
+
+  if (producto.stock === 0) {
+    const cartel = document.createElement('span');
+    cartel.className = 'sin-stock';
+    cartel.textContent = 'Sin stock';
+    tarjeta.querySelector('.imagen').append(cartel);
+  }
 
   let boton = tarjeta.querySelector('.ver');
   const consulta = producto.stock === 0 && enlaceWhatsApp(`¡Hola! Quería consultar por ${producto.nombre}.`);
@@ -50,7 +58,9 @@ export function tocarEnGrilla(evento, productos) {
     abrirDetalle(producto);
     return;
   }
-  const texto = agregarAlCarrito(producto.id) ? 'Agregado' : 'Ya tenés el máximo';
+  const sumado = agregarAlCarrito(producto.id);
+  const texto = sumado ? 'Agregado' : 'Ya tenés el máximo';
+  avisar(`${sumado ? 'Agregado al carrito' : texto}: ${tarjeta.querySelector('h3').textContent}`);
   tocado.textContent = texto;
   buscarId('grilla-aviso').textContent = `${texto}: ${tarjeta.querySelector('h3').textContent}`;
   clearTimeout(tocado.espera);

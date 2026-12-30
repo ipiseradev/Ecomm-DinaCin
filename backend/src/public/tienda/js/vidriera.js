@@ -1,11 +1,11 @@
-// vidriera.js: las fotos de la portada, las marcas y los destacados, con los productos que trae el servidor.
+// vidriera.js: las fotos de la portada y los destacados, con los productos que trae el servidor.
 // En config.js se pueden elegir cuáles mostrar; lo que falte se completa solo.
 
+import { avisar } from './aviso.js';
 import { agregarAlCarrito } from './carrito-panel.js';
 import { CONFIG } from './config.js';
 import { abrirDetalle } from './detalle.js';
 import { nombreParaMostrar } from './formato.js';
-import { marcasPresentes } from './marcas.js';
 import { tieneColores } from './stock.js';
 import { armarTarjeta, ponerImagen } from './tarjeta.js';
 
@@ -25,51 +25,27 @@ function ordenar(candidatos, elegidos = []) {
   return [...candidatos].sort((a, b) => puesto(a) - puesto(b));
 }
 
-function ponerBanners(conFoto) {
-  const categorias = [null, 'Labios', 'Piel']; // el primero mezcla todo
-  document.querySelectorAll('.banner-fotos').forEach((grupo, n) => {
-    const candidatos = conFoto.filter((p) => !categorias[n] || p.categoria === categorias[n]);
-    const fotos = ordenar(candidatos, CONFIG.vidriera.banners[n]).slice(0, grupo.children.length);
-    // Sin fotos suficientes, el banner queda solo con el texto.
-    grupo.hidden = fotos.length < grupo.children.length;
-    fotos.forEach((producto, i) => {
-      const marco = grupo.children[i].querySelector('.imagen');
-      ponerImagen(marco, producto, nombreParaMostrar(producto.nombre));
-      if (n === 0) marco.querySelector('img').loading = 'eager'; // es lo primero que se ve
-    });
+// Las tres fotos grandes de arriba. Sin suficientes, queda solo el texto.
+function ponerHero(conFoto) {
+  const grupo = buscarId('hero-fotos');
+  const fotos = ordenar(conFoto, CONFIG.vidriera.hero).slice(0, grupo.children.length);
+  grupo.hidden = fotos.length < grupo.children.length;
+  if (grupo.hidden) return;
+  fotos.forEach((producto, i) => {
+    const marco = grupo.children[i];
+    ponerImagen(marco, producto, nombreParaMostrar(producto.nombre));
+    marco.querySelector('img').loading = 'eager'; // es lo primero que se ve
   });
 }
 
-// Accesos redondos y mosaicos. La foto es decorativa: el botón ya tiene el nombre.
-function ponerFoto(boton, candidatos, elegido) {
-  const [producto] = ordenar(candidatos, [elegido]);
-  if (producto) ponerImagen(boton.querySelector('.imagen'), producto, '');
-}
-
-function ponerAccesos(conFoto) {
-  document.querySelectorAll('.accesos button').forEach((boton, i) => {
-    const { categoria } = boton.dataset;
-    const candidatos = conFoto.filter((p) => !categoria || p.categoria === categoria);
-    ponerFoto(boton, candidatos, CONFIG.vidriera.accesos[i]);
-  });
+// Una foto por categoría. Es decorativa: el botón ya tiene el nombre.
+function ponerCategorias(conFoto) {
   for (const boton of document.querySelectorAll('.mosaicos button')) {
     const { categoria } = boton.dataset;
-    ponerFoto(boton, conFoto.filter((p) => p.categoria === categoria), CONFIG.vidriera.categorias[categoria]);
+    const elegido = CONFIG.vidriera.categorias[categoria];
+    const [producto] = ordenar(conFoto.filter((p) => p.categoria === categoria), [elegido]);
+    if (producto) ponerImagen(boton.querySelector('.imagen'), producto, '');
   }
-}
-
-function ponerMarcas(productos) {
-  const presentes = marcasPresentes(productos).map(({ marca }) => marca);
-  buscarId('marcas-lista').replaceChildren(...presentes.map((marca) => {
-    const item = document.createElement('li');
-    const boton = document.createElement('button');
-    boton.type = 'button';
-    boton.dataset.marca = marca;
-    boton.textContent = marca;
-    item.append(boton);
-    return item;
-  }));
-  buscarId('marcas').hidden = presentes.length === 0;
 }
 
 function armarDestacado(producto) {
@@ -115,7 +91,9 @@ function tocarDestacado(evento) {
     abrirDetalle(producto);
     return;
   }
-  const texto = agregarAlCarrito(id) ? 'Agregado' : 'Ya tenés el máximo';
+  const sumado = agregarAlCarrito(id);
+  const texto = sumado ? 'Agregado' : 'Ya tenés el máximo';
+  avisar(`${sumado ? 'Agregado al carrito' : texto}: ${tarjeta.querySelector('h3').textContent}`);
   tocado.textContent = texto;
   buscarId('destacados-aviso').textContent = `${texto}: ${tarjeta.querySelector('h3').textContent}`;
   clearTimeout(tocado.espera);
@@ -129,8 +107,7 @@ export function iniciarVidriera() {
 export function armarVidriera(productos) {
   catalogo = productos;
   const conFoto = productos.filter((p) => p.foto);
-  ponerBanners(conFoto);
-  ponerAccesos(conFoto);
-  ponerMarcas(productos);
+  ponerHero(conFoto);
+  ponerCategorias(conFoto);
   ponerDestacados(conFoto);
 }

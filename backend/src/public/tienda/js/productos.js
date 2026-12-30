@@ -6,7 +6,6 @@ import { iniciarDetalle } from './detalle.js';
 import { armarFiltros, categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros, ponerCategoria } from './filtros.js';
 import { nombreDeCategoria, simplificar } from './formato.js';
 import { armarEnGrilla, iniciarVistas, tocarEnGrilla } from './grilla.js';
-import { iniciarCarrusel } from './carrusel.js';
 import { armarVidriera, iniciarVidriera } from './vidriera.js';
 
 let porTanda = 12; // se cambia con "Mostrar"
@@ -30,7 +29,8 @@ const ORDENES = {
   nombre: porNombre,
   'menor-precio': (a, b) => a.precio - b.precio || porNombre(a, b),
   'mayor-precio': (a, b) => b.precio - a.precio || porNombre(a, b),
-  recientes: (a, b) => b.id - a.id, // el número crece con cada producto que se carga
+  // Primero los que tienen stock. El número (id) crece con cada producto que se carga.
+  recientes: (a, b) => Number(b.disponible) - Number(a.disponible) || b.id - a.id,
 };
 
 function mostrar() {
@@ -48,6 +48,7 @@ function mostrar() {
   buscarId('portada').hidden = buscando; // así los resultados quedan a la vista
 
   const categoria = categoriaElegida();
+  buscarId('ver-todo').hidden = productos.length === 0 || visibles.length > 0;
   if (productos.length === 0) estado.textContent = 'Todavía no hay productos para mostrar.';
   else if (visibles.length === 0 && buscando) {
     estado.textContent = `No encontramos productos con "${buscar.value.trim()}".`;
@@ -69,6 +70,8 @@ function agregarTanda() {
 export async function cargar() {
   estado.textContent = 'Cargando productos…';
   reintentar.hidden = true;
+  buscarId('portada-error').hidden = true;
+  document.body.classList.add('cargando-catalogo');
   grilla.classList.add('cargando');
   avisarCarga(false);
   try {
@@ -82,9 +85,11 @@ export async function cargar() {
   } catch {
     estado.textContent = 'No pudimos cargar los productos. Revisá tu conexión y probá de nuevo.';
     reintentar.hidden = false;
+    buscarId('portada-error').hidden = false;
     avisarCarga(true);
   } finally {
     grilla.classList.remove('cargando');
+    document.body.classList.remove('cargando-catalogo');
   }
 }
 
@@ -95,7 +100,7 @@ export function iniciarProductos() {
   iniciarFiltros(actualizar);
   iniciarDetalle();
   reintentar.addEventListener('click', cargar);
-  iniciarCarrusel();
+  buscarId('portada-reintentar').addEventListener('click', cargar);
   iniciarVidriera();
 
   // Accesos, mosaicos, menú y banners llevan a una categoría; las marcas, a una búsqueda.

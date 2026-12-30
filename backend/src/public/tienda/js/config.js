@@ -11,16 +11,15 @@ export const CONFIG = {
   tiktok_respaldo: 'dinacin.respaldo',
   instagram: 'dinas.cin',
 
-  // Marcas que se muestran en la portada. Tienen que estar escritas como en el nombre
+  // Marcas para el filtro de la tienda. Tienen que estar escritas como en el nombre
   // de los productos; si ninguno la tiene, no aparece.
   marcas: ['Bioacua', 'City', 'Eloise', 'Mely', 'Olibolla', 'Pink 21', 'Tei', 'Tyl', 'Ushas', 'Yara'],
 
   // Qué productos mostrar en la portada, por número (id). Solo se usan los que tienen foto.
   // Lo que falte se completa solo.
   vidriera: {
-    banners: [[22, 39, 32], [11, 5, 37], [31, 36, 35]],
-    accesos: [22, 43, 5, 19],
-    categorias: { Labios: 11, Ojos: 30, Piel: 31, Pelo: 12, 'Perfumes y cuerpo': 9, Accesorios: 19 },
-    destacados: [75, 8, 9, 35],
+    hero: [28, 39, 5], // las tres fotos grandes de arriba
+    categorias: { Labios: 39, Ojos: 30, Piel: 31, Pelo: 16, 'Perfumes y cuerpo': 22, Accesorios: 43 },
+    destacados: [75, 32, 66, 26],
   },
 };

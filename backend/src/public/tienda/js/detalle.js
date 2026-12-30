@@ -1,5 +1,6 @@
 // detalle.js: la ventana de un producto: stock, color, cantidad y los botones de compra.
 
+import { avisar } from './aviso.js';
 import { agregarAlCarrito, comprarAhora } from './carrito-panel.js';
 import { CANTIDAD_MAXIMA } from './carrito.js';
 import { enlaceWhatsApp } from './contacto.js';
@@ -53,7 +54,8 @@ function actualizar() {
 
   const nombre = color ? `${producto.nombre} - ${color.nombre}` : producto.nombre;
   const enlace = enlaceWhatsApp(`¡Hola! Quería consultar por ${nombre}.`);
-  consultar.hidden = !sinStock || !enlace;
+  consultar.hidden = !enlace;
+  consultar.classList.toggle('primero', sinStock); // sin stock, es lo que se puede hacer
   if (enlace) consultar.href = enlace;
 }
 
@@ -114,7 +116,9 @@ export function iniciarDetalle() {
   buscarId('detalle-sumar').addEventListener('click', () => { cantidad++; actualizar(); });
 
   agregar.addEventListener('click', () => {
-    const texto = agregarAlCarrito(producto.id, varianteId, cantidad) ? 'Agregado' : 'Ya tenés el máximo';
+    const sumado = agregarAlCarrito(producto.id, varianteId, cantidad);
+    const texto = sumado ? 'Agregado' : 'Ya tenés el máximo';
+    avisar(`${sumado ? 'Agregado al carrito' : texto}: ${buscarId('detalle-nombre').textContent}`);
     restaurarBoton();
     agregar.textContent = texto;
     buscarId('detalle-aviso').textContent = `${texto}: ${buscarId('detalle-nombre').textContent}`;

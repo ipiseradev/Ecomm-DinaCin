@@ -61,15 +61,18 @@ export function ponerImagen(marco, { foto, categoria }, nombre) {
   const hayDibujo = document.getElementById(`cat-${dibujo}`);
   marco.querySelector('use').setAttribute('href', `#cat-${hayDibujo ? dibujo : 'otros'}`);
   marco.querySelector('img')?.remove();
-  marco.classList.remove('con-foto');
+  marco.classList.remove('con-foto', 'cargando-foto');
   if (!foto) return;
 
   const imagen = document.createElement('img');
   imagen.alt = nombre;
   imagen.loading = 'lazy';
-  imagen.addEventListener('error', () => { imagen.remove(); marco.classList.remove('con-foto'); });
+  // Hasta que llega la foto, el lugar late en vez de quedar en blanco.
+  const terminar = () => marco.classList.remove('cargando-foto');
+  imagen.addEventListener('load', terminar);
+  imagen.addEventListener('error', () => { terminar(); imagen.remove(); marco.classList.remove('con-foto'); });
   imagen.src = foto;
-  marco.classList.add('con-foto');
+  marco.classList.add('con-foto', 'cargando-foto');
   marco.append(imagen);
 }
 
