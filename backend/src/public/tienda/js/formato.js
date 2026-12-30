@@ -11,7 +11,8 @@ export const simplificar = (texto) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 // La categoría se guarda como "Piel", pero en la tienda se muestra como "Skincare".
-export const nombreDeCategoria = (categoria) => (categoria === 'Piel' ? 'Skincare' : categoria ?? '');
+const NOMBRES = { Piel: 'Skincare', maquillaje: 'Maquillaje', novedades: 'Novedades' };
+export const nombreDeCategoria = (categoria) => NOMBRES[categoria] ?? categoria ?? '';
 
 const CONECTORES = new Set(['a', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'y']);
 

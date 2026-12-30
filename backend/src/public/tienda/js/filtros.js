@@ -11,6 +11,25 @@ const abrir = buscarId('abrir-filtros');
 const desde = buscarId('precio-desde');
 const hasta = buscarId('precio-hasta');
 
+const CUANTAS_NOVEDADES = 10;
+
+// Las novedades: los últimos cargados que tienen foto y stock.
+export const novedadesDe = (productos) => productos
+  .filter((p) => p.foto && p.disponible)
+  .sort((a, b) => b.id - a.id)
+  .slice(0, CUANTAS_NOVEDADES);
+
+export const esMaquillaje = ({ categoria }) => categoria === 'Labios' || categoria === 'Ojos';
+
+let novedades = new Set(); // sus números (id)
+
+// Además de las categorías guardadas, hay dos grupos que solo existen en la tienda.
+function esDeCategoria(producto, categoria) {
+  if (categoria === 'maquillaje') return esMaquillaje(producto);
+  if (categoria === 'novedades') return novedades.has(producto.id);
+  return categoria === '' || producto.categoria === categoria;
+}
+
 let rango = null; // [mínimo, máximo] ya aplicado con "Filtrar"; null: todos los precios
 
 const marcasElegidas = () => [...formulario.querySelectorAll('input[name=marca]:checked')]
@@ -26,7 +45,7 @@ export const categoriaElegida = () => elegidos().categoria;
 
 export function pasaLosFiltros(producto) {
   const { categoria, conStock, marcas } = elegidos();
-  return (categoria === '' || producto.categoria === categoria)
+  return esDeCategoria(producto, categoria)
     && (!rango || (producto.precio >= rango[0] && producto.precio <= rango[1]))
     && (marcas.length === 0 || marcas.some((marca) => esDeMarca(producto, marca)))
     && (!conStock || producto.disponible);
@@ -53,6 +72,7 @@ function quitarPrecio() {
 
 // Cuando llegan los productos: los límites del precio y las marcas con su cantidad.
 export function armarFiltros(productos) {
+  novedades = new Set(novedadesDe(productos).map((p) => p.id));
   const precios = productos.map((p) => p.precio);
   const minimo = Math.floor(Math.min(...precios) / PASO) * PASO;
   const maximo = Math.ceil(Math.max(...precios) / PASO) * PASO;
@@ -92,7 +112,6 @@ function actualizarBotones() {
     acceso.setAttribute('aria-pressed', acceso.dataset.categoria === categoria);
   }
   const cuantos = [categoria, conStock, rango].filter(Boolean).length + marcas.length;
-  buscarId('buscar-categoria').value = categoria;
   buscarId('filtros-activos').textContent = cuantos ? `(${cuantos})` : '';
   buscarId('limpiar-filtros').hidden = cuantos === 0;
 }
@@ -115,12 +134,6 @@ export function limpiarFiltros() {
 // Desde los accesos de arriba: muestra la categoría entera, sin los otros filtros.
 export function elegirCategoria(categoria) {
   reiniciar();
-  formulario.elements.categoria.value = categoria;
-  actualizarBotones();
-}
-
-// Desde el selector del buscador: cambia la categoría y deja los otros filtros.
-export function ponerCategoria(categoria) {
   formulario.elements.categoria.value = categoria;
   actualizarBotones();
 }

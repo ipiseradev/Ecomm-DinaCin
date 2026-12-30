@@ -3,6 +3,7 @@
 
 import { REDES, enlaceWhatsApp } from './contacto.js';
 import { iniciarCarrito } from './carrito-panel.js';
+import { CONFIG } from './config.js';
 import { cargar, iniciarProductos } from './productos.js';
 
 const buscarId = (id) => document.getElementById(id);
@@ -17,8 +18,9 @@ function mostrarEnlace(id, direccion) {
 
 const consulta = enlaceWhatsApp('¡Hola! Quería hacer una consulta.');
 mostrarEnlace('enlace-whatsapp', consulta);
-mostrarEnlace('consulta-whatsapp', consulta);
-mostrarEnlace('cabecera-whatsapp', enlaceWhatsApp('¡Hola! Quería hacer un pedido.'));
+mostrarEnlace('menu-whatsapp', consulta);
+// El número como se lee: +54 9 11 1234 5678.
+buscarId('numero-whatsapp').textContent = CONFIG.whatsapp.replace(/\D/g, '').replace(/^(54)(9)(11)(\d{4})(\d{4})$/, '+$1 $2 $3 $4 $5');
 mostrarEnlace('menu-instagram', REDES.instagram.enlace);
 buscarId('franja-whatsapp').hidden = consulta === null;
 for (const [red, { nombre, enlace }] of Object.entries(REDES)) {
@@ -53,7 +55,7 @@ compactar();
 // ---------- Menú del celular ----------
 
 const botonMenu = buscarId('abrir-menu');
-const menu = buscarId('menu');
+const menu = buscarId('menu-celular');
 
 function abrirMenu(abierto) {
   menu.classList.toggle('abierto', abierto);

@@ -72,7 +72,6 @@ function dibujar() {
     .reduce((suma, { cantidad }) => suma + cantidad, 0);
   const numero = buscarId('carrito-unidades');
   numero.textContent = unidades;
-  numero.hidden = unidades === 0;
   const etiqueta = `Carrito, ${unidades} ${unidades === 1 ? 'unidad' : 'unidades'}`;
   buscarId('abrir-carrito').setAttribute('aria-label', etiqueta);
 

@@ -3,7 +3,7 @@
 import { traerProductos } from './api.js';
 import { avisarCarga, usarCatalogo } from './carrito-panel.js';
 import { iniciarDetalle } from './detalle.js';
-import { armarFiltros, categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros, ponerCategoria } from './filtros.js';
+import { armarFiltros, categoriaElegida, contarResultados, elegirCategoria, iniciarFiltros, limpiarFiltros, pasaLosFiltros } from './filtros.js';
 import { nombreDeCategoria, simplificar } from './formato.js';
 import { armarEnGrilla, iniciarVistas, tocarEnGrilla } from './grilla.js';
 import { armarVidriera, iniciarVidriera } from './vidriera.js';
@@ -20,6 +20,12 @@ const cargarMas = buscarId('cargar-mas');
 
 let productos = [];
 let visibles = []; // los que pasan la búsqueda y los filtros, ya ordenados
+let explorando = window.location.hash === '#productos'; // true: se ve el catálogo
+
+// La portada o el catálogo: con algo escrito en el buscador siempre es el catálogo.
+function ubicar() {
+  document.body.classList.toggle('en-catalogo', explorando || buscar.value.trim() !== '');
+}
 
 // ---------- Filtrar y ordenar ----------
 
@@ -45,7 +51,7 @@ function mostrar() {
   grilla.replaceChildren();
   agregarTanda();
   contarResultados(visibles.length);
-  buscarId('portada').hidden = buscando; // así los resultados quedan a la vista
+  ubicar();
 
   const categoria = categoriaElegida();
   buscarId('ver-todo').hidden = productos.length === 0 || visibles.length > 0;
@@ -95,7 +101,12 @@ export async function cargar() {
 
 export function iniciarProductos() {
   const actualizar = () => { if (productos.length > 0) mostrar(); };
-  buscar.addEventListener('input', actualizar);
+  buscar.addEventListener('input', () => {
+    const estaba = document.body.classList.contains('en-catalogo');
+    ubicar();
+    actualizar();
+    if (!estaba) window.scrollTo(0, 0); // la portada se escondió: los resultados, desde arriba
+  });
   orden.addEventListener('change', actualizar);
   iniciarFiltros(actualizar);
   iniciarDetalle();
@@ -103,21 +114,37 @@ export function iniciarProductos() {
   buscarId('portada-reintentar').addEventListener('click', cargar);
   iniciarVidriera();
 
-  // Accesos, mosaicos, menú y banners llevan a una categoría; las marcas, a una búsqueda.
+  // Entrar al catálogo deja una marca en el historial, para que "atrás" vuelva a la portada.
+  function explorar() {
+    explorando = true;
+    if (window.location.hash !== '#productos') window.history.pushState(null, '', '#productos');
+    ubicar();
+  }
+
+  // Accesos, menú y rubros llevan a una categoría; las marcas, a una búsqueda.
   document.addEventListener('click', (evento) => {
-    const acceso = evento.target.closest('[data-categoria], [data-marca]');
+    const acceso = evento.target.closest('button[data-categoria], [data-marca]');
     if (!acceso) return;
     const { categoria = '', marca = '', orden: pedido = 'nombre' } = acceso.dataset;
     buscar.value = marca;
     orden.value = pedido;
     elegirCategoria(categoria);
+    explorar();
     actualizar();
     buscarId('productos').scrollIntoView();
   });
-  buscarId('buscar-categoria').addEventListener('change', (evento) => {
-    ponerCategoria(evento.target.value);
+
+  function volverALaPortada() {
+    explorando = false;
+    buscar.value = '';
+    orden.value = 'nombre';
+    limpiarFiltros();
+    ubicar();
     actualizar();
-    buscarId('productos').scrollIntoView();
+  }
+  window.addEventListener('popstate', () => {
+    if (window.location.hash !== '#productos') volverALaPortada();
+    else { explorando = true; ubicar(); }
   });
   grilla.addEventListener('click', (evento) => tocarEnGrilla(evento, productos));
   iniciarVistas();
@@ -139,18 +166,16 @@ export function iniciarProductos() {
   buscar.form.addEventListener('submit', (evento) => {
     evento.preventDefault();
     buscar.blur();
+    explorar();
+    actualizar();
     buscarId('productos').scrollIntoView();
   });
 
   // "Inicio" y el logo vuelven a la portada, sin búsqueda ni filtros.
   for (const enlace of document.querySelectorAll('a[href="#inicio"]')) {
-    enlace.addEventListener('click', () => {
-      buscar.value = '';
-      orden.value = 'nombre';
-      limpiarFiltros();
-      actualizar();
-    });
+    enlace.addEventListener('click', volverALaPortada);
   }
 
+  ubicar();
   cargar();
 }

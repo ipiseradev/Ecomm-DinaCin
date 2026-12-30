@@ -54,11 +54,11 @@
 
 .grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; list-style: none; }
 /* Mientras carga, muestra dos espacios vacíos. */
-.grilla.cargando::before, .grilla.cargando::after { content: ""; aspect-ratio: 3 / 5; background: var(--rosa-suave); animation: latir 1.1s ease-in-out infinite alternate; }
+.grilla.cargando::before, .grilla.cargando::after { content: ""; aspect-ratio: 3 / 5; background: var(--tarjeta); animation: latir 1.1s ease-in-out infinite alternate; }
 @keyframes latir { to { opacity: .45; } }
 
 .producto { display: flex; flex-direction: column; min-width: 0; }
-.imagen { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rosa-suave); color: var(--gris); }
+.imagen { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--tarjeta); color: var(--gris); }
 .imagen svg { width: 40%; height: auto; stroke-width: 1.2; }
 .imagen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, opacity .3s ease; }
 .imagen.con-foto > svg { visibility: hidden; }
@@ -70,17 +70,17 @@
 .colores { display: flex; align-items: center; gap: 6px; margin-top: 10px; list-style: none; }
 .colores li { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
 .colores .mas-colores { width: auto; box-shadow: none; color: var(--texto-suave); font-size: 12px; line-height: 13px; }
-.marca, .categoria { margin-top: 12px; color: var(--texto-suave); font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.marca, .categoria { margin-top: 12px; color: var(--gris); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .producto h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.7em; margin-top: 4px; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; font-weight: 400; line-height: 1.35; cursor: pointer; }
 .colores + .marca + h3, .marca[hidden] + h3 { margin-top: 12px; }
 .producto h3 button { display: block; width: 100%; min-height: 2.7em; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 /* margin-top: auto deja precios y botones a la misma altura en toda la fila. */
 .producto .precio { margin-top: auto; padding-top: 8px; }
-.precio { font-size: 16px; font-weight: 600; line-height: 1.2; }
+.precio { font-size: 16px; font-weight: 700; line-height: 1.2; }
 .disponibilidad { margin: 3px 0 10px; color: var(--texto-suave); font-size: 12px; }
 .disponibilidad.poco { color: var(--error); font-weight: 600; }
 
-.ver { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 8px 6px; border: 1px solid var(--principal); border-radius: var(--radio); background: transparent; color: var(--principal); font: inherit; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; line-height: 1.3; text-align: center; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.ver { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 6px; border: 1px solid var(--principal); border-radius: var(--radio); background: transparent; color: var(--principal); font: inherit; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .ver:hover { background: var(--principal); color: white; }
 .ver.consultar { border-color: var(--borde-control); }
 
@@ -96,7 +96,7 @@
 html:has(.detalle[open]) { overflow: hidden; }
 /* En celular ocupa toda la pantalla. */
 .detalle { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--superficie); color: var(--texto); }
-.detalle::backdrop { background: rgb(32 32 32 / .55); }
+.detalle::backdrop { background: rgb(51 32 58 / .55); }
 .detalle[open] { display: flex; flex-direction: column; overflow: hidden; animation: subir .25s ease; }
 .detalle-cerrar { display: grid; flex: none; place-items: center; align-self: flex-end; width: 46px; height: 46px; margin: 4px 6px; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .detalle-cuerpo { flex: 1; min-height: 0; padding: 0 20px 28px; overflow-y: auto; }
@@ -170,7 +170,6 @@ html:has(.detalle[open]) { overflow: hidden; }
   .filtros { display: block; margin: 0; }
   .herramientas { margin: 0 0 16px; }
   .producto h3 { font-size: 15px; }
-  .ver { font-size: 11px; }
 }
 
 @media (min-width: 1100px) {

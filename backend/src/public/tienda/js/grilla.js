@@ -1,5 +1,5 @@
 // grilla.js: las tarjetas de la sección Tienda y su vista (lista, 3 o 4 columnas).
-// Los destacados de la portada usan la tarjeta común de tarjeta.js.
+// Las filas de la portada (vidriera.js) usan estas mismas tarjetas.
 
 import { avisar } from './aviso.js';
 import { agregarAlCarrito } from './carrito-panel.js';

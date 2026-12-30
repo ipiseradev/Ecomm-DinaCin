@@ -17,9 +17,10 @@ export const CONFIG = {
 
   // Qué productos mostrar en la portada, por número (id). Solo se usan los que tienen foto.
   // Lo que falte se completa solo.
+  // La foto grande de arriba (producto 28) es fija: está en img/hero-*.webp.
   vidriera: {
-    editorial: 42, // la foto del banner del medio
-    categorias: { Labios: 39, Ojos: 30, Piel: 31, Pelo: 16, 'Perfumes y cuerpo': 22, Accesorios: 43 },
-    destacados: [75, 32, 66, 26],
+    bloques: { maquillaje: 39, Piel: 72, Accesorios: 53 }, // los tres rubros grandes
+    circulos: { Labios: 32, Ojos: 75, Piel: 72, Pelo: 58, 'Perfumes y cuerpo': 60 },
+    maquillaje: [32, 5, 6, 45], // primeros de la fila "Maquillaje"; se completa con los más nuevos
   },
 };
