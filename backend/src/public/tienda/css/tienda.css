@@ -209,6 +209,12 @@ html:has(.carrito[open]) { overflow: hidden; }
   .menu button, .menu button[aria-pressed=true] { min-height: 41px; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--texto); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .menu button:hover { color: var(--acento); }
   .menu button[aria-pressed=true] { border-bottom-color: var(--acento); color: var(--acento); }
+}
+
+/* Entre 800 y 999 px las siete categorías entran en un renglón si van más juntas. */
+@media (min-width: 800px) and (max-width: 999px) {
+  .menu ul { gap: 0 14px; padding-inline: 12px; }
+  .menu button, .menu button[aria-pressed=true] { font-size: 12px; letter-spacing: .06em; }
 
   .carrito { width: 460px; }
 }

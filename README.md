@@ -124,12 +124,14 @@ docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v O
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/pedidos.sql
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/fotos.sql
 docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/colores.sql
+docker compose --env-file backend/.env exec db psql -U postgres -d dinascin -v ON_ERROR_STOP=1 -f /scripts/rostro.sql
 ```
 
 - `schema.sql` crea `productos` y carga dos productos de ejemplo. Corrélo una sola vez: cada ejecución los vuelve a agregar.
 - `stock.sql` crea `variantes` (talles y colores con su stock).
 - `categorias.sql` agrega la columna `categoria`. También asigna categorías por `id` al catálogo original del negocio.
 - `pedidos.sql` crea `pedidos` y `pedido_items`. No borra datos y se puede repetir.
+- `rostro.sql` suma la categoría "Rostro" a las que acepta la base. No toca productos y se puede repetir.
 - `colores.sql` agrega el color de cada variante y el color comprado en cada pedido. Solo agrega columnas y se puede repetir.
 
 ### 5. Arrancar

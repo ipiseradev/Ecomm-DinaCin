@@ -1,6 +1,7 @@
 -- Agrega la categoría de cada producto. Puede quedar vacía (NULL).
 -- Si cambia esta lista, hay que cambiarla también en src/categorias.js,
 -- en src/public/panel.html y en src/public/tienda/index.html.
+-- Las categorías agregadas después están en sus propios scripts (ver rostro.sql).
 BEGIN;
 
 ALTER TABLE productos ADD COLUMN IF NOT EXISTS categoria VARCHAR(20)

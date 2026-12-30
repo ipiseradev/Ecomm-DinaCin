@@ -45,6 +45,8 @@
 .circulos button { display: grid; justify-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: var(--texto); font: inherit; font-size: 13px; cursor: pointer; }
 .circulo-foto.imagen { width: min(100px, 100%); aspect-ratio: 1; border: 1px solid var(--borde); border-radius: 50%; }
 .circulo-foto img { transition: transform .4s ease; }
+/* Rostro todavía puede no tener fotos: el dibujo va sobre rosa, con los colores de la tienda. */
+[data-categoria=Rostro] .circulo-foto:not(.con-foto) { background: var(--rosa-suave); color: var(--principal); }
 .circulos button:hover img { transform: scale(1.06); }
 
 /* ---------- Filas de productos ---------- */
