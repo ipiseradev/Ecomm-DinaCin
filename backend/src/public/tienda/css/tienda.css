@@ -114,9 +114,10 @@ html { scroll-padding-top: 108px; }
 .icono-carrito .unidades { top: -4px; left: 19px; min-width: 18px; border: 2px solid white; font-size: 11px; line-height: 14px; }
 
 .logo { color: var(--bordo); font-size: 28px; line-height: 1.2; text-align: center; }
-.encabezado .logo { justify-self: center; font-size: 36px; line-height: 1.15; letter-spacing: .02em; white-space: nowrap; }
+.encabezado .logo { display: flex; justify-self: center; border-radius: 50%; }
+.encabezado .logo img { width: 60px; height: 60px; }
 .compacto .encabezado { gap: 4px 0; padding-block: 3px 8px; }
-.compacto .encabezado .logo { font-size: 29px; }
+.compacto .encabezado .logo img { width: 46px; height: 46px; }
 
 /* Categoría, texto y lupa en una sola pieza. */
 .buscador { display: flex; grid-column: 1 / -1; min-width: 0; padding: 3px; border: 1px solid var(--rosa-medio); border-radius: 999px; background: var(--fondo); transition: border-color .2s ease, box-shadow .2s ease; }
@@ -256,14 +257,15 @@ html:has(.carrito[open]) { overflow: hidden; }
 
   html { scroll-padding-top: 116px; }
 
-  .encabezado { grid-template-columns: minmax(max-content, 1fr) minmax(0, 560px) minmax(max-content, 1fr); column-gap: 28px; padding: 18px var(--margen); }
+  .encabezado { grid-template-columns: minmax(max-content, 1fr) minmax(0, 560px) minmax(max-content, 1fr); column-gap: 28px; padding: 10px var(--margen); }
   .boton-menu { display: none; }
-  .encabezado .logo { justify-self: start; font-size: 46px; }
+  .encabezado .logo { justify-self: start; }
+  .encabezado .logo img { width: 80px; height: 80px; }
   .buscador { grid-column: auto; }
   .buscador select { width: 170px; font-size: 15px; }
   .boton-carrito { order: 1; grid-auto-flow: column; align-items: center; gap: 14px; padding: 0 14px; font-size: 14px; }
   .compacto .encabezado { padding-block: 7px; }
-  .compacto .encabezado .logo { font-size: 34px; }
+  .compacto .encabezado .logo img { width: 56px; height: 56px; }
 
   .menu, .menu.abierto { display: block; position: static; max-height: none; padding: 0 var(--margen); overflow: visible; box-shadow: none; }
   .menu ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(18px, 3.2vw, 44px); }
