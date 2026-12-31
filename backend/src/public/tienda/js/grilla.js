@@ -2,7 +2,7 @@
 // Las filas de la portada (vidriera.js) usan estas mismas tarjetas.
 
 import { avisar } from './aviso.js';
-import { agregarAlCarrito } from './carrito-panel.js';
+import { agregarAlCarrito, comprarAhora } from './carrito-panel.js';
 import { enlaceWhatsApp } from './contacto.js';
 import { abrirDetalle } from './detalle.js';
 import { tieneColores } from './stock.js';
@@ -26,6 +26,11 @@ export function armarEnGrilla(producto) {
     tarjeta.querySelector('.imagen').append(cartel);
   }
 
+  // Sin stock no se ofrece comprar: queda solo "Consultar".
+  const comprar = tarjeta.querySelector('.comprar');
+  if (producto.stock === 0) comprar.remove();
+  else comprar.setAttribute('aria-label', `Comprar ahora: ${nombre}`);
+
   let boton = tarjeta.querySelector('.ver');
   const consulta = producto.stock === 0 && enlaceWhatsApp(`¡Hola! Quería consultar por ${producto.nombre}.`);
   if (consulta) {
@@ -47,14 +52,18 @@ export function armarEnGrilla(producto) {
 
 // Devuelve false si el toque no era para esta tarjeta.
 export function tocarEnGrilla(evento, productos) {
-  const tocado = evento.target.closest('.ver, .imagen, h3');
+  const tocado = evento.target.closest('.comprar, .ver, .imagen, h3');
   if (!tocado || tocado.matches('.consultar')) return; // "Consultar" es un enlace: sigue solo
   const tarjeta = tocado.closest('.producto');
   const producto = productos.find((p) => p.id === Number(tarjeta.dataset.id));
 
-  // Sin colores y con stock, el botón agrega directo. Todo lo demás abre el detalle.
-  if (!tocado.matches('.ver') || tieneColores(producto) || producto.stock === 0) {
+  // Sin colores y con stock, los botones compran o agregan directo. Todo lo demás abre el detalle.
+  if (!tocado.matches('.comprar, .ver') || tieneColores(producto) || producto.stock === 0) {
     abrirDetalle(producto);
+    return;
+  }
+  if (tocado.matches('.comprar')) {
+    comprarAhora(producto.id);
     return;
   }
   const sumado = agregarAlCarrito(producto.id);

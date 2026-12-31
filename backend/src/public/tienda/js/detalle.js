@@ -1,7 +1,7 @@
 // detalle.js: la ventana de un producto: stock, color, cantidad y los botones de compra.
 
 import { avisar } from './aviso.js';
-import { agregarAlCarrito } from './carrito-panel.js';
+import { agregarAlCarrito, comprarAhora } from './carrito-panel.js';
 import { CANTIDAD_MAXIMA } from './carrito.js';
 import { enlaceWhatsApp } from './contacto.js';
 import { enPesos, nombreDeCategoria, nombreParaMostrar } from './formato.js';
@@ -11,6 +11,7 @@ import { circuloDe, colorDe, ponerImagen } from './tarjeta.js';
 const buscarId = (id) => document.getElementById(id);
 const ventana = buscarId('detalle');
 const agregar = buscarId('detalle-agregar');
+const comprar = buscarId('detalle-comprar');
 const consultar = buscarId('detalle-consultar');
 const colores = buscarId('detalle-colores');
 const consultarEnvio = buscarId('detalle-envio-consultar');
@@ -51,6 +52,8 @@ function actualizar() {
   buscarId('detalle-restar').disabled = cantidad <= 1;
   buscarId('detalle-sumar').disabled = cantidad >= maximo;
   agregar.disabled = !maximo;
+  comprar.disabled = !maximo;
+  comprar.hidden = producto.stock === 0;
 
   const nombre = color ? `${producto.nombre} - ${color.nombre}` : producto.nombre;
   const enlace = enlaceWhatsApp(`¡Hola! Quería consultar por ${nombre}.`);
@@ -150,6 +153,11 @@ export function iniciarDetalle() {
   });
   buscarId('detalle-restar').addEventListener('click', () => { cantidad--; actualizar(); });
   buscarId('detalle-sumar').addEventListener('click', () => { cantidad++; actualizar(); });
+
+  comprar.addEventListener('click', () => {
+    ventana.close();
+    comprarAhora(producto.id, varianteId, cantidad);
+  });
 
   agregar.addEventListener('click', () => {
     const sumado = agregarAlCarrito(producto.id, varianteId, cantidad);

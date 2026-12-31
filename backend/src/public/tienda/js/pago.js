@@ -24,12 +24,19 @@ export function actualizarPago(hay) {
   mostrar();
 }
 
+// "Comprar ahora" abre el formulario directo. Si no se puede pagar online, queda WhatsApp.
+export function mostrarFormulario(si) {
+  formulario.hidden = !si;
+  aviso.textContent = '';
+  mostrar();
+}
+
 function ocupado(si) {
   enviar.disabled = si;
   enviar.textContent = si ? 'Conectando…' : 'Ir a pagar';
 }
 
-async function pagar(lineas) {
+async function pagar(lineas, directa) {
   const datos = new FormData(formulario);
   aviso.textContent = '';
   ocupado(true);
@@ -48,7 +55,10 @@ async function pagar(lineas) {
     const cuerpo = await respuesta.json().catch(() => ({}));
     if (!respuesta.ok) throw new Error(cuerpo.error ?? 'No pudimos iniciar el pago. Probá de nuevo.');
 
-    try { localStorage.setItem(CLAVE_PEDIDO, cuerpo.pedido); } catch { /* el carrito no se vacía solo */ }
+    // Esta marca hace que al volver se vacíe el carrito. En "Comprar ahora" no va: el carrito no se compró.
+    if (!directa) {
+      try { localStorage.setItem(CLAVE_PEDIDO, cuerpo.pedido); } catch { /* el carrito no se vacía solo */ }
+    }
     window.location.href = cuerpo.url;
   } catch (error) {
     // Los errores de red del navegador vienen en inglés: se reemplazan.
@@ -58,7 +68,7 @@ async function pagar(lineas) {
   }
 }
 
-export async function iniciarPago(traerLineas) {
+export async function iniciarPago(traerLineas, esDirecta) {
   abrir.addEventListener('click', () => {
     formulario.hidden = !formulario.hidden;
     mostrar();
@@ -70,7 +80,7 @@ export async function iniciarPago(traerLineas) {
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
     const lineas = traerLineas();
-    if (lineas.length > 0) pagar(lineas);
+    if (lineas.length > 0) pagar(lineas, esDirecta());
   });
   // Si vuelve con "Atrás" desde Mercado Pago, el botón tiene que servir otra vez.
   window.addEventListener('pageshow', () => ocupado(false));

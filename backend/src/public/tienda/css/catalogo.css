@@ -83,6 +83,12 @@
 .ver { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 6px; border: 1px solid var(--principal); border-radius: var(--radio); background: transparent; color: var(--principal); font: inherit; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .ver:hover { background: var(--principal); color: white; }
 .ver.consultar { border-color: var(--borde-control); }
+/* "Comprar ahora" es el principal. El alto reservado alinea los botones entre tarjetas. */
+.producto .acciones { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 96px; }
+.comprar { width: 100%; min-height: 44px; padding: 8px 6px; border: 1px solid #4b2e55; border-radius: var(--radio); background: #4b2e55; color: white; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: background .2s ease; }
+.comprar:hover { background: var(--principal-oscuro); }
+/* Con la columna de filtros y 3 por fila las tarjetas son angostas: que entre en un renglón. */
+@media (min-width: 800px) and (max-width: 899px) { .productos .producto .acciones > * { font-size: 11px; padding-inline: 0; } }
 
 .sin-stock { position: absolute; z-index: 1; top: 8px; left: 8px; padding: 4px 10px; background: var(--superficie); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .lupa { display: grid; position: absolute; z-index: 1; top: 8px; right: 8px; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: white; color: var(--texto); opacity: 0; cursor: pointer; transition: opacity .2s ease; }
@@ -137,9 +143,12 @@ html:has(.detalle[open]) { overflow: hidden; }
 .opciones-color .agotado :is(.circulo, .nombre-color) { opacity: .35; }
 
 /* Cantidad y "Agregar" en una fila, con la misma altura. */
-.detalle-compra { display: flex; align-items: stretch; gap: 12px; margin-top: 18px; }
+/* Arriba la cantidad y "Comprar ahora"; abajo, a todo el ancho, "Agregar al carrito". */
+.detalle-compra { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 12px; margin-top: 18px; }
 .detalle-compra .cantidades { flex: none; height: 50px; border-color: var(--borde-control); border-radius: 99px; }
-#detalle-agregar { flex: 1; height: 50px; min-height: 50px; padding: 4px 12px; border-radius: 99px; letter-spacing: .04em; }
+.detalle-compra .boton { height: 50px; min-height: 50px; padding: 4px 12px; border-radius: 99px; letter-spacing: .04em; }
+#detalle-comprar { flex: 1; }
+#detalle-agregar { flex: 1 0 100%; }
 
 .detalle-descripcion { margin-top: 20px; color: var(--texto-suave); font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
 
@@ -180,7 +189,7 @@ html:has(.detalle[open]) { overflow: hidden; }
   .detalle h2 { font-size: 24px; }
   .detalle-compra { gap: 8px; }
   .detalle-compra .cantidades button { width: 36px; }
-  #detalle-agregar { padding-inline: 8px; font-size: 11px; letter-spacing: 0; }
+  .detalle-compra .boton { padding-inline: 8px; font-size: 11px; letter-spacing: 0; }
 }
 
 /* ---------- Tablet ---------- */
@@ -199,7 +208,7 @@ html:has(.detalle[open]) { overflow: hidden; }
   .grilla[data-vista=lista] .colores { grid-column: 2; grid-row: 4; margin: 0; }
   .grilla[data-vista=lista] .precio { grid-column: 3; grid-row: 2; margin: 0; padding: 0; }
   .grilla[data-vista=lista] .disponibilidad { grid-column: 3; grid-row: 3; margin: 0; }
-  .grilla[data-vista=lista] .ver { grid-column: 3; grid-row: 4; }
+  .grilla[data-vista=lista] .acciones { grid-column: 3; grid-row: 4; min-height: 0; }
 }
 
 /* ---------- Pantallas grandes ---------- */

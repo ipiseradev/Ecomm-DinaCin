@@ -332,7 +332,10 @@
       <p class="marca" hidden></p>
       <h3></h3>
       <p class="precio"></p>
-      <button class="ver" type="button">Ver producto</button>
+      <div class="acciones">
+        <button class="comprar" type="button">Comprar ahora</button>
+        <button class="ver" type="button">Ver producto</button>
+      </div>
     </li>
   </template>
 
@@ -374,7 +377,8 @@
             <span id="detalle-numero" class="cantidad" aria-live="polite">1</span>
             <button id="detalle-sumar" type="button" aria-label="Sumar una unidad">+</button>
           </div>
-          <button id="detalle-agregar" class="boton" type="button">Agregar al carrito</button>
+          <button id="detalle-comprar" class="boton" type="button">Comprar ahora</button>
+          <button id="detalle-agregar" class="boton secundario" type="button">Agregar al carrito</button>
         </div>
         <p id="detalle-descripcion" class="detalle-descripcion" hidden></p>
         <section class="detalle-envio" aria-label="Envío">
@@ -407,6 +411,7 @@
         <p id="carrito-estado" class="carrito-estado" role="status"></p>
         <button id="carrito-reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
         <ul id="carrito-lista"></ul>
+        <p id="carrito-directa-nota" class="nota-directa" hidden>Comprás solo este producto. Tu carrito queda como estaba.</p>
 
         <form id="form-pago" class="form-pago" hidden>
           <h3>Tus datos</h3>

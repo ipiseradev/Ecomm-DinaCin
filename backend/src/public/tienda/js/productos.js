@@ -159,7 +159,7 @@ export function iniciarProductos() {
   });
   cargarMas.addEventListener('click', () => {
     // El foco pasa al primero de los nuevos, para seguir desde ahí con el teclado.
-    agregarTanda()?.querySelector('.ver').focus({ preventScroll: true });
+    agregarTanda()?.querySelector('.acciones :is(button, a)').focus({ preventScroll: true });
   });
 
   // Enter o "buscar" en el teclado del celular: guarda el teclado y muestra los resultados.

@@ -164,6 +164,7 @@ html:has(.carrito[open]) { overflow: hidden; }
 .carrito-pie .boton + .boton { margin-top: 8px; }
 .total { display: flex; justify-content: space-between; font-family: var(--titulos); font-size: 22px; }
 .nota { margin: 4px 0 14px; color: var(--texto-suave); font-size: 13px; }
+.nota-directa { margin-top: 12px; color: var(--texto-suave); font-size: 13px; }
 
 /* ---------- Datos del comprador ---------- */
 
