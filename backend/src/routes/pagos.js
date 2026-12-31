@@ -3,6 +3,7 @@ const { rateLimit } = require('express-rate-limit');
 const { WebhookSignatureValidator, InvalidWebhookSignatureError } = require('mercadopago');
 const mercadopago = require('../mercadopago');
 const pedidos = require('../pedidos');
+const { avisarCompra } = require('../correo');
 
 // Sin las tres variables no se ofrece pagar: un pago sin aviso no se podría confirmar
 const configurado = () =>
@@ -179,7 +180,9 @@ router.post('/webhook', async (req, res) => {
         return res.sendStatus(502);
     }
 
-    await pedidos.aplicarOrden(orden);
+    // 'pagado' sale una sola vez por pedido, aunque el aviso llegue repetido: un solo correo.
+    // No se espera: Mercado Pago recibe la respuesta aunque Gmail tarde o falle
+    if (await pedidos.aplicarOrden(orden) === 'pagado') avisarCompra(orden.external_reference);
     res.sendStatus(200);
 });
 

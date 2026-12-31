@@ -93,6 +93,7 @@ Editá `backend/.env`:
 | `MP_ACCESS_TOKEN` | Para cobrar | Access Token de Mercado Pago |
 | `MP_WEBHOOK_SECRET` | Para cobrar | Firma secreta de los Webhooks |
 | `PUBLIC_URL` | Para cobrar | Dirección pública con https |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `MAIL_AVISOS` | No | Correo de aviso por cada compra pagada: cuenta que envía, su contraseña de aplicación y casilla que recibe. Se prueban con `node scripts/probar-correo.js` |
 | `NODE_ENV` | En el servidor | `production` para exigir https en la cookie |
 | `POSTGRES_PASSWORD` | Para Docker | Contraseña de la base |
 | `POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PORT` | No | Por defecto `postgres`, `dinascin` y `5432` |
