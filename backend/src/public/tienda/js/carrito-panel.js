@@ -67,6 +67,7 @@ function dibujar() {
   actualizarPago(lineas.length > 0);
   buscarId('titulo-carrito').textContent = directa ? 'Comprar ahora' : 'Tu carrito';
   buscarId('carrito-directa-nota').hidden = !directa;
+  panel.classList.toggle('directa', directa !== null);
 
   const texto = textoEstado(lineas.length > 0);
   estado.textContent = texto;
@@ -179,9 +180,9 @@ export function iniciarCarrito(volverACargar) {
     if (evento.target === panel) panel.close(); // tocó afuera del panel
   });
   panel.addEventListener('close', () => {
+    mostrarFormulario(false); // la próxima vez abre el carrito; lo escrito queda en los campos
     if (directa) {
       directa = null;
-      mostrarFormulario(false);
       dibujar();
     } else {
       ajustes = { sacados: 0, recortados: 0 }; // el aviso se muestra una sola vez

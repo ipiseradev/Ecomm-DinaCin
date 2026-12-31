@@ -410,22 +410,33 @@
       <div class="carrito-cuerpo">
         <p id="carrito-estado" class="carrito-estado" role="status"></p>
         <button id="carrito-reintentar" class="boton reintentar" type="button" hidden>Reintentar</button>
+        <h3 class="resumen-titulo">Resumen</h3>
         <ul id="carrito-lista"></ul>
-        <p id="carrito-directa-nota" class="nota-directa" hidden>Comprás solo este producto. Tu carrito queda como estaba.</p>
 
-        <form id="form-pago" class="form-pago" hidden>
+        <form id="form-pago" class="form-pago" novalidate hidden>
           <h3>Tus datos</h3>
-          <label>Nombre<input name="nombre" autocomplete="name" minlength="2" maxlength="80" required></label>
-          <label>Teléfono con código de área<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
-          <label>Email (lo pide Mercado Pago)<input name="email" type="email" autocomplete="email" maxlength="128" required></label>
-          <p id="pago-error" class="pago-error" role="alert"></p>
-          <button id="pagar-enviar" class="boton">Ir a pagar</button>
+          <label>Nombre
+            <input name="nombre" autocomplete="name" maxlength="80" required aria-describedby="error-nombre">
+            <small id="error-nombre" class="error-campo"></small>
+          </label>
+          <label>Teléfono con código de área
+            <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="error-telefono">
+            <small id="error-telefono" class="error-campo"></small>
+          </label>
+          <label class="ancho">Email (lo pide Mercado Pago)
+            <input name="email" type="email" autocomplete="email" maxlength="128" required aria-describedby="error-email">
+            <small id="error-email" class="error-campo"></small>
+          </label>
         </form>
       </div>
 
       <div class="carrito-pie">
         <div id="carrito-resumen" hidden>
+          <p id="carrito-directa-nota" class="nota-directa" hidden>Comprás solo este producto. Tu carrito queda como estaba.</p>
           <p class="total"><span>Total</span> <span id="carrito-total" aria-live="polite"></span></p>
+          <p class="nota-envio">El costo de envío se calcula por WhatsApp según el peso del paquete</p>
+          <p id="pago-error" class="pago-error" role="alert"></p>
+          <button id="pagar-enviar" class="boton" form="form-pago">Pagar con Mercado Pago</button>
           <p id="nota-pedido" class="nota">Por WhatsApp mandás tu lista y coordinamos el pedido por ahí.</p>
           <button id="pagar" class="boton" type="button" aria-controls="form-pago" aria-expanded="false" hidden>Pagar con Mercado Pago</button>
           <button id="finalizar" class="boton secundario" type="button">Pedir por WhatsApp</button>
